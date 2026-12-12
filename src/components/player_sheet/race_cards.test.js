@@ -6,7 +6,7 @@ import path from 'path';
 import Player from '../../lib/player';
 import RaceCards from './race_cards';
 import { loadFile } from '../../lib/loadFile';
-import { getRaceTraits, getRaceNames } from '../../lib/player/racialTraits';
+import { getRaceShortTraits, getRaceNames } from '../../lib/player/racialTraits';
 import { setLanguage } from '../../lib/i18n';
 
 /* The race card used to render a hand-typed RACE_INFO object — a third copy of
@@ -60,20 +60,38 @@ describe('the list of races', () => {
 });
 
 describe('an opened card is the data file, not a copy of it', () => {
-  test("the elf's traits are the ones races.json lists, all of them", () => {
+  test("the elf's traits are races.json's summaries, as pills", () => {
     renderCards(make());
     openCard('Elf');
-    const traits = getRaceTraits('Elf');
-    expect(traits.length).toBeGreaterThan(5);
-    traits.forEach((trait) => {
-      expect(screen.getByText(`${trait.name}:`)).toBeInTheDocument();
+    const short = getRaceShortTraits('Elf');
+    expect(short.length).toBeGreaterThan(3);
+    short.forEach((line) => {
+      const name = line.slice(0, line.indexOf(':'));
+      expect(screen.getByRole('button', { name })).toHaveClass('class-feature-pill');
     });
+    /* The summary opens on a click; the full prose is not on the picker. */
+    fireEvent.click(screen.getByRole('button', { name: 'Low-Light Vision' }));
+    expect(screen.getByText(/sees twice as far as a human/)).toHaveClass('class-feature-pill-body');
+    expect(screen.queryByText(/starlight, moonlight, torchlight/)).toBe(null);
+  });
+
+  test('every race has a summary for each trait, in Italian too', () => {
+    getRaceNames().forEach((race) => expect(getRaceShortTraits(race).length).toBeGreaterThan(0));
+    setLanguage('it');
+    try {
+      renderCards(make());
+      fireEvent.click(screen.getByRole('heading', { name: 'Nano' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Scurovisione' }));
+      expect(screen.getByText(/vede nell'oscurità fino a 18 m/)).toBeInTheDocument();
+    } finally {
+      setLanguage('en');
+    }
   });
 
   test('the structured facts come through beside the prose', () => {
     renderCards(make());
     openCard('Halfling');
-    expect(screen.getByText('Small')).toBeInTheDocument();
+    expect(screen.getByText('Small', { selector: '.race-fact' })).toBeInTheDocument();
     // Metric is the default, and 20 ft is 6 m on the manual's own round values.
     expect(screen.getByText('6 m speed')).toBeInTheDocument();
     expect(screen.getByText(/favored class: Rogue/)).toBeInTheDocument();

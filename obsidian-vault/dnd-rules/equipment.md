@@ -206,7 +206,7 @@ For armor made to fit a non-Medium creature (Table 7-? on the same page):
 | Gargantuan | ×8 | ×8 | ×16 | ×8 |
 | Colossal | ×16 | ×12 | ×32 | ×12 |
 
-- Small humanoid armor halves the AC bonus.
+- Armor for a Small creature gives the same AC bonus as the Medium one; only cost and weight change.
 - "Non-humanoid" means animal-shaped or extra-limbed creatures requiring custom barding.
 
 ### Tower shield
@@ -241,8 +241,8 @@ Two sources of "encumbrance" apply: **armor encumbrance** (medium/heavy armor) a
 | Medium | +3 | −3 | 6 m / 4.5 m | ×4 |
 | Heavy | +1 | −6 | 6 m / 4.5 m | ×3 |
 
-- **Check penalty** stacks with armor check penalty (same skills affected — see ACP list above).
-- **Dwarves, gnomes, halflings**: speed is **not reduced** by medium/heavy load (or armor).
+- **Check penalty** works like an armor check penalty, on the same skills (see ACP list above). It does **not** stack with the armor's: use the worse of the two.
+- **Dwarves**: speed is **not reduced** by medium/heavy load (or armor). Gnomes and halflings are: 20 ft drops to 15 ft.
 - **Over heavy load** (carrying past max heavy): can lift but only stagger (5 ft per round as a full-round action), lose Dex bonus to AC.
 
 ### Lift and drag

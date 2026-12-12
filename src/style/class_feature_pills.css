@@ -65,6 +65,9 @@
 
 .class-feature-pill-body {
   flex: 1 0 100%;
+  /* Without it the 100% basis is the text alone and the padding lands past
+     the card's edge — the right margin existed but was never on screen. */
+  box-sizing: border-box;
   margin: 0 0 var(--space-1);
   /* Right padding as well as left: the text ran flush to the card edge, which
      on a phone reads as clipped rather than as a full line. */

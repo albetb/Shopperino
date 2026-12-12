@@ -11,13 +11,6 @@ const TIER_INFO = {
   heavy:  { label: 'Heavy',  maxDex: '+1', acp: -6, run: '×3' },
 };
 
-/** Reduced speed by load/medium-heavy armor: 30 ft → 20 ft, 20 ft → 15 ft. */
-function reducedSpeed(baseFt) {
-  if (baseFt >= 30) return Math.floor(baseFt * 2 / 3);
-  if (baseFt >= 20) return Math.floor(baseFt * 3 / 4);
-  return baseFt;
-}
-
 function fmtKg(n) {
   return Math.round(Number(n) || 0);
 }
@@ -29,8 +22,7 @@ export default function CarryingCapacityCard({ player, collapsed, setCollapsed }
   const capacity = player.getCarryingCapacity?.() ?? { light: 0, medium: 0, heavy: 0 };
   const weight = player.getInventoryWeight?.() ?? 0;
   const status = player.getLoadStatus?.() ?? 'none';
-  const baseSpeed = player.getBaseSpeed?.() ?? 30;
-  const reduced = reducedSpeed(baseSpeed);
+  const tierSpeeds = player.getLoadTierSpeeds?.() ?? { light: 30, medium: 20, heavy: 20 };
 
   const cap = {
     light:  fmtKg(capacity.light),
@@ -66,7 +58,7 @@ export default function CarryingCapacityCard({ player, collapsed, setCollapsed }
             </div>
             {(['light', 'medium', 'heavy']).map(tier => {
               const info = TIER_INFO[tier];
-              const speed = u.distance(tier === 'light' ? baseSpeed : reduced);
+              const speed = u.distance(tierSpeeds[tier]);
               const active = status === tier;
               return (
                 <div

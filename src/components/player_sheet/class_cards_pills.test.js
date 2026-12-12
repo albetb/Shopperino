@@ -48,11 +48,13 @@ describe('the class picker', () => {
 
   test('a pill opens the short description, not the full class feature text', () => {
     renderPicker();
-    expect(screen.queryByText(/land speed \+10 feet\./)).not.toBeInTheDocument();
+    expect(screen.queryByText(/land speed \+3/)).not.toBeInTheDocument();
     fireEvent.click(pill('Fast Movement'));
     /* The one-liner from shortClassFeatures. The long prose — which spells out
-       the armour and load conditions — stays on the privileges tab. */
-    const body = screen.getByText(/land speed \+10 feet\./);
+       the armour and load conditions — stays on the privileges tab. The
+       data's "+10 feet" reads in the default metric units. */
+    const body = screen.getByText(/land speed \+3/);
+    expect(body.textContent).not.toMatch(/feet/);
     expect(body).toHaveClass('class-feature-pill-body');
     expect(body.textContent).not.toMatch(/carrying a (light|medium) load/i);
   });

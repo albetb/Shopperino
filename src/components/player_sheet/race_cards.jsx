@@ -4,6 +4,7 @@ import { isMobile } from '../../lib/utils';
 import {
   getRaceNames,
   getRaceTraits,
+  getRaceShortTraits,
   getRaceSummary,
   getAppliedRacialCategories,
 } from '../../lib/player/racialTraits';
@@ -13,6 +14,7 @@ import '../../style/menu_cards.css';
 import { t, tx, tName } from '../../lib/i18n';
 import '../../style/race_cards.css';
 import { useUnits } from '../hooks/useUnits';
+import { ClassFeaturePills } from './class_cards';
 
 /**
  * The race picker, rendered from [races.json](../../data/races.json).
@@ -24,8 +26,10 @@ import { useUnits } from '../hooks/useUnits';
  * the screen. There is one source now.
  *
  * The head carries the facts the sheet computes with — ability modifiers, size,
- * speed — so the card cannot disagree with the numbers on the sheet. The prose
- * below is the `traits` array, and the footer names which categories the sheet
+ * speed — so the card cannot disagree with the numbers on the sheet. Below
+ * that, the traits in brief (`shortTraits`) as the same pills the class
+ * picker uses — choosing a race is a comparison, and the full `traits` prose
+ * stays on the privileges tab. The footer names which categories the sheet
  * applies on its own, so nobody has to guess which lines are already in their
  * totals.
  */
@@ -48,6 +52,7 @@ function RaceCard({ name, isCurrent, onSelect }) {
   const u = useUnits();
   const [collapsed, setCollapsed] = useState(true);
   const traits = useMemo(() => getRaceTraits(name), [name]);
+  const shortTraits = useMemo(() => getRaceShortTraits(name), [name]);
   const summary = useMemo(() => getRaceSummary(name), [name]);
   const applied = useMemo(() => getAppliedRacialCategories(name), [name]);
 
@@ -85,14 +90,20 @@ function RaceCard({ name, isCurrent, onSelect }) {
               <span className="race-fact">{tx('favored class: {0}', tName('classes', summary.favoredClass))}</span>
             )}
           </div>
-          {summary.speedNote && <p className="race-card-note">{u.text(summary.speedNote)}</p>}
-
-          {traits.map((trait) => (
-            <p key={trait.name || trait.description} className="text-left">
-              {trait.name && <strong>{tName('traits', trait.name)}: </strong>}
-              {trait.description}
-            </p>
-          ))}
+          {shortTraits.length > 0 ? (
+            /* The speed note is one of the pills when there are any. */
+            <ClassFeaturePills features={shortTraits} />
+          ) : (
+            <>
+              {summary.speedNote && <p className="race-card-note">{u.text(summary.speedNote)}</p>}
+              {traits.map((trait) => (
+                <p key={trait.name || trait.description} className="text-left">
+                  {trait.name && <strong>{tName('traits', trait.name)}: </strong>}
+                  {u.text(trait.description)}
+                </p>
+              ))}
+            </>
+          )}
 
           {applied.length > 0 && (
             <p className="race-card-applied">

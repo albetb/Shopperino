@@ -10,6 +10,11 @@
       "extraFeatAtFirstLevel": 1,
       "extraSkillPointsFirstLevel": 4,
       "extraSkillPointsPerLevel": 1,
+      "shortTraits": [
+        "Extra feat at 1st level: one bonus feat at 1st level.",
+        "Extra skill points: +4 skill points at 1st level and +1 at every level after.",
+        "Automatic languages: Common; any bonus language except secret ones such as Druidic."
+      ],
       "traits": [
         {
           "name": "Medium",
@@ -59,6 +64,20 @@
       "racialSkillBonuses": [
         { "skill": "Appraise", "condition": "related to stone or metal items", "bonus": 2 },
         { "skill": "Craft", "condition": "related to stone or metal", "bonus": 2 }
+      ],
+      "shortTraits": [
+        "Dwarf base land speed: 20 feet, never reduced by medium or heavy armor or load.",
+        "Darkvision: sees in the dark up to 60 feet, in black and white.",
+        "Stonecunning: +2 on Search checks for unusual stonework, a check just for passing within 10 feet of it, and a sense of depth underground.",
+        "Weapon Familiarity: dwarven waraxes and urgroshes count as martial weapons.",
+        "Stability: +4 against bull rush and trip while standing firmly on the ground.",
+        "Saving throws against poison: +2 racial bonus.",
+        "Saving throws against spells: +2 racial bonus against spells and spell-like effects.",
+        "Attack rolls against orcs and goblinoids: +1 racial bonus, half-orcs included.",
+        "AC against giants: +4 dodge bonus to AC against giants, lost whenever Dexterity to AC is.",
+        "Appraise (stone or metal): +2 on Appraise checks for stone or metal items.",
+        "Craft (stone or metal): +2 on Craft checks with stone or metal.",
+        "Automatic languages: Common and Dwarven. Bonus: Giant, Gnome, Goblin, Orc, Terran, Undercommon."
       ],
       "traits": [
         {
@@ -140,6 +159,13 @@
         { "skill": "Search", "bonus": 2 },
         { "skill": "Spot", "bonus": 2 }
       ],
+      "shortTraits": [
+        "Immunity and saving throw: immune to magic sleep; +2 on saves against enchantments.",
+        "Low-Light Vision: sees twice as far as a human in dim light, colors included.",
+        "Weapon Proficiency: longsword, rapier, longbow and shortbow, composite bows included.",
+        "Listen, Search, and Spot: +2 on each; a Search check for a secret door just for passing within 5 feet of it.",
+        "Automatic languages: Common and Elven. Bonus: Draconic, Gnoll, Gnome, Goblin, Orc, Sylvan."
+      ],
       "traits": [
         {
           "name": "Ability modifiers",
@@ -201,6 +227,19 @@
         { "skill": "Craft (alchemy)", "bonus": 2 }
       ],
       "illusionDCBonus": 1,
+      "shortTraits": [
+        "Small: +1 AC, +1 on attack rolls, +4 on Hide checks; uses smaller weapons and carries three-quarters as much.",
+        "Low-Light Vision: sees twice as far as a human in dim light, colors included.",
+        "Weapon Familiarity: the gnome hooked hammer counts as a martial weapon.",
+        "Saving throws against illusions: +2 racial bonus.",
+        "Illusion spell DC: +1 to the DC of the illusion spells the gnome casts.",
+        "Attack rolls against kobolds and goblinoids: +1 racial bonus.",
+        "AC against giants: +4 dodge bonus to AC against giants, lost whenever Dexterity to AC is.",
+        "Listen: +2 racial bonus.",
+        "Craft (alchemy): +2 racial bonus.",
+        "Automatic languages: Common and Gnome. Bonus: Draconic, Dwarven, Elven, Giant, Goblin, Orc.",
+        "Spell-Like Abilities: 1/day speak with animals (burrowing mammals, 1 minute); with Charisma 10 or more, also 1/day dancing lights, ghost sound and prestidigitation."
+      ],
       "traits": [
         {
           "name": "Ability modifiers",
@@ -278,6 +317,14 @@
         { "skill": "Diplomacy", "bonus": 2 },
         { "skill": "Gather Information", "bonus": 2 }
       ],
+      "shortTraits": [
+        "Immunity and saving throw: immune to sleep spells; +2 on saves against enchantments.",
+        "Low-Light Vision: sees twice as far as a human in dim light, colors included.",
+        "Listen, Search, and Spot: +1 on each.",
+        "Diplomacy and Gather Information: +2 on each.",
+        "Elven Blood: counts as an elf for every effect related to race.",
+        "Automatic languages: Common and Elven; any bonus language except secret ones such as Druidic."
+      ],
       "traits": [
         {
           "name": "Medium",
@@ -324,6 +371,12 @@
       "automaticLanguages": ["Common", "Orc"],
       "bonusLanguages": ["Draconic", "Giant", "Gnoll", "Goblin", "Abyssal"],
       "favoredClass": "Barbarian",
+      "shortTraits": [
+        "Ability modifiers: starting Intelligence is never lower than 3.",
+        "Darkvision: sees in the dark up to 60 feet, in black and white.",
+        "Orc Blood: counts as an orc for every effect related to race.",
+        "Automatic languages: Common and Orc. Bonus: Draconic, Giant, Gnoll, Goblin, Abyssal."
+      ],
       "traits": [
         {
           "name": "Ability modifiers",
@@ -374,6 +427,15 @@
       ],
       "racialAttackBonuses": [
         { "against": "thrown weapons and slings", "bonus": 1 }
+      ],
+      "shortTraits": [
+        "Small: +1 AC, +1 on attack rolls, +4 on Hide checks; uses smaller weapons and carries three-quarters as much.",
+        "Climb, Jump, and Move Silently: +2 on each.",
+        "Saving throws: +1 racial bonus on every saving throw.",
+        "Saving throws against fear: +2 morale bonus, on top of the +1 on every save.",
+        "Thrown weapons and slings: +1 racial bonus on attack rolls.",
+        "Listen: +2 racial bonus.",
+        "Automatic languages: Common and Halfling. Bonus: Dwarven, Elven, Gnome, Goblin, Orc."
       ],
       "traits": [
         {

@@ -160,6 +160,20 @@ export function getRaceTraits(race) {
 }
 
 /**
+ * A race's traits in brief, one "Name: summary" line each, for the race
+ * picker. Written by hand in races.json (`shortTraits`) the way classes carry
+ * `shortClassFeatures`; the full prose stays on the privileges tab. Leaves
+ * out what the card already shows in its header — size when it changes
+ * nothing, base speed, favored class and the ability modifiers.
+ *
+ * @returns {string[]} empty when the race has none.
+ */
+export function getRaceShortTraits(race) {
+  const list = getRaceEntry(race)?.shortTraits;
+  return Array.isArray(list) ? list.filter((line) => typeof line === 'string' && line.trim()) : [];
+}
+
+/**
  * The facts the sheet reads at a glance, for the head of the race card: the
  * ability modifiers, size and land speed. Every one comes from a structured
  * key the model already computes with, so the card cannot disagree with the

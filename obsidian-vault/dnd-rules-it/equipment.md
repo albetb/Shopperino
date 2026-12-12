@@ -206,7 +206,7 @@ Per armature fatte su misura per una creatura non Media (Tabella 7-? sulla stess
 | Mastodontico | ×8 | ×8 | ×16 | ×8 |
 | Colossale | ×16 | ×12 | ×32 | ×12 |
 
-- L'armatura umanoide Piccola dimezza il bonus alla CA.
+- L'armatura per una creatura Piccola dà lo stesso bonus alla CA di quella Media; cambiano solo costo e peso.
 - "Non umanoide" indica creature dalla forma animale o con arti extra che richiedono bardature su misura.
 
 ### Scudo torre
@@ -241,8 +241,8 @@ Si applicano due fonti di "ingombro": l'**ingombro dell'armatura** (armatura med
 | Medio | +3 | −3 | 6 m / 4,5 m | ×4 |
 | Pesante | +1 | −6 | 6 m / 4,5 m | ×3 |
 
-- La **penalità alla prova** si cumula con la penalità di armatura (stesse abilità interessate — vedi l'elenco della penalità di armatura sopra).
-- **Nani, gnomi, halfling**: la velocità **non** è ridotta dal carico medio/pesante (né dall'armatura).
+- La **penalità alla prova** funziona come una penalità di armatura, sulle stesse abilità (vedi l'elenco della penalità di armatura sopra). **Non** si cumula con quella dell'armatura: si usa la peggiore delle due.
+- **Nani**: la velocità **non** è ridotta dal carico medio/pesante (né dall'armatura). Gnomi e halfling invece sì: da 6 m scendono a 4,5 m.
 - **Oltre il carico pesante** (trasportare oltre il massimo pesante): si può sollevare ma solo barcollando (1,5 m al round come azione di round completo), perdendo il bonus di Destrezza alla CA.
 
 ### Sollevare e trascinare

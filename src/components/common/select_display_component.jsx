@@ -32,7 +32,7 @@ const SelectDisplayComponent = ({
   };
 
   return (
-    <div className="card-side-div margin-top">
+    <div className="card-side-div margin-top select-display-row">
       <label className="modern-label">{label}:</label>
       <select
         className="modern-dropdown small-long"

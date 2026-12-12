@@ -223,6 +223,26 @@
   white-space: nowrap;
 }
 
+/* Race and Class rows (SelectDisplayComponent): label, dropdown, search
+   button. `small-long` makes the dropdown 100% wide, which squeezed the label
+   to nothing on a phone. The label keeps its own width here, the dropdown
+   takes what is left and a long name ends in an ellipsis instead. */
+.select-display-row > .modern-label {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.select-display-row > .modern-dropdown {
+  flex: 1 1 auto;
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-display-row > .levels-button {
+  flex-shrink: 0;
+}
+
 /* The name box shares its row with a confirm button, and its size class sets a
    min-width four buttons wide that nothing could shrink — on desktop, where the
    sidebar is narrower than the phone screen it was measured on, the button was

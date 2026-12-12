@@ -15,7 +15,7 @@ import {
   getWeaponType,
   stepDamageDie,
 } from '../utils';
-import { getCarryingCapacity as capacityFromStr, classifyLoad } from './carryingCapacity';
+import { getCarryingCapacity as capacityFromStr, classifyLoad, reducedLandSpeed, gearWeightMultiplier } from './carryingCapacity';
 import { aggregateConditionEffects, sumContributions } from './conditionEffects';
 import { getClassProgression, getProgressionValue, hasFeatureAtLevel, resolveAtLevel } from './classProgression';
 import { METAMAGIC_FEATS } from '../spellbook/metamagic';
@@ -285,6 +285,14 @@ function sameEquippedItem(entry, item) {
    no slot, and has its own card on the combat page (potions_card.jsx). Nor
    wands, rods or staffs, which are held in a hand (see HELD_TYPES). */
 const OTHER_SLOTS = ['other1', 'other2', 'other3', 'other4'];
+
+/* What a medium or heavy load does besides slowing (equipment.md "Load
+   effects"). Past the heavy load the character loses Dexterity to AC. */
+const LOAD_EFFECTS = {
+  medium: { maxDex: 3, checkPenalty: 3 },
+  heavy: { maxDex: 1, checkPenalty: 6 },
+  over: { maxDex: 0, checkPenalty: 6 },
+};
 
 /** Fallback when race is not in races.json. Unknown races default to "Medium". */
 const RACE_SIZE_FALLBACK = {
@@ -2287,42 +2295,62 @@ class Player {
   }
 
   /**
-   * Get armor speed reduction info. Returns { hasReduction, originalSpeed, reducedSpeed }.
-   * Dwarves ignore armor speed reduction. Monk/Barbarian bonuses are preserved on top of reduced speed.
+   * The land speed a medium or heavy load leaves, per load tier, for the
+   * carrying-capacity table: `{ light, medium, heavy }` in feet. The same
+   * reduction armor applies (30 → 20, 20 → 15); dwarves are never slowed.
+   */
+  getLoadTierSpeeds() {
+    const light = this.getBaseSpeed();
+    if (this.race === 'Dwarf') return { light, medium: light, heavy: light };
+    const races = loadFile('races');
+    const raceLandSpeed = Number(races?.[this.race]?.landSpeed) || 30;
+    /* Fast movement needs a light load, so the slower tiers lose it. */
+    const slowed = reducedLandSpeed(raceLandSpeed)
+      + (this.getBaseSpeed() - raceLandSpeed - this.getFastMovementBonus());
+    return { light, medium: slowed, heavy: slowed };
+  }
+
+  /**
+   * Armor and load speed reduction. Returns { hasReduction, originalSpeed, reducedSpeed }.
+   *
+   * Medium or heavy armor and a medium or heavy load each slow the character
+   * the same way (30 ft → 20, 20 ft → 15); the two do not stack — the worse
+   * one counts. Past the heavy load the character can only stagger 5 ft.
+   * Dwarves ignore both. Monk/Barbarian bonuses are preserved on top of the
+   * reduced speed (they already drop out on their own gates).
    */
   getArmorSpeedInfo() {
+    const unchanged = () => ({ hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() });
     // Melded armor slows nothing: the form moves at its own speed.
-    if (this.isEquipmentMelded()) {
-      return { hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() };
+    if (this.isEquipmentMelded()) return unchanged();
+    const load = this.getLoadStatus();
+    /* Over the heavy load: "can only stagger", 5 ft as a full-round action.
+       Nothing — not even a dwarf's sturdiness — moves faster than that. */
+    if (load === 'over') {
+      return { hasReduction: true, originalSpeed: this.getTotalSpeed(), reducedSpeed: 5 };
     }
-    const armor = this.getEquippedArmorRaw();
+    // Dwarves ignore armor and load speed reduction
+    if (this.race === 'Dwarf') return unchanged();
+
     const races = loadFile('races');
     const raceLandSpeed = Number(races?.[this.race]?.landSpeed) || 30;
 
-    // Dwarves ignore armor speed reduction
-    if (this.race === 'Dwarf') {
-      return { hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() };
+    let slowedBase = raceLandSpeed;
+    const armor = this.getEquippedArmorRaw();
+    if (armor) {
+      const armorSpeed = metersToFeet(armor[raceLandSpeed === 20 ? 'Speed (6m)' : 'Speed (9m)']);
+      if (armorSpeed !== null && armorSpeed < slowedBase) slowedBase = armorSpeed;
     }
-
-    if (!armor) {
-      return { hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() };
+    if (load === 'medium' || load === 'heavy') {
+      slowedBase = Math.min(slowedBase, reducedLandSpeed(raceLandSpeed));
     }
-
-    const key = raceLandSpeed === 20 ? 'Speed (6m)' : 'Speed (9m)';
-    const armorSpeedStr = armor[key];
-    if (!armorSpeedStr) {
-      return { hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() };
-    }
-
-    const armorSpeed = metersToFeet(armorSpeedStr);
-    if (armorSpeed === null || armorSpeed >= raceLandSpeed) {
-      return { hasReduction: false, originalSpeed: this.getTotalSpeed(), reducedSpeed: this.getTotalSpeed() };
-    }
+    if (slowedBase >= raceLandSpeed) return unchanged();
 
     // Reduction applies to base race speed; class bonuses and speedBonus are added on top
     const classBonus = this.getBaseSpeed() - raceLandSpeed;
-    let reducedTotal = armorSpeed + classBonus + Number(this.speedBonus || 0);
-    // Half-speed conditions also halve the armor-reduced speed (once). originalSpeed
+    let reducedTotal = slowedBase + classBonus + Number(this.speedBonus || 0)
+      + this.getPotionBonus('speed') + this.getSharedEffectBonus('speed') + this.getWornBonus('speed');
+    // Half-speed conditions also halve the reduced speed (once). originalSpeed
     // goes through getTotalSpeed, which already applies the same halving.
     if (this.isHalfSpeed()) reducedTotal = Math.floor(reducedTotal / 2);
     return {
@@ -3982,12 +4010,50 @@ class Player {
    */
   getMaxDexBonus() {
     if (this.isEquipmentMelded()) return Infinity;
+    /* Armor and load each cap Dexterity; the worse cap counts, they do not
+       stack (equipment.md "Encumbrance and load"). */
+    return Math.min(this.getArmorMaxDexBonus(), this.getLoadMaxDexBonus());
+  }
+
+  /** The Maximum Dex Bonus of the equipped armor alone. Infinity if no cap. */
+  getArmorMaxDexBonus() {
+    if (this.isEquipmentMelded()) return Infinity;
     const armor = this.getEquippedArmorRaw();
     if (!armor) return Infinity;
     const val = armor['Maximum Dex Bonus'];
     if (val === undefined || val === null || val === '—') return Infinity;
     const parsed = parseInt(String(val).replace('+', ''), 10);
     return isNaN(parsed) ? Infinity : parsed;
+  }
+
+  /**
+   * The Dexterity cap the carried load imposes: +3 at a medium load, +1 at a
+   * heavy one, and none of it past the heavy load ("loses Dex bonus to AC").
+   * Infinity at a light load. Gear melded into a form weighs nothing.
+   */
+  getLoadMaxDexBonus() {
+    if (this.isEquipmentMelded()) return Infinity;
+    return LOAD_EFFECTS[this.getLoadStatus()]?.maxDex ?? Infinity;
+  }
+
+  /**
+   * The check penalty the carried load imposes, as a positive number: 3 at a
+   * medium load, 6 at a heavy one or past it. It works like an armor check
+   * penalty, on the same skills.
+   */
+  getLoadCheckPenalty() {
+    if (this.isEquipmentMelded()) return 0;
+    return LOAD_EFFECTS[this.getLoadStatus()]?.checkPenalty ?? 0;
+  }
+
+  /**
+   * The penalty on armor-check skills: the worse of the armor's and the
+   * load's, never their sum. `getArmorCheckPenalty` stays the armor's alone,
+   * because the attack penalty for armor you are not proficient in is about
+   * the armor and nothing else.
+   */
+  getSkillCheckPenalty() {
+    return Math.max(this.getArmorCheckPenalty(), this.getLoadCheckPenalty());
   }
 
   /**
@@ -4183,12 +4249,16 @@ class Player {
   }
 
   /**
-   * Total inventory weight in kg = Σ (item Weight × Number). Weight comes
+   * Total inventory weight in kg = Σ (item Weight × Number × size factor). Weight comes
    * from the items.json reference resolved via the saved Link. Items with
    * no Link or no Weight contribute 0.
    */
   getInventoryWeight() {
     if (!Array.isArray(this.inventory)) return 0;
+    /* A Small character's sword and armor are Small ones, at half the weight.
+       The true size, not a potion's: enlarge person grows the gear with the
+       body, and the capacity with it. A typed-in weight is taken as written. */
+    const size = this.getTrueSize() || 'Medium';
     let total = 0;
     for (const entry of this.inventory) {
       if (!entry) continue;
@@ -4202,7 +4272,7 @@ class Player {
       } else {
         const lookupLink = entry.baseLink || entry.Link;
         const raw = lookupLink ? getItemByRef(lookupLink)?.raw : null;
-        weight = Number(raw?.Weight) || 0;
+        weight = (Number(raw?.Weight) || 0) * gearWeightMultiplier(entry.ItemType, size);
       }
       total += weight * count;
     }
@@ -5043,10 +5113,12 @@ class Player {
         value, BONUS_TYPES.SYNERGY));
     });
 
-    const penalty = this.getArmorCheckPenalty();
+    const penalty = this.getSkillCheckPenalty();
     if (penalty > 0 && skill?.ArmorPenalty) {
       const multiplier = skillName === 'Swim' ? 2 : 1;
-      rows.push(contribution('armorCheck', 'armor check penalty', -penalty * multiplier, BONUS_TYPES.ARMOR));
+      const fromLoad = this.getLoadCheckPenalty() > this.getArmorCheckPenalty();
+      rows.push(contribution('armorCheck', fromLoad ? 'load check penalty' : 'armor check penalty',
+        -penalty * multiplier, BONUS_TYPES.ARMOR));
     }
     rows.push(...this.getPotionContributions(`skill:${skillName}`));
     rows.push(...this.getSharedEffectContributions(`skill:${skillName}`));
@@ -5256,9 +5328,11 @@ class Player {
 
     // —— The caps and reductions that are real but sit outside the total ——
     if (statKey === 'ac' && this.getMaxDexBonus() < this.getDexMod()) {
+      const fromLoad = this.getLoadMaxDexBonus() < this.getArmorMaxDexBonus();
       out.push(situational(
-        'armorMaxDex', 'armor maximum Dexterity',
-        `Your armor caps the Dexterity bonus at +${this.getMaxDexBonus()}`
+        'armorMaxDex', fromLoad ? 'load maximum Dexterity' : 'armor maximum Dexterity',
+        [fromLoad ? 'Your load caps the Dexterity bonus at +{0}' : 'Your armor caps the Dexterity bonus at +{0}',
+          this.getMaxDexBonus()]
       ));
     }
     /* Slow fall is a movement ability with no counter of its own, so it rode
@@ -6665,8 +6739,8 @@ class Player {
     let result = mod + ranks + bonus + familiarSkillBonus + featBonus + classBonus
       + racialBonus + synergyBonusTotal;
 
-    // Apply armor check penalty if skill has ArmorPenalty flag
-    const penalty = this.getArmorCheckPenalty();
+    // Apply the armor (or load) check penalty if skill has ArmorPenalty flag
+    const penalty = this.getSkillCheckPenalty();
     if (penalty > 0 && skill?.ArmorPenalty) {
       const multiplier = skillName === 'Swim' ? 2 : 1;
       result -= penalty * multiplier;
@@ -6904,50 +6978,26 @@ class Player {
 
     if (item.Number <= 0) {
       this.inventory.splice(idx, 1);
+      /* The last copy is gone, so nothing is left to be the one held or worn.
+         A sword dropped while still in a hand would go on granting its
+         attacks, and a cloak still worn its AC, to a character who no longer
+         owns it — every slot holding that exact item lets go with it. */
+      const equipment = this.getEquipment();
+      for (const slot of Object.keys(equipment)) {
+        if (sameEquippedItem(equipment[slot], item)) this.unequipSlot(slot);
+      }
     }
   }
 
   /**
-   * Hand some of a row to another character.
-   *
-   * Removing it from the bag is only half of the act. A sword given away while
-   * it is still in a hand would go on granting its attacks, and a cloak still
-   * worn would go on granting its AC, to a character who no longer owns it —
-   * so when the last copy leaves, every slot holding that exact item is
-   * emptied with it. Giving *part* of a stack leaves the equipped one alone:
-   * there is still one in the bag to be the one being held.
-   *
-   * Dropping an item — the "−" in the same menu — deliberately does not do
-   * this. That button is a correction to the list, and a correction should not
-   * quietly rearrange what the character is wearing.
-   *
-   * @param {object} [opts] the row's magical identity, as `removeInventoryItem`
-   *   takes it: link, masterwork, bonus, effectIds, overrides.
+   * Hand some of a row to another character. The same act as dropping it:
+   * the row loses the copies, and when the last one leaves every slot
+   * holding it is emptied (`removeInventoryItem`). Giving *part* of a stack
+   * leaves the equipped one alone — there is still one in the bag to be the
+   * one being held.
    */
   giveInventoryItem(name, type, number, opts = {}) {
-    if (!Array.isArray(this.inventory)) return;
-    /* The same row `removeInventoryItem` is about to pick, found by the same
-       test, so the count read here is the count that is about to change. */
-    const overrides = normalizeOverrides(opts.overrides);
-    const before = this.inventory.find((item) => sameInventoryEntry(item, {
-      Name: name,
-      ItemType: type,
-      Link: typeof opts.link === 'string' ? opts.link : '',
-      masterwork: !!opts.masterwork,
-      bonus: Math.max(0, Math.min(5, parseInt(opts.bonus, 10) || 0)),
-      effectIds: Array.isArray(opts.effectIds) ? opts.effectIds.filter((n) => Number.isInteger(n)) : [],
-      overrides: overrides || undefined,
-    }));
-    if (!before) return;
-    const remaining = (before.Number || 0) - Math.max(1, Math.floor(number));
-
     this.removeInventoryItem(name, type, number, opts);
-    if (remaining > 0) return;
-
-    const equipment = this.getEquipment();
-    for (const slot of Object.keys(equipment)) {
-      if (sameEquippedItem(equipment[slot], before)) this.unequipSlot(slot);
-    }
   }
 
   // —— Equipment ——

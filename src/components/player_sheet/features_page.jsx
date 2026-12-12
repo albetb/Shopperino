@@ -7,6 +7,7 @@ import { getAllowedEthics, getAllowedMorals } from '../../lib/alignment';
 import { listDeities } from '../../lib/utils';
 import { getClassStats, renderFeature, ClassFeaturePills } from './class_cards';
 import StatBar from './stat_bar';
+import { useUnits } from '../hooks/useUnits';
 import Card from '../common/Card';
 import Filigree from '../common/Filigree';
 import Pill from '../common/Pill';
@@ -48,6 +49,7 @@ function CollapsibleCard({ eyebrow, title, action, open, onToggle, children }) {
 
 export default function FeaturesPage() {
   const dispatch = useDispatch();
+  const u = useUnits();
   const player = useSelector(state => state.playerSheet.player);
   const [collapsed, setCollapsed] = useState(() =>
     Object.fromEntries(FEATURE_CARD_KEYS.map(k => [k, true]))
@@ -423,8 +425,8 @@ export default function FeaturesPage() {
           </tbody>
         </table>
         <div className="player-sheet-class-features">
-          {classWeaponArmorProficiencyText ? renderFeature(classWeaponArmorProficiencyText, 0) : null}
-          {raceWeaponTraitDescriptions.map((desc, i) => renderFeature(desc, `race-${i}`))}
+          {classWeaponArmorProficiencyText ? renderFeature(classWeaponArmorProficiencyText, 0, u.text) : null}
+          {raceWeaponTraitDescriptions.map((desc, i) => renderFeature(desc, `race-${i}`, u.text))}
         </div>
       </CollapsibleCard>
 
@@ -438,7 +440,7 @@ export default function FeaturesPage() {
           ? <EmptyState icon="auto_fix_high" title={t('No racial traits')} />
           : (
             <div className="player-sheet-class-features">
-              {racialTraitsFiltered.map((trait, i) => renderFeature(`${tName('traits', trait.name)}: ${trait.description}`, i))}
+              {racialTraitsFiltered.map((trait, i) => renderFeature(`${tName('traits', trait.name)}: ${trait.description}`, i, u.text))}
             </div>
           )}
       </CollapsibleCard>

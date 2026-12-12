@@ -109,3 +109,39 @@ export function classifyLoad(weight, capacity) {
   if (w <= capacity.heavy)  return 'heavy';
   return 'over';
 }
+
+/**
+ * The land speed medium/heavy armor or a medium/heavy load leaves:
+ * 30 ft → 20 ft, 20 ft → 15 ft (equipment.md "Load effects").
+ * @param {number} baseFt the racial land speed
+ */
+export function reducedLandSpeed(baseFt) {
+  if (baseFt >= 30) return Math.floor(baseFt * 2 / 3);
+  if (baseFt >= 20) return Math.floor(baseFt * 3 / 4);
+  return baseFt;
+}
+
+/* Weapons, armor and shields come built for their wearer's size, and weigh
+   accordingly (equipment.md "Weapon size vs wielder size" and "Unusual-size
+   armor pricing", humanoid column). Everything else weighs the same. */
+const GEAR_TYPES = new Set([
+  'Weapon', 'Specific Weapon', 'Armor', 'Specific Armor', 'Shield', 'Specific Shield',
+]);
+const WEAPON_WEIGHT_MULT = { Small: 1 / 2, Medium: 1, Large: 2 };
+const ARMOR_WEIGHT_MULT = {
+  Fine: 1 / 10, Diminutive: 1 / 10, Small: 1 / 2, Medium: 1,
+  Large: 2, Huge: 5, Gargantuan: 8, Colossal: 12,
+};
+
+/**
+ * How much heavier or lighter an item weighs when made for a creature of the
+ * given size, against the Medium weight items.json lists.
+ * @param {string} itemType the inventory row's ItemType
+ * @param {string} size the owner's size category
+ */
+export function gearWeightMultiplier(itemType, size = 'Medium') {
+  if (!GEAR_TYPES.has(itemType)) return 1;
+  const isWeapon = itemType === 'Weapon' || itemType === 'Specific Weapon';
+  const table = isWeapon ? WEAPON_WEIGHT_MULT : ARMOR_WEIGHT_MULT;
+  return table[size] ?? 1;
+}

@@ -8,6 +8,7 @@ import { getClassData } from '../../lib/player';
 import { onSetCharacterClass } from '../../store/thunks/playerSheetThunks';
 import { setIsPlayerSheetSidebarCollapsed } from '../../store/slices/playerSheetSlice';
 import StatBar from './stat_bar';
+import { useUnits } from '../hooks/useUnits';
 import '../../style/menu_cards.css';
 import '../../style/class_feature_pills.css';
 
@@ -88,8 +89,10 @@ function getClassStats(className, data) {
   };
 }
 
-function renderFeature(text, index) {
-  const trimmed = (text || '').trim();
+/* `convert` is the reader's unit conversion (useUnits().text): the prose is
+   written in feet, and a plain function cannot read the setting itself. */
+function renderFeature(text, index, convert = (value) => value) {
+  const trimmed = convert((text || '').trim());
   if (!trimmed) return null;
   const colonIndex = trimmed.indexOf(':');
   const hasLabel = colonIndex > 0;
@@ -156,6 +159,7 @@ export function findFullFeatureText(feature, longFeatures) {
  * the full description underneath it.
  */
 export function ClassFeaturePills({ features, longFeatures, level }) {
+  const u = useUnits();
   const [openIndex, setOpenIndex] = useState(null);
   const parsed = (features ?? []).map(parseClassFeature).filter(Boolean);
   if (parsed.length === 0) return null;
@@ -172,7 +176,7 @@ export function ClassFeaturePills({ features, longFeatures, level }) {
               className={['class-feature-pill', gained ? 'is-gained' : 'is-pending', open && 'is-open']
                 .filter(Boolean).join(' ')}
               aria-expanded={open}
-              title={feature.description}
+              title={u.text(feature.description)}
               onClick={() => setOpenIndex(open ? null : index)}
             >
               {feature.level !== null && (
@@ -182,7 +186,7 @@ export function ClassFeaturePills({ features, longFeatures, level }) {
             </button>
             {open && (
               <p className="class-feature-pill-body">
-                {findFullFeatureText(feature, longFeatures)}
+                {u.text(findFullFeatureText(feature, longFeatures))}
                 {/* Abundant step is dimension door, detect evil is the spell —
                     the ability's own text never repeats the range, duration or
                     save, so link to where they are. */}

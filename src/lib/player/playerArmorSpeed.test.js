@@ -79,3 +79,93 @@ describe('armor speed reduction', () => {
     expect(info.reducedSpeed).toBe(30);
   });
 });
+
+describe('load speed reduction', () => {
+  /* A Str 10 character carries up to 16.5 kg light, 33 medium, 50 heavy. */
+  const carrying = (p, kg) => {
+    p.setAbilityBase('str', 10);
+    p.addInventoryItem('Sack', 'Good', 1, '', { overrides: { Weight: String(kg) } });
+    return p;
+  };
+
+  test('a medium load slows a 30 ft character to 20, and dropping it restores 30', () => {
+    const p = carrying(make('Human', 'Fighter'), 25);
+    expect(p.getLoadStatus()).toBe('medium');
+    expect(p.getArmorSpeedInfo().reducedSpeed).toBe(20);
+    p.removeInventoryItem('Sack', 'Good', 1, { overrides: { Weight: '25' } });
+    expect(p.getLoadStatus()).toBe('none');
+    const info = p.getArmorSpeedInfo();
+    expect(info.hasReduction).toBe(false);
+    expect(info.reducedSpeed).toBe(30);
+  });
+
+  test('a heavy load slows a 20 ft race to 15', () => {
+    const p = carrying(make('Gnome', 'Fighter'), 30);
+    expect(['medium', 'heavy']).toContain(p.getLoadStatus());
+    expect(p.getArmorSpeedInfo().reducedSpeed).toBe(15);
+  });
+
+  test('a dwarf is not slowed by a heavy load', () => {
+    const p = carrying(make('Dwarf', 'Fighter'), 45);
+    expect(p.getArmorSpeedInfo().hasReduction).toBe(false);
+  });
+
+  test('armor and load do not stack', () => {
+    const p = wearing(carrying(make('Human', 'Fighter'), 25), 'chainmail');
+    expect(p.getArmorSpeedInfo().reducedSpeed).toBe(20);
+  });
+
+  test('past the heavy load the character only staggers 5 ft', () => {
+    const p = carrying(make('Human', 'Fighter'), 500);
+    expect(p.getLoadStatus()).toBe('over');
+    expect(p.getArmorSpeedInfo().reducedSpeed).toBe(5);
+  });
+});
+
+describe('gear sized for a Small character', () => {
+  test('weapons and armor weigh half, other goods do not change', () => {
+    const medium = make('Human', 'Fighter');
+    const small = make('Halfling', 'Fighter');
+    [medium, small].forEach((p) => {
+      p.addInventoryItem('Longsword', 'Weapon', 1, 'items/Weapon/longsword');
+      p.addInventoryItem('Chainmail', 'Armor', 1, 'items/Armor/chainmail');
+    });
+    expect(medium.getInventoryWeight()).toBeGreaterThan(0);
+    expect(small.getInventoryWeight()).toBeCloseTo(medium.getInventoryWeight() / 2);
+  });
+});
+
+describe('load caps Dexterity and penalises checks', () => {
+  const carrying = (p, kg) => {
+    p.setAbilityBase('str', 10);
+    p.addInventoryItem('Sack', 'Good', 1, '', { overrides: { Weight: String(kg) } });
+    return p;
+  };
+
+  test('a medium load caps Dex at +3 and gives -3 on checks', () => {
+    const p = carrying(make('Human', 'Fighter'), 25);
+    expect(p.getMaxDexBonus()).toBe(3);
+    expect(p.getSkillCheckPenalty()).toBe(3);
+    /* Not an armor penalty: nothing to do with armor proficiency. */
+    expect(p.getArmorCheckPenalty()).toBe(0);
+  });
+
+  test('a heavy load caps Dex at +1 and gives -6', () => {
+    const p = carrying(make('Human', 'Fighter'), 45);
+    expect(p.getMaxDexBonus()).toBe(1);
+    expect(p.getSkillCheckPenalty()).toBe(6);
+  });
+
+  test('armor and load: the worse of each, never the sum', () => {
+    /* Chainmail: max Dex +2, check penalty -5. A medium load: +3 and -3. */
+    const p = wearing(carrying(make('Human', 'Fighter'), 25), 'chainmail');
+    expect(p.getMaxDexBonus()).toBe(2);
+    expect(p.getSkillCheckPenalty()).toBe(5);
+  });
+
+  test('a light load changes nothing', () => {
+    const p = carrying(make('Human', 'Fighter'), 5);
+    expect(p.getMaxDexBonus()).toBe(Infinity);
+    expect(p.getSkillCheckPenalty()).toBe(0);
+  });
+});

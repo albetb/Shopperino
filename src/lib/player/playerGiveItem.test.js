@@ -1,12 +1,9 @@
 import Player from './player';
 
 /**
- * Giving something away is not the same act as crossing it off the list.
- *
- * The "−" in the same menu is a correction — the row was wrong, or the item
- * was spent — and it leaves the equipment grid alone. A gift leaves the
- * character's hands as well as their bag, because the other player is holding
- * it now.
+ * When the last copy of an item leaves the bag — given away or dropped with
+ * the "−" — it leaves the character's hands too: an item no longer owned must
+ * not go on granting its bonuses.
  */
 
 function armed({ copies = 1 } = {}) {
@@ -54,9 +51,9 @@ test('an identical-looking but differently enchanted sword keeps its slot', () =
   expect(p.getEquipment().rh1.bonus).toBe(1);
 });
 
-test('dropping is still only dropping', () => {
+test('dropping the last copy unequips it too', () => {
   const p = armed();
   p.removeInventoryItem('Longsword', 'Weapon', 1, { link: 'items/Weapon/longsword' });
   expect(p.getInventory()).toHaveLength(0);
-  expect(p.getEquipment().rh1).toBeTruthy();
+  expect(p.getEquipment().rh1).toBeFalsy();
 });

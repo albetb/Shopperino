@@ -86,7 +86,11 @@ export default function AnimalCompanionCard() {
   /* Companions come from the lazily-loaded creature files. */
   const ready = useCreatureData();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const selectable = useMemo(() => getSelectableCompanions(effLevel), [effLevel, ready]);
+  /* The list is built in English, the stored ref beside each name; only the
+     words on the option are translated, and sorted the way they read. */
+  const selectable = useMemo(() => getSelectableCompanions(effLevel)
+    .map((c) => ({ ...c, shown: creatureName(c.name) }))
+    .sort((a, b) => a.shown.localeCompare(b.shown)), [effLevel, ready]);
 
   if (!player) return null;
 
@@ -125,7 +129,7 @@ export default function AnimalCompanionCard() {
                 <option value="">{t('Select a companion…')}</option>
                 {selectable.map((c) => (
                   <option key={c.ref} value={c.ref}>
-                    {c.label}{c.aquatic ? t(' (aquatic)') : ''}
+                    {c.adjustment ? tx('{0} ({1}lv)', c.shown, c.adjustment) : c.shown}{c.aquatic ? t(' (aquatic)') : ''}
                   </option>
                 ))}
               </select>
