@@ -72,7 +72,10 @@ export default function AttackRollSheet({ attack, onClose }) {
 
   return (
     <BottomSheet open={open} onClose={onClose} eyebrow={t('Attack roll')} title={attack?.name}>
-      {result && (
+      {/* Both, not just the result: on the render that closes the sheet the
+          attack is already gone while the last result is still held, and the
+          content reads attack.bonus — that crash took the whole page down. */}
+      {attack && result && (
         <div className={['attack-roll', mood].filter(Boolean).join(' ')} aria-live="polite">
           <div className="attack-roll-hit">
             <span className={['attack-roll-d20', rolling ? 'is-rolling' : 'is-settled'].join(' ')}>

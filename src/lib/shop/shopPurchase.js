@@ -78,8 +78,11 @@ export function inventoryArgsFor(item, quantity) {
   const opts = {};
   if (item?.Bonus != null && !Number.isNaN(Number(item.Bonus))) opts.bonus = Number(item.Bonus);
   if (Array.isArray(item?.effectIds) && item.effectIds.length) opts.effectIds = item.effectIds;
+  /* The stored name is the item's identity, as src/data spells it — the
+     bonus and effects are their own fields and are composed on the way to
+     the screen. The composed `Name` ("Longsword +1") would show "+1 +1". */
   return {
-    name: item?.Name ?? 'Unknown',
+    name: item?.BaseName || item?.Name || 'Unknown',
     type: item?.ItemType || 'Item',
     number,
     link: item?.Link || '',

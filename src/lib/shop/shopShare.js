@@ -254,7 +254,7 @@ export function parseSharedShop(encodedString) {
 }
 
 /**
- * Turn shared shop stock into display items: [{ Name, Number, Cost, stockIndex, Link?, Bonus?, ItemType?, effectIds? }].
+ * Turn shared shop stock into display items: [{ Name, Number, Cost, stockIndex, Link?, BaseName?, Bonus?, ItemType?, effectIds? }].
  *
  * `stockIndex` points back at the row in `stock` this came from. Buying has to
  * decrement that row, and it cannot find it by position: sold-out rows are
@@ -303,6 +303,11 @@ export function sharedStockToDisplayItems(stock) {
           ItemType: itemType,
           stockIndex: i,
         };
+        /* The item as src/data spells it. `Name` is composed — a generated
+           magic item carries its effects and +N inside it — so it is fine to
+           read but not to store: the bonus and effects travel as their own
+           fields, and composing them onto `Name` again doubled them. */
+        if (base?.Name) display.BaseName = base.Name;
         if (bonus != null) display.Bonus = bonus;
         if (Array.isArray(entry.effectIds) && entry.effectIds.length) display.effectIds = entry.effectIds;
         result.push(display);

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
-import { t, tx } from '../../../lib/i18n';
+import { t, tx, tName } from '../../../lib/i18n';
+import displayItemName, { itemCardTitle } from '../../../lib/item/displayItemName';
 import { addCardByLink, clearSharedShop, setSharedShopSheetOpen } from '../../../store/slices/appSlice';
 import { onBuyFromSharedShop } from '../../../store/thunks/playerSheetThunks';
 import { getEffectById } from '../../../lib/utils';
@@ -79,8 +80,10 @@ function ShopRow({ item, gold, onBuy, onOpenCard }) {
           aria-expanded={open}
         >
           <span className="shared-shop-row-name">
-            {item.Name}
-            <span className="shared-shop-row-type">{item.ItemType}</span>
+            {item.BaseName
+              ? displayItemName(item.BaseName, { bonus: item.Bonus, effectIds: item.effectIds })
+              : itemCardTitle(item.Name)}
+            <span className="shared-shop-row-type">{tName('itemTypes', item.ItemType)}</span>
           </span>
           <span className="shared-shop-row-right">
             <span className="shared-shop-row-left-count">{tx('{0} left', available)}</span>

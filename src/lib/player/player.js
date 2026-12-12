@@ -278,6 +278,21 @@ function sameEquippedItem(entry, item) {
   return stableOverrides(entry.overrides) === stableOverrides(item.overrides);
 }
 
+/* An item's magic as stored on either side — the bag row or a slot. */
+function writeMagic(target, { masterwork, bonus, effectIds }) {
+  if (masterwork === true) target.masterwork = true;
+  else delete target.masterwork;
+  const b = Math.max(0, Math.min(5, parseInt(bonus, 10) || 0));
+  if (b > 0) target.bonus = b;
+  else delete target.bonus;
+  if (Array.isArray(effectIds)) target.effectIds = effectIds.filter((n) => Number.isInteger(n));
+}
+
+function writeOverrides(target, normalized) {
+  if (normalized) target.overrides = normalized;
+  else delete target.overrides;
+}
+
 /* The four free slots at the bottom of the equipment grid. Not hands, not
    armor: worn and carried gear — a cloak, a ring, a wondrous item. Order is
    display order.
@@ -7092,8 +7107,37 @@ class Player {
     const entry = this.inventory[index];
     if (!entry) return;
     const normalized = normalizeOverrides(overrides);
-    if (normalized) entry.overrides = normalized;
-    else delete entry.overrides;
+    this._editItemEverywhere({ row: entry }, (target) => writeOverrides(target, normalized));
+  }
+
+  /**
+   * Apply one edit to an item wherever the character has it: the bag row and
+   * every slot holding that same item (both hands of a two-handed grip).
+   *
+   * The two sides are matched by identity — name, link, masterwork, bonus,
+   * effects, overrides — so an edit made on only one of them split them: the
+   * sword in hand kept its old bonus, and once the row no longer matched,
+   * dropping it from the bag left it equipped. Everything is found *before*
+   * the edit, while the two still agree.
+   *
+   * @param {{row?: object, slot?: string}} from the side the edit was made on
+   * @param {function(object): void} apply writes the edit onto one entry
+   */
+  _editItemEverywhere({ row, slot }, apply) {
+    const equipment = this.getEquipment();
+    const inventory = Array.isArray(this.inventory) ? this.inventory : [];
+    const origin = slot ? equipment[slot] : null;
+    const bagRow = row ?? inventory.find((item) => sameEquippedItem(origin, item));
+    const slots = Object.keys(equipment).filter((key) => (
+      key === slot
+      || (bagRow && sameEquippedItem(equipment[key], bagRow))
+      || (origin && key !== slot && sameEquippedItem(equipment[key], {
+        Name: origin.name, Link: origin.link, masterwork: origin.masterwork,
+        bonus: origin.bonus, effectIds: origin.effectIds, overrides: origin.overrides,
+      }))
+    ));
+    if (bagRow) apply(bagRow);
+    slots.forEach((key) => apply(equipment[key]));
   }
 
   /**
@@ -7154,8 +7198,7 @@ class Player {
     const entry = this.equipment[slot];
     if (!entry || typeof entry !== 'object') return;
     const normalized = normalizeOverrides(overrides);
-    if (normalized) entry.overrides = normalized;
-    else delete entry.overrides;
+    this._editItemEverywhere({ slot }, (target) => writeOverrides(target, normalized));
   }
 
   /**
@@ -7167,17 +7210,11 @@ class Player {
     if (typeof index !== 'number' || index < 0 || index >= this.inventory.length) return;
     const entry = this.inventory[index];
     if (!entry) return;
-    if (masterwork === true) entry.masterwork = true;
-    else delete entry.masterwork;
-    const b = Math.max(0, Math.min(5, parseInt(bonus, 10) || 0));
-    if (b > 0) entry.bonus = b;
-    else delete entry.bonus;
-    if (Array.isArray(effectIds)) {
-      entry.effectIds = effectIds.filter((n) => Number.isInteger(n));
-    }
     const normalized = normalizeOverrides(overrides);
-    if (normalized) entry.overrides = normalized;
-    else delete entry.overrides;
+    this._editItemEverywhere({ row: entry }, (target) => {
+      writeMagic(target, { masterwork, bonus, effectIds });
+      writeOverrides(target, normalized);
+    });
   }
 
   /** Atomic update of an equipment slot entry's magical fields. */
@@ -7185,17 +7222,11 @@ class Player {
     if (!slot || !this.equipment || typeof this.equipment !== 'object') return;
     const entry = this.equipment[slot];
     if (!entry || typeof entry !== 'object') return;
-    if (masterwork === true) entry.masterwork = true;
-    else delete entry.masterwork;
-    const b = Math.max(0, Math.min(5, parseInt(bonus, 10) || 0));
-    if (b > 0) entry.bonus = b;
-    else delete entry.bonus;
-    if (Array.isArray(effectIds)) {
-      entry.effectIds = effectIds.filter((n) => Number.isInteger(n));
-    }
     const normalized = normalizeOverrides(overrides);
-    if (normalized) entry.overrides = normalized;
-    else delete entry.overrides;
+    this._editItemEverywhere({ slot }, (target) => {
+      writeMagic(target, { masterwork, bonus, effectIds });
+      writeOverrides(target, normalized);
+    });
   }
 
   // —— Gold ——

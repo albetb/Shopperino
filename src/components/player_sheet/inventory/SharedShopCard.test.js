@@ -213,23 +213,23 @@ describe('the same card in Italian', () => {
     expect(screen.getByText('3 oggetti')).toBeInTheDocument();
     openDrawerIt();
     expect(screen.getByText('42.50 mo')).toBeInTheDocument();
-    openRow('Dagger');
-    fireEvent.click(within(rowBox('Dagger')).getByRole('button', { name: /Compra per/i }));
+    openRow('Pugnale');
+    fireEvent.click(within(rowBox('Pugnale')).getByRole('button', { name: /Compra per/i }));
   });
 
   test('the shortfall and remaining notes translate around the same figure', () => {
     setLanguage('it');
     renderCard({ gold: 1 });
     openDrawerIt();
-    openRow('Dagger');
-    expect(within(rowBox('Dagger')).getByText(/più di quanto porti con te/i)).toBeInTheDocument();
+    openRow('Pugnale');
+    expect(within(rowBox('Pugnale')).getByText(/più di quanto porti con te/i)).toBeInTheDocument();
   });
 
   test('an affordable purchase says what is left, in Italian', () => {
     setLanguage('it');
     renderCard({ gold: 100 });
     openDrawerIt();
-    openRow('Dagger');
-    expect(within(rowBox('Dagger')).getByText(/Ti restano/i)).toBeInTheDocument();
+    openRow('Pugnale');
+    expect(within(rowBox('Pugnale')).getByText(/Ti restano/i)).toBeInTheDocument();
   });
 });

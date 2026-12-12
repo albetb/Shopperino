@@ -30,3 +30,12 @@ test('a natural 20 glows, threatens and shows the critical damage', () => {
   expect(screen.getByText('Critical damage (×2)')).toBeInTheDocument();
   expect(screen.getByText('14')).toBeInTheDocument();
 });
+
+test('closing the sheet does not crash the page', () => {
+  jest.useFakeTimers();
+  rollDie.mockImplementation(() => 10);
+  const { rerender } = render(<AttackRollSheet attack={sword} onClose={() => {}} />);
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(() => rerender(<AttackRollSheet attack={null} onClose={() => {}} />)).not.toThrow();
+  expect(document.querySelector('.attack-roll')).toBe(null);
+});
