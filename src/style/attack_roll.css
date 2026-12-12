@@ -1,0 +1,165 @@
+/* Attack roll sheet (AttackRollSheet.jsx). Sizes in rem per CLAUDE.md. */
+
+.attack-roll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.attack-roll-hit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The d20 face: fixed size so a scrambling number does not move the layout. */
+.attack-roll-d20 {
+  flex: 0 0 4rem;
+  width: 4rem;
+  height: 4rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 0.125rem solid var(--border);
+  background: var(--bg-elev);
+  font: 700 var(--font-size-2xl, 1.6rem)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.attack-roll-d20.is-rolling {
+  color: var(--ink-muted);
+  opacity: 0.6;
+  transform: rotate(-6deg);
+}
+.attack-roll-d20.is-settled {
+  animation: attack-roll-land var(--t-slow, 320ms) var(--ease) 1;
+}
+
+.attack-roll-hit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.attack-roll-total {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl, 2rem);
+  line-height: 1.1;
+}
+.attack-roll-sum {
+  font-size: var(--font-size-xs);
+}
+
+.attack-roll-banner {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+.attack-roll-banner.is-natural20 {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.attack-roll-banner.is-fumble {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.attack-roll-damage,
+.attack-roll-threat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 0.0625rem solid var(--border-soft);
+}
+.attack-roll-threat-title {
+  color: var(--warn);
+}
+
+/* Label · the dice that made it · the number. */
+.attack-roll-line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.attack-roll-dice {
+  font-family: var(--font-mono, var(--font-ui));
+  font-size: var(--font-size-xs);
+  text-align: right;
+}
+.attack-roll-value {
+  min-width: 2.5rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl, 1.3rem);
+}
+.attack-roll-line.is-critical .attack-roll-value {
+  color: var(--warn);
+}
+.attack-roll-note {
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.attack-roll-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+/* A natural 20: the die glows gold and pulses once, gently. */
+.attack-roll.is-natural20 .attack-roll-d20 {
+  border-color: var(--warn);
+  color: var(--warn);
+  animation: attack-roll-gold 1.4s var(--ease) 1;
+  box-shadow: 0 0 1rem color-mix(in oklch, var(--warn) 45%, transparent);
+}
+.attack-roll.is-natural20 .attack-roll-total {
+  color: var(--warn);
+}
+
+/* A natural 1: the die goes red and shakes. */
+.attack-roll.is-natural1 .attack-roll-d20 {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-bg);
+  animation: attack-roll-shake 0.45s var(--ease) 1;
+}
+.attack-roll.is-natural1 .attack-roll-total {
+  color: var(--danger);
+  text-decoration: line-through;
+}
+
+@keyframes attack-roll-land {
+  0%   { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes attack-roll-gold {
+  0%   { transform: scale(1.2); box-shadow: 0 0 2rem color-mix(in oklch, var(--warn) 80%, transparent); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); box-shadow: 0 0 1rem color-mix(in oklch, var(--warn) 45%, transparent); }
+}
+@keyframes attack-roll-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-0.3rem) rotate(-4deg); }
+  40% { transform: translateX(0.3rem) rotate(4deg); }
+  60% { transform: translateX(-0.2rem); }
+  80% { transform: translateX(0.2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attack-roll-d20,
+  .attack-roll.is-natural20 .attack-roll-d20,
+  .attack-roll.is-natural1 .attack-roll-d20 { animation: none; transform: none; }
+}
+
+/* The die button at the end of each attack row. */
+.attack-roll-button {
+  flex-shrink: 0;
+}

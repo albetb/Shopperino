@@ -43,19 +43,19 @@ describe('critical profiles, and Improved Critical widening them', () => {
 
   test('the profile shows unchanged without the feat', () => {
     const p = make();
-    expect(p.getWeaponCritical(weapon('longsword'))).toEqual({ text: '19-20/x2', improved: false });
-    expect(p.getWeaponCritical(weapon('warhammer'))).toEqual({ text: 'x3', improved: false });
+    expect(p.getWeaponCritical(weapon('longsword'))).toMatchObject({ text: '19-20/x2', improved: false });
+    expect(p.getWeaponCritical(weapon('warhammer'))).toMatchObject({ text: 'x3', improved: false });
   });
 
   test('Improved Critical widens only the weapon it names', () => {
     const p = make({ feats: ['Improved critical (Longsword)'] });
-    expect(p.getWeaponCritical(weapon('longsword'))).toEqual({ text: '17-20/x2', improved: true });
-    expect(p.getWeaponCritical(weapon('dagger'))).toEqual({ text: '19-20/x2', improved: false });
+    expect(p.getWeaponCritical(weapon('longsword'))).toMatchObject({ text: '17-20/x2', improved: true });
+    expect(p.getWeaponCritical(weapon('dagger'))).toMatchObject({ text: '19-20/x2', improved: false });
   });
 
   test('a 20-only weapon becomes 19-20', () => {
     const p = make({ feats: ['Improved critical (Warhammer)'] });
-    expect(p.getWeaponCritical(weapon('warhammer'))).toEqual({ text: '19-20/x3', improved: true });
+    expect(p.getWeaponCritical(weapon('warhammer'))).toMatchObject({ text: '19-20/x3', improved: true });
   });
 
   test('the net still has no profile even with the feat', () => {
@@ -166,4 +166,12 @@ describe('spell save DC, and Spell Focus lifting it', () => {
   test('a class with no spellcasting has no DC to report', () => {
     expect(make({ cls: 'Fighter' }).getSpellSaveDC(1, 'Evocation')).toBe(null);
   });
+});
+
+test('the critical profile carries its numbers for the attack roller', () => {
+  const p = new Player();
+  p.feats = ['Improved critical (Longsword)'];
+  const crit = p.getWeaponCritical(getItemByRef('items/Weapon/longsword').raw);
+  expect(crit.low).toBe(17);
+  expect(crit.multiplier).toBe(2);
 });

@@ -32,6 +32,7 @@ import SpellLink from '../common/spell_link';
 import Card from '../common/Card';
 import StatPill from '../common/StatPill';
 import StatInfo from '../common/StatInfo';
+import AttackRollSheet from './AttackRollSheet';
 import displayItemName from '../../lib/item/displayItemName';
 import CombatStancesRow from './combat_stances_row';
 import ActionFeatsRow from './action_feats_row';
@@ -89,6 +90,9 @@ export default function CombatPage() {
 
   const { feedback: hpFeedback, show: showHpFeedback } = useHpFeedback();
   const [portraitOpen, setPortraitOpen] = useState(false);
+  /* The attack row whose die was pressed: `{ name, bonus, damage, threatLow,
+     multiplier }`, every number as the row shows it. Null when closed. */
+  const [rolledAttack, setRolledAttack] = useState(null);
   const [editMaxLife, setEditMaxLife] = useState(false);
   const [tempMaxLife, setTempMaxLife] = useState(10);
   const [editBonusLife, setEditBonusLife] = useState(false);
@@ -809,6 +813,16 @@ export default function CombatPage() {
                   <span className="sh-row-h" style={{ gap: 'var(--space-2)' }}>
                     <Pill tone="accent">{line.bonus >= 0 ? '+' : ''}{line.bonus ?? 0}</Pill>
                     {line.damage && <Pill tone="default">{line.damage}</Pill>}
+                    {/* A natural weapon threatens on a 20 alone, for double. */}
+                    <IconButton
+                      icon="casino"
+                      ghost
+                      size="sm"
+                      className="attack-roll-button"
+                      aria-label={tx('Roll {0}', attackName(line.name))}
+                      title={tx('Roll {0}', attackName(line.name))}
+                      onClick={() => setRolledAttack({ name: attackName(line.name), bonus: line.bonus ?? 0, damage: line.damage || '', threatLow: 20, multiplier: 2 })}
+                    />
                   </span>
                 </div>
               ))}
@@ -906,6 +920,15 @@ export default function CombatPage() {
                         }}
                         situational={player.getWeaponSituationalContributions?.() ?? []}
                       />
+                      <IconButton
+                      icon="casino"
+                      ghost
+                      size="sm"
+                      className="attack-roll-button"
+                      aria-label={tx('Roll {0}', w.displayName)}
+                      title={tx('Roll {0}', w.displayName)}
+                      onClick={() => setRolledAttack({ name: w.displayName, bonus: ab, damage: dmg, threatLow: crit?.low ?? null, multiplier: crit?.multiplier ?? 2 })}
+                    />
                     </span>
                   </div>
                 );
@@ -943,6 +966,15 @@ export default function CombatPage() {
                 <span className="sh-row-h" style={{ gap: 'var(--space-2)' }}>
                   <Pill tone={attackTone(player.getPunchAttackDeviation?.() ?? 0)}>{punchAttack >= 0 ? '+' : ''}{punchAttack}</Pill>
                   <Pill tone={punchDmgAffected ? 'warn' : 'default'}>{punchDamage}</Pill>
+                  <IconButton
+                      icon="casino"
+                      ghost
+                      size="sm"
+                      className="attack-roll-button"
+                      aria-label={tx('Roll {0}', t('Punch'))}
+                      title={tx('Roll {0}', t('Punch'))}
+                      onClick={() => setRolledAttack({ name: t('Punch'), bonus: punchAttack, damage: punchDamage, threatLow: punchCrit.low ?? 20, multiplier: punchCrit.multiplier ?? 2 })}
+                    />
                 </span>
               </div>
             </div>
@@ -1172,6 +1204,7 @@ export default function CombatPage() {
       {/* Class-specific cards — see class_feature_cards.jsx for the registry */}
       <ClassFeatureCards />
     </div>
+    <AttackRollSheet attack={rolledAttack} onClose={() => setRolledAttack(null)} />
     <PortraitEditorSheet
       open={portraitOpen}
       onClose={() => setPortraitOpen(false)}

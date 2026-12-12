@@ -83,7 +83,7 @@ describe('the critical profile the sheet prints', () => {
     const p = fighter();
     p.feats = ['Improved critical (Warhammer)'];
     expect(p.getWeaponCritical(getItemByRef('items/Weapon/warhammer').raw))
-      .toEqual({ text: '19-20/x3', improved: true });
+      .toMatchObject({ text: '19-20/x3', improved: true });
   });
 });
 

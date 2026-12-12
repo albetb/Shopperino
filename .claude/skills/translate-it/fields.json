@@ -111,6 +111,7 @@
     "src/data/races.json": {
       "translate": [
         "races/*/traits/#/description",
+        "races/*/shortTraits/#",
         "races/*/speedNote",
         "races/*/racialACBonuses/#/against",
         "races/*/racialAttackBonuses/#/against",

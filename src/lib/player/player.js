@@ -36,6 +36,7 @@ import {
   scrollUseMagicDeviceDC,
 } from '../item/scrolls';
 import { resolveWornEffect } from '../item/wornEffects';
+import { parseMultiplier } from '../attackRoll';
 import {
   resolveHeldItem,
   getHeldItemSpells,
@@ -4677,13 +4678,13 @@ class Player {
    * here rather than read — but Improved Critical still reaches it, because
    * "Unarmed strike" is a legal choice for the feat.
    *
-   * @returns {{text: string, improved: boolean}}
+   * @returns {{text: string, improved: boolean, low: number, multiplier: number}}
    */
   getPunchCritical() {
     const improved = hasImprovedCritical(this.getFeats(), UNARMED_STRIKE);
     const low = improved ? widenThreatRange(20) : 20;
     // Same rule as a weapon's: a bare natural 20 is the default and goes unsaid.
-    return { text: low >= 20 ? 'x2' : `${low}-20/x2`, improved };
+    return { text: low >= 20 ? 'x2' : `${low}-20/x2`, improved, low, multiplier: 2 };
   }
 
   /**
@@ -4693,7 +4694,10 @@ class Player {
    * Answers null for a weapon that cannot score one at all (the net), which is
    * the signal to print nothing rather than a blank profile.
    *
-   * @returns {{text: string, improved: boolean} | null}
+   * `low` is the lowest natural roll that threatens and `multiplier` the
+   * number, for the attack roller.
+   *
+   * @returns {{text: string, improved: boolean, low: number, multiplier: number} | null}
    */
   getWeaponCritical(weaponItem) {
     const parsed = parseCritical(weaponItem?.Critical);
@@ -4704,7 +4708,7 @@ class Player {
        left unsaid — only a range that is actually wider is worth the space.
        The multiplier always shows, because that one does differ per weapon. */
     const text = low >= 20 ? parsed.multiplier : `${low}-20/${parsed.multiplier}`;
-    return { text, improved };
+    return { text, improved, low, multiplier: parseMultiplier(parsed.multiplier) };
   }
 
   /**
