@@ -169,3 +169,30 @@ describe('load caps Dexterity and penalises checks', () => {
     expect(p.getSkillCheckPenalty()).toBe(0);
   });
 });
+
+describe('armor check penalty', () => {
+  const chainmail = (opts = {}) => {
+    const p = make('Human', 'Fighter');
+    p.equipItem('armor', { name: 'Chainmail', link: 'items/Armor/chainmail', ...opts });
+    return p;
+  };
+
+  test('chainmail is -5, masterwork -4, and +1 chainmail -4 too', () => {
+    expect(chainmail().getSkillCheckPenalty()).toBe(5);
+    expect(chainmail({ masterwork: true }).getSkillCheckPenalty()).toBe(4);
+    expect(chainmail({ bonus: 1 }).getSkillCheckPenalty()).toBe(4);
+  });
+
+  test('a shield adds its own penalty to the armor', () => {
+    const p = chainmail();
+    p.equipItem('lh1', { name: 'Shield, heavy steel', link: 'items/Shield/shield-heavy-steel' });
+    expect(p.getShieldCheckPenalty()).toBeGreaterThan(0);
+    expect(p.getSkillCheckPenalty()).toBe(5 + p.getShieldCheckPenalty());
+  });
+
+  test('an edit on the item card wins over the data', () => {
+    const p = chainmail({ overrides: { 'Armor Check Penalty': '-2', 'Maximum Dex Bonus': '+4' } });
+    expect(p.getSkillCheckPenalty()).toBe(2);
+    expect(p.getMaxDexBonus()).toBe(4);
+  });
+});

@@ -19,13 +19,18 @@ import { rollDie } from './dice';
 
 /**
  * Read a damage string the sheet shows ("1d8+3", "2d6-1", "1d3") into dice and
- * bonus. A double weapon's "1d8/1d8" reads its first head. Null when there is
+ * bonus. A double weapon's "1d8/1d6+3" reads its first head, with the bonus. Null when there is
  * no die expression at all.
  *
  * @returns {{count: number, sides: number, bonus: number} | null}
  */
 export function parseDamage(text) {
-  const head = String(text ?? '').split('/')[0].replace(/\s+/g, '');
+  /* A double weapon reads "1d8/1d6+3": the bonus sits after the last head
+     but belongs to both, so it is taken off the end before the head is cut. */
+  const raw = String(text ?? '').replace(/\s+/g, '');
+  const tail = raw.match(/([+-]\d+)$/);
+  const heads = tail && raw.includes('d') ? raw.slice(0, -tail[1].length) : raw;
+  const head = `${heads.split('/')[0]}${tail && raw.includes('d') ? tail[1] : ''}`;
   const match = head.match(/^(\d*)d(\d+)([+-]\d+)?$/i);
   if (!match) {
     const flat = head.match(/^[+-]?\d+$/);
@@ -58,6 +63,9 @@ function rollDamageOnce(dmg, die) {
  * @param {number|null} attack.threatLow lowest natural roll that threatens
  *   (20 for most weapons); null for a weapon that cannot crit
  * @param {number} [attack.multiplier=2]
+ * @param {Array<{key: string, count: number, sides: number}>} [attack.extraDice]
+ *   damage that rides on a hit but is never multiplied — sneak attack. Rolled
+ *   whenever damage is, skipped on a natural 1.
  * @param {function(number): number} [die] a die roller, for tests
  * @returns {{
  *   d20: number, total: number, natural20: boolean, natural1: boolean,
@@ -75,7 +83,7 @@ export function rollAttack(attack, die = rollDie) {
   const total = d20 + bonus;
 
   if (natural1) {
-    return { d20, total, natural20, natural1, threat: false, confirm: null, damage: null, critical: null };
+    return { d20, total, natural20, natural1, threat: false, confirm: null, damage: null, critical: null, extras: [] };
   }
 
   const low = attack?.threatLow;
@@ -95,5 +103,14 @@ export function rollAttack(attack, die = rollDie) {
     critical = { multiplier, parts, total: parts.reduce((sum, p) => sum + p.total, 0) };
   }
 
-  return { d20, total, natural20, natural1, threat, confirm, damage, critical };
+  /* Precision dice are added once, critical or not (combat.md "Multiplying
+     damage": sneak attack is never multiplied). */
+  const extras = (Array.isArray(attack?.extraDice) ? attack.extraDice : [])
+    .filter((x) => Number(x?.count) > 0 && Number(x?.sides) > 0)
+    .map((x) => {
+      const rolls = Array.from({ length: Number(x.count) }, () => die(Number(x.sides)));
+      return { key: x.key, count: Number(x.count), sides: Number(x.sides), rolls, total: rolls.reduce((a, b) => a + b, 0) };
+    });
+
+  return { d20, total, natural20, natural1, threat, confirm, damage, critical, extras };
 }

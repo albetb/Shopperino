@@ -291,10 +291,40 @@ export function loadApp() {
   return readSavedApp().app;
 }
 
+/* Who wants to hear whether the last save worked. A save that fails —
+   almost always the ~5 MB localStorage quota — used to throw out of whatever
+   thunk called it, half-way through, and the change looked kept on screen
+   until the page was reloaded. Now it is caught and reported. */
+const saveListeners = new Set();
+
+/**
+ * Be told after every save whether it worked: `listener(ok, error)`.
+ * @returns {function(): void} unsubscribe
+ */
+export function onSaveResult(listener) {
+  saveListeners.add(listener);
+  return () => saveListeners.delete(listener);
+}
+
+/**
+ * @returns {boolean} whether the app reached localStorage. The caller's state
+ *   is kept either way — the session goes on; only the save is missing.
+ */
 export function saveApp(app) {
-  if (!app || typeof app !== 'object') return;
-  const toSave = compactApp({ ...app, v: CURRENT_VERSION });
-  localStorage.setItem(ROOT_KEY, compressToUTF16(JSON.stringify(toSave)));
+  if (!app || typeof app !== 'object') return false;
+  let ok = true;
+  let error = null;
+  try {
+    const toSave = compactApp({ ...app, v: CURRENT_VERSION });
+    localStorage.setItem(ROOT_KEY, compressToUTF16(JSON.stringify(toSave)));
+  } catch (e) {
+    ok = false;
+    error = e;
+  }
+  saveListeners.forEach((listener) => {
+    try { listener(ok, error); } catch (_) { /* a listener never breaks a save */ }
+  });
+  return ok;
 }
 
 //#endregion

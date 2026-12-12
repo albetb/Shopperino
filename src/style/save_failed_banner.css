@@ -1,0 +1,27 @@
+/* A failed save (SaveFailedBanner.jsx): pinned to the bottom of the screen,
+   above everything, so it is seen whatever tab is open. */
+.save-failed-banner {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 0.0625rem solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+.save-failed-banner > .material-symbols-outlined {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+.save-failed-banner-text {
+  flex: 1 1 auto;
+}

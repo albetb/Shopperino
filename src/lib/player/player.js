@@ -278,6 +278,20 @@ function sameEquippedItem(entry, item) {
   return stableOverrides(entry.overrides) === stableOverrides(item.overrides);
 }
 
+/**
+ * An armor's or shield's check penalty as a positive number. A card edit on
+ * the equipped entry wins over the data; masterwork, and so every magic item
+ * (bonus > 0), takes 1 off (equipment.md "Masterwork armor and shields").
+ */
+function checkPenaltyOf(raw, entry) {
+  const override = entry?.overrides?.['Armor Check Penalty'];
+  const val = override !== undefined ? override : raw?.['Armor Check Penalty'];
+  if (!val || val === '—') return 0;
+  const base = Math.abs(parseInt(String(val), 10)) || 0;
+  const masterwork = !!entry?.masterwork || (Number(entry?.bonus) || 0) > 0;
+  return Math.max(0, base - (masterwork ? 1 : 0));
+}
+
 /* An item's magic as stored on either side — the bag row or a slot. */
 function writeMagic(target, { masterwork, bonus, effectIds }) {
   if (masterwork === true) target.masterwork = true;
@@ -3665,6 +3679,8 @@ class Player {
         effectIds: main.itemData?.effectIds,
         attack: calculateWeaponAttackBonus(this, main) + penalties.main,
         damage: calculateWeaponDamage(this, main),
+        // The threat range and multiplier, for the attack roller.
+        critical: this.getWeaponCritical(main.weaponItem),
       },
       offHand: {
         name: offHand.name,
@@ -3676,6 +3692,7 @@ class Player {
         // five worse than the one before it.
         attacks: Array.from({ length: 1 + extraOffHandAttacks }, (_, i) => offBase - i * 5),
         damage: calculateWeaponDamage(this, offData),
+        critical: this.getWeaponCritical(offHand.weaponItem),
       },
     };
   }
@@ -4036,8 +4053,10 @@ class Player {
     if (this.isEquipmentMelded()) return Infinity;
     const armor = this.getEquippedArmorRaw();
     if (!armor) return Infinity;
-    const val = armor['Maximum Dex Bonus'];
-    if (val === undefined || val === null || val === '—') return Infinity;
+    /* An edit made on the item card wins, as it does for the AC bonus. */
+    const override = this.equipment?.armor?.overrides?.['Maximum Dex Bonus'];
+    const val = override !== undefined ? override : armor['Maximum Dex Bonus'];
+    if (val === undefined || val === null || val === '' || val === '—') return Infinity;
     const parsed = parseInt(String(val).replace('+', ''), 10);
     return isNaN(parsed) ? Infinity : parsed;
   }
@@ -4069,19 +4088,34 @@ class Player {
    * the armor and nothing else.
    */
   getSkillCheckPenalty() {
-    return Math.max(this.getArmorCheckPenalty(), this.getLoadCheckPenalty());
+    /* Armor and shield add up (equipment.md "Armor check penalty"); the load
+       is then compared against that figure, never added to it. */
+    const worn = this.getArmorCheckPenalty() + this.getShieldCheckPenalty();
+    return Math.max(worn, this.getLoadCheckPenalty());
   }
 
   /**
-   * Armor check penalty from equipped armor. Returns 0 if no penalty or no armor.
+   * Armor check penalty from equipped armor, as a positive number. 0 with no
+   * armor. Masterwork — and every magic armor is masterwork — takes 1 off.
    */
   getArmorCheckPenalty() {
     if (this.isEquipmentMelded()) return 0;
     const armor = this.getEquippedArmorRaw();
     if (!armor) return 0;
-    const val = armor['Armor Check Penalty'];
-    if (!val || val === '—') return 0;
-    return Math.abs(parseInt(String(val), 10)) || 0;
+    return checkPenaltyOf(armor, this.equipment?.armor);
+  }
+
+  /**
+   * The shield's own armor check penalty, as a positive number, on the same
+   * terms: masterwork or magic takes 1 off, a card edit wins.
+   */
+  getShieldCheckPenalty() {
+    const shield = this.getEquippedShieldRaw();
+    if (!shield) return 0;
+    const entry = ['lh1', 'rh1', 'lh2', 'rh2']
+      .map((slot) => this.equipment?.[slot])
+      .find((e) => e?.link && /\/(Shield|Specific Shield)\//.test(e.link));
+    return checkPenaltyOf(shield, entry);
   }
 
   /**
@@ -4655,11 +4689,7 @@ class Player {
   getArmorProficiencyAttackPenalty() {
     let penalty = 0;
     if (!this.isProficientWithArmor()) penalty -= this.getArmorCheckPenalty();
-    if (!this.isProficientWithShield()) {
-      const shield = this.getEquippedShieldRaw();
-      const acp = shield?.['Armor Check Penalty'];
-      if (acp && acp !== '—') penalty -= Math.abs(parseInt(String(acp), 10)) || 0;
-    }
+    if (!this.isProficientWithShield()) penalty -= this.getShieldCheckPenalty();
     return penalty;
   }
 
@@ -5192,28 +5222,54 @@ class Player {
    * dice themselves are not a contribution, since they are not added to
    * anything; they are reported by `getWeaponDamageDice`.
    */
+  /**
+   * The Strength a weapon adds to its damage, and the label that says how.
+   * The one place the rule lives: `calculateWeaponDamage` and the damage
+   * breakdown both read it, so the number and its explanation cannot drift.
+   *
+   * - Melee: the modifier; ×1.5 in two hands; ×½ in the off hand.
+   * - Thrown weapons and slings: the modifier, like a melee weapon.
+   * - Composite bows: the bonus (their pull is rated for it).
+   * - Other bows: a penalty only — a weak archer is weaker, a strong one is
+   *   not stronger.
+   * - Crossbows: nothing.
+   * - A penalty is never multiplied or halved: it applies whole.
+   * (equipment.md "Strength bonus to damage", combat.md "Damage")
+   *
+   * @returns {{value: number, label: string}}
+   */
+  getWeaponStrengthDamage(weaponData) {
+    const data = weaponData?.weaponItem ? weaponData : { weaponItem: weaponData };
+    const { weaponItem, isTwoHanded, isOffHand } = data;
+    const none = { value: 0, label: 'Strength' };
+    if (!weaponItem) return none;
+    const type = getWeaponType(weaponItem);
+    const strMod = this.getStrMod();
+    if (type.isMelee) {
+      if (isTwoHanded) {
+        return { value: strMod >= 0 ? Math.floor(strMod * 1.5) : strMod, label: 'Strength (two-handed)' };
+      }
+      if (isOffHand) {
+        return { value: strMod >= 0 ? Math.floor(strMod / 2) : strMod, label: 'Strength (off-hand)' };
+      }
+      return { value: strMod, label: 'Strength' };
+    }
+    if (type.isCompositeRanged) return { value: Math.max(0, strMod), label: 'Strength' };
+    if (type.isRanged) {
+      const name = String(weaponItem.Name || '').toLowerCase();
+      if (name.includes('crossbow')) return none;
+      if (name.includes('bow')) return { value: Math.min(0, strMod), label: 'Strength' };
+      return { value: strMod, label: 'Strength' };
+    }
+    return none;
+  }
+
   getWeaponDamageContributions(weaponData) {
     const data = weaponData?.weaponItem ? weaponData : { weaponItem: weaponData };
     const { weaponItem, isTwoHanded, isOffHand, itemData } = data;
     if (!weaponItem) return [];
     const type = getWeaponType(weaponItem);
-    const strMod = this.getStrMod();
-
-    let strValue = 0;
-    let strLabel = 'Strength';
-    if (type.isMelee) {
-      if (isTwoHanded) {
-        strValue = Math.floor(strMod * 1.5);
-        strLabel = 'Strength (two-handed)';
-      } else if (isOffHand) {
-        strValue = strMod >= 0 ? Math.floor(strMod / 2) : strMod;
-        strLabel = 'Strength (off-hand)';
-      } else {
-        strValue = strMod;
-      }
-    } else if (type.isCompositeRanged) {
-      strValue = Math.max(0, strMod);
-    }
+    const { value: strValue, label: strLabel } = this.getWeaponStrengthDamage(data);
     const perfect = (weaponItem.isPerfect || weaponItem.Name?.toLowerCase().includes('perfect'))
       && (type.isMelee || type.isCompositeRanged) ? 1 : 0;
 

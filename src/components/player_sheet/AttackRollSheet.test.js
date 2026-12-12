@@ -18,13 +18,13 @@ afterEach(() => jest.useRealTimers());
 test('a natural 1 is a red miss with no damage', () => {
   rollWith(1);
   expect(screen.getByText('Natural 1: the attack misses automatically.')).toBeInTheDocument();
-  expect(document.querySelector('.attack-roll')).toHaveClass('is-natural1');
+  expect(document.querySelector('.attack-roll-block')).toHaveClass('is-natural1');
   expect(screen.queryByText(/^Damage/)).toBe(null);
 });
 
 test('a natural 20 glows, threatens and shows the critical damage', () => {
   rollWith(20);
-  expect(document.querySelector('.attack-roll')).toHaveClass('is-natural20');
+  expect(document.querySelector('.attack-roll-block')).toHaveClass('is-natural20');
   expect(screen.getByText('Critical threat')).toBeInTheDocument();
   /* Damage 4 + 3 = 7 each roll; ×2 is two rolls. */
   expect(screen.getByText('Critical damage (×2)')).toBeInTheDocument();
@@ -38,4 +38,21 @@ test('closing the sheet does not crash the page', () => {
   act(() => { jest.advanceTimersByTime(1000); });
   expect(() => rerender(<AttackRollSheet attack={null} onClose={() => {}} />)).not.toThrow();
   expect(document.querySelector('.attack-roll')).toBe(null);
+});
+
+test('a two-weapon round rolls every attack, with sneak attack on each', () => {
+  jest.useFakeTimers();
+  rollDie.mockImplementation((sides) => (sides === 20 ? 10 : 2));
+  const sneak = { extraDice: [{ key: 'sneak', count: 1, sides: 6 }] };
+  render(<AttackRollSheet
+    attack={{ name: 'Two-weapon attack', sequence: [
+      { label: 'Short sword', bonus: 3, damage: '1d6+2', threatLow: 19, multiplier: 2, ...sneak },
+      { label: 'Dagger (off hand)', bonus: 1, damage: '1d4+1', threatLow: 19, multiplier: 2, ...sneak },
+    ] }}
+    onClose={() => {}}
+  />);
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(document.querySelectorAll('.attack-roll-block')).toHaveLength(2);
+  expect(screen.getByText('Dagger (off hand)')).toBeInTheDocument();
+  expect(screen.getAllByText('With sneak attack')).toHaveLength(2);
 });

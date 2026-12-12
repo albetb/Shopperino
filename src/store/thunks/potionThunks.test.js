@@ -188,3 +188,12 @@ describe('ending things', () => {
     expect(countOf(p, 'Potion of Water breathing')).toBe(1);
   });
 });
+
+test('rest ends a rage left running, without fatiguing anyone', () => {
+  const p = pc('Barbarian', 5);
+  p.startRage();
+  expect(p.isRaging()).toBe(true);
+  storeWith(p).dispatch(onPlayerRest());
+  expect(p.isRaging()).toBe(false);
+  expect(p.getConditions?.().some((c) => c.name === 'Fatigued') ?? false).toBe(false);
+});

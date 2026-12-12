@@ -54,3 +54,18 @@ test('damage is never below 1', () => {
   const r = rollAttack({ bonus: 0, damage: '1d4-3', threatLow: 20 }, faces(10, 1));
   expect(r.damage.total).toBe(1);
 });
+
+test('sneak attack dice ride on a hit and are never multiplied', () => {
+  /* d20 19 (threat), damage 5, confirm 10, second crit roll 4, sneak 3 + 6. */
+  const r = rollAttack({
+    bonus: 2, damage: '1d8+3', threatLow: 19, multiplier: 2,
+    extraDice: [{ key: 'sneak', count: 2, sides: 6 }],
+  }, faces(19, 5, 10, 4, 3, 6));
+  expect(r.extras).toEqual([{ key: 'sneak', count: 2, sides: 6, rolls: [3, 6], total: 9 }]);
+  expect(r.critical.total).toBe(8 + 7);
+});
+
+test('a natural 1 rolls no sneak attack either', () => {
+  const r = rollAttack({ bonus: 2, damage: '1d6', threatLow: 20, extraDice: [{ key: 'sneak', count: 3, sides: 6 }] }, faces(1));
+  expect(r.extras).toEqual([]);
+});

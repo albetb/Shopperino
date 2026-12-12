@@ -9,6 +9,7 @@ import SpellbookSidebar from './components/menus/spellbook_sidebar/spellbook_sid
 import PlayerSheetSidebar from './components/menus/player_sheet_sidebar/player_sheet_sidebar';
 import PlayerSheetBottomNav from './components/player_sheet/PlayerSheetBottomNav';
 import TopMenu from './components/menus/top_menu';
+import SaveFailedBanner from './components/common/SaveFailedBanner';
 import { ShopInventory } from './components/shop';
 import SpellbookTable from './components/spellbook/spellbook_table';
 import SearchPage from './components/search/search_page';
@@ -309,6 +310,7 @@ export default function App() {
       <TopMenu />
       {currentTab !== 0 && <InfoSidebar />}
       {currentTabContent}
+      <SaveFailedBanner />
     </div>
   );
 }

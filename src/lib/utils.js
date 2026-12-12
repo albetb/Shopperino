@@ -416,27 +416,9 @@ export function calculateWeaponDamage(player, weaponData) {
   const column = naturalSize === 'Small' ? (weaponItem['Dmg (S)'] || '1d4') : (weaponItem['Dmg (M)'] || '1d6');
   const baseDamage = stepDamageDie(column, potionStep);
 
-  // Calculate damage bonus
-  let damageBonus = 0;
-
-  if (weaponType.isMelee) {
-    const strMod = player.getStrMod?.() ?? 0;
-    if (isTwoHanded) {
-      // Two-handed weapons get 1.5x STR modifier (rounded down)
-      damageBonus = Math.floor(strMod * 1.5);
-    } else if (isOffHand) {
-      // The off-hand weapon of a two-weapon pair gets half Strength, rounded
-      // down. A penalty is never halved, so a negative modifier applies whole.
-      damageBonus = strMod >= 0 ? Math.floor(strMod / 2) : strMod;
-    } else {
-      // One-handed weapons get full STR modifier
-      damageBonus = strMod;
-    }
-  } else if (weaponType.isCompositeRanged) {
-    // Composite ranged weapons (composite bow) can add STR modifier
-    const strMod = player.getStrMod?.() ?? 0;
-    damageBonus = Math.max(0, strMod); // Only positive bonuses for composite
-  }
+  // Strength: the model owns the rule (melee grips, thrown weapons, bows,
+  // crossbows, and a penalty that is never multiplied).
+  let damageBonus = player.getWeaponStrengthDamage?.(weaponData)?.value ?? 0;
 
   // Perfect weapons give +1 damage bonus (except perfect ranged non-composite, which give 0)
   const isPerfect = weaponItem.isPerfect || (weaponItem.Name?.toLowerCase().includes('perfect'));

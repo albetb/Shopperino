@@ -14,6 +14,7 @@ import { rosterFromTuples } from './monster/monsterRoster';
 export const loadApp = appState.loadApp;
 export const readSavedApp = appState.readSavedApp;
 export const saveApp = appState.saveApp;
+export const onSaveResult = appState.onSaveResult;
 export const getDefaultApp = appState.getDefaultApp;
 export const getWorldByIndex = appState.getWorldByIndex;
 export const getCityByIndex = appState.getCityByIndex;

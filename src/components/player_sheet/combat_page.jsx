@@ -448,6 +448,15 @@ export default function CombatPage() {
   const sneakAttackDice = player.getSneakAttackDice?.() ?? 0;
   const sneakAttackRange = player.getSneakAttackRange?.() ?? 0;
   const sneakAttackImmuneTypes = player.getSneakAttackImmuneTypes?.() ?? [];
+  /* What the attack roller adds for a rogue: the sneak attack dice, rolled on
+     every hit and shown apart, because whether they apply is the table's call
+     (flanking, a target denied its Dexterity, and the range for a ranged one). */
+  const sneakFor = (isRanged) => (sneakAttackDice > 0 ? {
+    extraDice: [{ key: 'sneak', count: sneakAttackDice, sides: 6 }],
+    extraNote: isRanged && sneakAttackRange > 0
+      ? tx('Sneak attack only if the target is denied its Dexterity bonus or you are flanking it, and within {0}.', u.distance(sneakAttackRange))
+      : t('Sneak attack only if the target is denied its Dexterity bonus or you are flanking it.'),
+  } : {});
   const damageReductions = player.getDamageReductions?.() ?? [];
   /* The monk's Diamond Soul. Spell resistance is a defense, so it sits with
      damage reduction beside the hit points both protect — the paladin's mount
@@ -927,7 +936,7 @@ export default function CombatPage() {
                       className="attack-roll-button"
                       aria-label={tx('Roll {0}', w.displayName)}
                       title={tx('Roll {0}', w.displayName)}
-                      onClick={() => setRolledAttack({ name: w.displayName, bonus: ab, damage: dmg, threatLow: crit?.low ?? null, multiplier: crit?.multiplier ?? 2 })}
+                      onClick={() => setRolledAttack({ name: w.displayName, bonus: ab, damage: dmg, threatLow: crit?.low ?? null, multiplier: crit?.multiplier ?? 2, ...sneakFor(getWeaponType(w.weaponItem).isRanged) })}
                     />
                     </span>
                   </div>
@@ -973,7 +982,7 @@ export default function CombatPage() {
                       className="attack-roll-button"
                       aria-label={tx('Roll {0}', t('Punch'))}
                       title={tx('Roll {0}', t('Punch'))}
-                      onClick={() => setRolledAttack({ name: t('Punch'), bonus: punchAttack, damage: punchDamage, threatLow: punchCrit.low ?? 20, multiplier: punchCrit.multiplier ?? 2 })}
+                      onClick={() => setRolledAttack({ name: t('Punch'), bonus: punchAttack, damage: punchDamage, threatLow: punchCrit.low ?? 20, multiplier: punchCrit.multiplier ?? 2, ...sneakFor(false) })}
                     />
                 </span>
               </div>
@@ -1022,6 +1031,45 @@ export default function CombatPage() {
                   <Pill tone={twoWeapon.hasFeat ? 'success' : 'warn'}>
                     {twoWeapon.penalties.main} / {twoWeapon.penalties.offHand}
                   </Pill>
+                  {/* The whole round at once: the main hand, then every
+                      off-hand attack the feats give, each with its penalty
+                      already inside the bonus the model computed. */}
+                  <IconButton
+                    icon="casino"
+                    ghost
+                    size="sm"
+                    className="attack-roll-button"
+                    aria-label={tx('Roll {0}', t('Two-weapon attack'))}
+                    title={tx('Roll {0}', t('Two-weapon attack'))}
+                    onClick={() => {
+                      const mainName = displayItemName(twoWeapon.main.name, twoWeapon.main);
+                      const offName = displayItemName(twoWeapon.offHand.name, twoWeapon.offHand);
+                      const several = twoWeapon.offHand.attacks.length > 1;
+                      setRolledAttack({
+                        name: t('Two-weapon attack'),
+                        sequence: [
+                          {
+                            label: mainName,
+                            bonus: twoWeapon.main.attack,
+                            damage: twoWeapon.main.damage,
+                            threatLow: twoWeapon.main.critical?.low ?? null,
+                            multiplier: twoWeapon.main.critical?.multiplier ?? 2,
+                            ...sneakFor(false),
+                          },
+                          ...twoWeapon.offHand.attacks.map((bonus, i) => ({
+                            label: several
+                              ? tx('{0} (off hand, attack {1})', offName, i + 1)
+                              : tx('{0} (off hand)', offName),
+                            bonus,
+                            damage: twoWeapon.offHand.damage,
+                            threatLow: twoWeapon.offHand.critical?.low ?? null,
+                            multiplier: twoWeapon.offHand.critical?.multiplier ?? 2,
+                            ...sneakFor(false),
+                          })),
+                        ],
+                      });
+                    }}
+                  />
                   <InfoPopover label={t('Two-weapon attack')}>
                     <p>
                       {tx(

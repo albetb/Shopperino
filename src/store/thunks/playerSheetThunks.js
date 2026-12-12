@@ -464,6 +464,10 @@ export const onPlayerRest = () => (dispatch, getState) => {
     /* And every effect somebody else was running on this character: bardic
        music is counted in rounds, so a night is many times over. */
     player.clearSharedEffectsOnRest();
+    /* A rage lasts rounds, not a night: one still running at bedtime is a
+       toggle nobody switched off. Ended quietly — the fatigue that follows a
+       rage is for the encounter, which the night is long past. */
+    player.setRaging(false);
     // A night's natural healing: 1 HP per character level, never past the
     // maximum (combat.md). healAsIfRested floors damage at 0, which is the
     // same cap expressed the other way round.

@@ -114,24 +114,24 @@
 }
 
 /* A natural 20: the die glows gold and pulses once, gently. */
-.attack-roll.is-natural20 .attack-roll-d20 {
+.attack-roll-block.is-natural20 .attack-roll-d20 {
   border-color: var(--warn);
   color: var(--warn);
   animation: attack-roll-gold 1.4s var(--ease) 1;
   box-shadow: 0 0 1rem color-mix(in oklch, var(--warn) 45%, transparent);
 }
-.attack-roll.is-natural20 .attack-roll-total {
+.attack-roll-block.is-natural20 .attack-roll-total {
   color: var(--warn);
 }
 
 /* A natural 1: the die goes red and shakes. */
-.attack-roll.is-natural1 .attack-roll-d20 {
+.attack-roll-block.is-natural1 .attack-roll-d20 {
   border-color: var(--danger);
   color: var(--danger);
   background: var(--danger-bg);
   animation: attack-roll-shake 0.45s var(--ease) 1;
 }
-.attack-roll.is-natural1 .attack-roll-total {
+.attack-roll-block.is-natural1 .attack-roll-total {
   color: var(--danger);
   text-decoration: line-through;
 }
@@ -155,11 +155,35 @@
 
 @media (prefers-reduced-motion: reduce) {
   .attack-roll-d20,
-  .attack-roll.is-natural20 .attack-roll-d20,
-  .attack-roll.is-natural1 .attack-roll-d20 { animation: none; transform: none; }
+  .attack-roll-block.is-natural20 .attack-roll-d20,
+  .attack-roll-block.is-natural1 .attack-roll-d20 { animation: none; transform: none; }
 }
 
 /* The die button at the end of each attack row. */
 .attack-roll-button {
   flex-shrink: 0;
+}
+
+/* One attack of a sequence (two-weapon fighting). */
+.attack-roll-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.attack-roll-block + .attack-roll-block {
+  padding-top: var(--space-3);
+  border-top: 0.125rem solid var(--border);
+}
+.attack-roll-block-label {
+  color: var(--accent);
+}
+
+/* Precision dice (sneak attack) and the total they make with the damage. */
+.attack-roll-line.is-extra .attack-roll-value {
+  color: var(--accent);
+}
+.attack-roll-line.is-sum {
+  padding-top: var(--space-1);
+  border-top: 0.0625rem dashed var(--border-soft);
+  font-weight: 600;
 }
