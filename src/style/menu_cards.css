@@ -698,6 +698,11 @@ tr {
   display: block;
 }
 
+/* The scanner draws each frame here to read it; it is never meant to be seen. */
+.hidden-canvas {
+  display: none;
+}
+
 .modal-error-margin {
   margin-bottom: 0.75rem;
 }
