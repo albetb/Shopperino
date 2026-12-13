@@ -40,19 +40,31 @@ test('closing the sheet does not crash the page', () => {
   expect(document.querySelector('.attack-roll')).toBe(null);
 });
 
-test('a two-weapon round rolls every attack, with sneak attack on each', () => {
+test('a two-weapon round rolls every attack, and sneak attack once at the bottom', () => {
   jest.useFakeTimers();
   rollDie.mockImplementation((sides) => (sides === 20 ? 10 : 2));
-  const sneak = { extraDice: [{ key: 'sneak', count: 1, sides: 6 }] };
   render(<AttackRollSheet
-    attack={{ name: 'Two-weapon attack', sequence: [
-      { label: 'Short sword', bonus: 3, damage: '1d6+2', threatLow: 19, multiplier: 2, ...sneak },
-      { label: 'Dagger (off hand)', bonus: 1, damage: '1d4+1', threatLow: 19, multiplier: 2, ...sneak },
-    ] }}
+    attack={{ name: 'Two-weapon attack',
+      roundExtra: [{ key: 'sneak', count: 1, sides: 6 }],
+      sequence: [
+        { label: 'Short sword', bonus: 3, damage: '1d6+2', threatLow: 19, multiplier: 2 },
+        { label: 'Dagger (off hand)', bonus: 1, damage: '1d4+1', threatLow: 19, multiplier: 2 },
+      ] }}
     onClose={() => {}}
   />);
   act(() => { jest.advanceTimersByTime(1000); });
-  expect(document.querySelectorAll('.attack-roll-block')).toHaveLength(2);
+  expect(document.querySelectorAll('.attack-roll-block:not(.attack-roll-round)')).toHaveLength(2);
   expect(screen.getByText('Dagger (off hand)')).toBeInTheDocument();
-  expect(screen.getAllByText('With sneak attack')).toHaveLength(2);
+  expect(screen.getAllByText('Sneak attack')).toHaveLength(1);
+});
+
+test('a smite says what it carried', () => {
+  jest.useFakeTimers();
+  rollDie.mockImplementation(() => 10);
+  render(<AttackRollSheet
+    attack={{ ...sword, bonus: 8, damageBonus: 4, smite: { attack: 3, damage: 4 } }}
+    onClose={() => {}}
+  />);
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(screen.getByText(/Smite evil: \+3 to hit and \+4 damage/)).toBeInTheDocument();
 });

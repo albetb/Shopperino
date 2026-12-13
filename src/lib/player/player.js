@@ -37,6 +37,8 @@ import {
 } from '../item/scrolls';
 import { resolveWornEffect } from '../item/wornEffects';
 import { parseMultiplier } from '../attackRoll';
+import { getEffectById } from '../item/effectsUtils';
+import { getWeaponExtraDamage } from '../item/weaponExtraDamage';
 import {
   resolveHeldItem,
   getHeldItemSpells,
@@ -495,6 +497,9 @@ class Player {
        condition: it grants bonuses instead of penalties and ends by choice, so
        it is not part of the condition subsystem. Its aftermath (Fatigued) is. */
     this.raging = false;
+    /* A smite evil declared and not yet rolled: the next attack carries it.
+       Set by spending a use, cleared by the attack that spends it. */
+    this.smiteReady = false;
     /* Power Attack and Combat Expertise: how much attack bonus the character
        is trading away this round. A stance the player declares, like rage, not
        a per-day resource — so they live here rather than in classFeatureUses,
@@ -741,6 +746,7 @@ class Player {
     }
 
     if (data.raging !== undefined) this.raging = !!data.raging;
+    this.smiteReady = !!data.smiteReady;
 
     if (data.heldCharges && typeof data.heldCharges === 'object') {
       this.heldCharges = {};
@@ -919,6 +925,7 @@ class Player {
       classFeatureUses: this.classFeatureUses && typeof this.classFeatureUses === 'object' ? { ...this.classFeatureUses } : {},
       spellSwapsUsed: Math.max(0, Math.floor(Number(this.spellSwapsUsed) || 0)),
       raging: !!this.raging,
+      smiteReady: !!this.smiteReady,
       heldCharges: this.heldCharges && typeof this.heldCharges === 'object'
         ? { ...this.heldCharges }
         : {},
@@ -3733,6 +3740,24 @@ class Player {
     return held.length < 2;
   }
 
+  /**
+   * Whether the attack list offers the punch.
+   *
+   * A monk's fist is a weapon: it shows whenever the monk could strike
+   * unarmed, or has a hand free. Anyone else holding a melee weapon would not
+   * punch instead of swinging it, so for them the line is only clutter; it
+   * shows when no melee weapon is in hand and a hand is free (a bow alone in
+   * two hands leaves none).
+   */
+  offersPunch() {
+    if (this.canUseUnarmedStrike()) return true;
+    if (Array.isArray(getClassProgression(this.class).monkWeapons)) return this.hasFreeHand();
+    const holdsMelee = ['rh1', 'lh1']
+      .map((slot) => this.getHandWeapon(slot))
+      .some((w) => w && getWeaponType(w.weaponItem).isMelee);
+    return !holdsMelee && this.hasFreeHand();
+  }
+
   canUseUnarmedStrike() {
     const prog = getClassProgression(this.class);
     if (!Array.isArray(prog.monkWeapons)) return false;
@@ -3934,6 +3959,31 @@ class Player {
   /** Smite evil adds the paladin's level to the damage roll. */
   getSmiteEvilDamageBonus() {
     return this.getSmiteEvilMax() > 0 ? this.getLevel() : 0;
+  }
+
+  /**
+   * The extra damage an equipped weapon's special abilities add — flaming's
+   * 1d6 fire, a burst on a critical, holy against evil — and the torch's 1
+   * fire. Entries as `getWeaponExtraDamage` describes them.
+   *
+   * @param {object} itemData the equipped entry (link, baseLink, effectIds)
+   */
+  getWeaponExtraDamage(itemData) {
+    if (!itemData) return [];
+    const effects = (Array.isArray(itemData.effectIds) ? itemData.effectIds : [])
+      .map((id) => getEffectById(id))
+      .filter(Boolean);
+    return getWeaponExtraDamage(effects, itemData.baseLink || itemData.link || '');
+  }
+
+  /** Whether a smite has been declared and the next attack will carry it. */
+  isSmiteReady() {
+    return !!this.smiteReady && this.getSmiteEvilMax() > 0;
+  }
+
+  /** Declare or drop a pending smite. */
+  setSmiteReady(value) {
+    this.smiteReady = !!value;
   }
 
   /**

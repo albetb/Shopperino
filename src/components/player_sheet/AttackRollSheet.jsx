@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BottomSheet from '../common/BottomSheet';
 import Button from '../common/Button';
-import { rollAttack } from '../../lib/attackRoll';
+import { rollAttack, rollExtra } from '../../lib/attackRoll';
 import { rollDie } from '../../lib/dice';
-import { t, tx } from '../../lib/i18n';
+import { t, tx, tName } from '../../lib/i18n';
+import { itemName } from '../../lib/item/displayItemName';
 import '../../style/attack_roll.css';
 
 /* The d20 scrambles briefly before it lands, like the dice roller's. */
@@ -20,10 +21,37 @@ function damageLine(part) {
   return `${dice}${bonus}`.trim();
 }
 
-/** The labels an extra die is shown under, by its key. */
-const EXTRA_LABELS = {
-  sneak: () => t('Sneak attack'),
-};
+const capitalize = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : text);
+
+/** What an extra-damage line is called: sneak attack, the effect, the torch. */
+function extraLabel(extra) {
+  if (extra.key === 'sneak') return t('Sneak attack');
+  if (extra.label) return capitalize(tName('itemEffects', extra.label));
+  return itemName('Torch');
+}
+
+/** "(+1d6 fire)" / "(+1 fire)" — what was rolled, and of what. */
+function extraDice(extra) {
+  const amount = extra.count > 0 ? `+${extra.count}d${extra.sides}` : `+${extra.total}`;
+  const energy = extra.damageType ? ` ${tName('energyTypes', extra.damageType).toLowerCase()}` : '';
+  return `(${amount}${energy})`;
+}
+
+/** One extra-damage line, with the note that says when it applies. */
+function ExtraLine({ extra, note }) {
+  return (
+    <>
+      <div className={['attack-roll-line', 'is-extra', `is-${extra.when}`].join(' ')}>
+        <span>{extraLabel(extra)} <span className="sh-faint">{extraDice(extra)}</span></span>
+        <span className="sh-faint attack-roll-dice">{extra.rolls.length ? `[${extra.rolls.join(', ')}]` : ''}</span>
+        <span className="attack-roll-value sh-num">+{extra.total}</span>
+      </div>
+      {note && <p className="sh-faint attack-roll-note">{note}</p>}
+    </>
+  );
+}
+
+const sumOf = (list) => list.reduce((sum, x) => sum + x.total, 0);
 
 /**
  * One attack's result: the d20, then damage, then — on a threat — the
@@ -32,11 +60,21 @@ const EXTRA_LABELS = {
 function AttackResult({ attack, result, rolling, face }) {
   const settled = !rolling;
   const mood = settled && (result.natural20 ? 'is-natural20' : (result.natural1 ? 'is-natural1' : ''));
-  const extrasTotal = result.extras.reduce((sum, x) => sum + x.total, 0);
+  const onHit = result.extras.filter((x) => x.when === 'hit');
+  const onCrit = result.extras.filter((x) => x.when === 'crit');
+  const conditional = result.extras.filter((x) => x.when === 'conditional');
+  const hitTotal = sumOf(onHit);
+  const noteFor = (x) => (x.key === 'sneak' ? attack.extraNote : (x.note ? t(x.note) : null));
 
   return (
     <div className={['attack-roll-block', mood].filter(Boolean).join(' ')}>
       {attack.label && <span className="sh-eyebrow attack-roll-block-label">{attack.label}</span>}
+      {attack.smite && (
+        <p className="attack-roll-banner is-smite">
+          {tx('Smite evil: {0} to hit and +{1} damage, already included. Lost if the target is not evil.',
+            spacedBonus(attack.smite.attack).replace(' ', ''), attack.smite.damage)}
+        </p>
+      )}
       <div className="attack-roll-hit">
         <span className={['attack-roll-d20', rolling ? 'is-rolling' : 'is-settled'].join(' ')}>
           {rolling ? face : result.d20}
@@ -64,26 +102,15 @@ function AttackResult({ attack, result, rolling, face }) {
             <span className="sh-faint attack-roll-dice">{damageLine(result.damage)}</span>
             <span className="attack-roll-value sh-num">{result.damage.total}</span>
           </div>
-          {result.extras.map((extra) => (
-            <div key={extra.key} className="attack-roll-line is-extra">
-              <span>
-                {(EXTRA_LABELS[extra.key] ?? (() => extra.key))()}{' '}
-                <span className="sh-faint">(+{extra.count}d{extra.sides})</span>
-              </span>
-              <span className="sh-faint attack-roll-dice">[{extra.rolls.join(', ')}]</span>
-              <span className="attack-roll-value sh-num">+{extra.total}</span>
+          {onHit.map((x) => <ExtraLine key={x.key} extra={x} note={noteFor(x)} />)}
+          {onHit.length > 0 && (
+            <div className="attack-roll-line is-sum">
+              <span>{t('Total damage')}</span>
+              <span />
+              <span className="attack-roll-value sh-num">{result.damage.total + hitTotal}</span>
             </div>
-          ))}
-          {result.extras.length > 0 && (
-            <>
-              {attack.extraNote && <p className="sh-faint attack-roll-note">{attack.extraNote}</p>}
-              <div className="attack-roll-line is-sum">
-                <span>{t('With sneak attack')}</span>
-                <span />
-                <span className="attack-roll-value sh-num">{result.damage.total + extrasTotal}</span>
-              </div>
-            </>
           )}
+          {conditional.map((x) => <ExtraLine key={x.key} extra={x} note={noteFor(x)} />)}
         </div>
       )}
 
@@ -105,14 +132,16 @@ function AttackResult({ attack, result, rolling, face }) {
             <p className="sh-faint attack-roll-note">{t("If the confirmation also hits the target's AC, the damage is the critical one.")}</p>
           )}
           {result.confirm.auto !== 'miss' && (
-            <div className="attack-roll-line is-critical">
-              <span>{tx('Critical damage (×{0})', result.critical.multiplier)}</span>
-              <span className="sh-faint attack-roll-dice">
-                {result.critical.parts.map((part) => part.total).join(' + ')}
-                {extrasTotal > 0 ? ` + ${extrasTotal}` : ''}
-              </span>
-              <span className="attack-roll-value sh-num">{result.critical.total + extrasTotal}</span>
-            </div>
+            <>
+              {onCrit.map((x) => <ExtraLine key={x.key} extra={x} note={noteFor(x)} />)}
+              <div className="attack-roll-line is-critical">
+                <span>{tx('Critical damage (×{0})', result.critical.multiplier)}</span>
+                <span className="sh-faint attack-roll-dice">
+                  {[...result.critical.parts.map((part) => part.total), ...[...onHit, ...onCrit].map((x) => x.total)].join(' + ')}
+                </span>
+                <span className="attack-roll-value sh-num">{result.critical.total + hitTotal + sumOf(onCrit)}</span>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -133,11 +162,14 @@ function AttackResult({ attack, result, rolling, face }) {
  * then each off-hand attack), each rolled and shown on its own.
  *
  * @param {object|null} attack `{ name, bonus, damage, threatLow, multiplier,
- *   extraDice?, extraNote? }`, or `{ name, sequence: [ ...those, with label ] }`.
+ *   damageBonus?, extraDice?, extraNote?, smite? }`, or `{ name, sequence: [
+ *   ...those, with label ], roundExtra?, roundExtraNote? }` — `roundExtra` is
+ *   rolled once for the whole round and shown at the bottom.
  *   Null keeps the sheet closed.
  */
 export default function AttackRollSheet({ attack, onClose }) {
   const [results, setResults] = useState(null);
+  const [roundExtras, setRoundExtras] = useState([]);
   const [rolling, setRolling] = useState(false);
   const [faces, setFaces] = useState([]);
   const timerRef = useRef(null);
@@ -149,6 +181,10 @@ export default function AttackRollSheet({ attack, onClose }) {
     const list = Array.isArray(attack.sequence) ? attack.sequence : [attack];
     clearInterval(timerRef.current);
     const next = list.map((a) => rollAttack(a));
+    /* Dice that belong to the round, not to one attack — the two-weapon
+       round's sneak attack, applied once: rolled once, shown at the bottom. */
+    setRoundExtras((Array.isArray(attack.roundExtra) ? attack.roundExtra : [])
+      .map((x) => rollExtra(x)).filter(Boolean));
     setResults(next);
     setRolling(true);
     setFaces(next.map(() => rollDie(20)));
@@ -185,6 +221,13 @@ export default function AttackRollSheet({ attack, onClose }) {
           {sequence.map((a, i) => (
             <AttackResult key={i} attack={a} result={results[i]} rolling={rolling} face={faces[i] ?? 20} />
           ))}
+          {!rolling && roundExtras.length > 0 && (
+            <div className="attack-roll-block attack-roll-round">
+              {roundExtras.map((x) => (
+                <ExtraLine key={x.key} extra={x} note={x.key === 'sneak' ? attack.roundExtraNote : null} />
+              ))}
+            </div>
+          )}
           <div className="attack-roll-actions">
             <Button variant="primary" icon="casino" onClick={roll} disabled={rolling}>{t('Roll again')}</Button>
           </div>

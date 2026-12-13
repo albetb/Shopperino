@@ -61,11 +61,38 @@ test('sneak attack dice ride on a hit and are never multiplied', () => {
     bonus: 2, damage: '1d8+3', threatLow: 19, multiplier: 2,
     extraDice: [{ key: 'sneak', count: 2, sides: 6 }],
   }, faces(19, 5, 10, 4, 3, 6));
-  expect(r.extras).toEqual([{ key: 'sneak', count: 2, sides: 6, rolls: [3, 6], total: 9 }]);
+  expect(r.extras).toEqual([{ key: 'sneak', when: 'conditional', count: 2, sides: 6, rolls: [3, 6], total: 9 }]);
   expect(r.critical.total).toBe(8 + 7);
 });
 
 test('a natural 1 rolls no sneak attack either', () => {
   const r = rollAttack({ bonus: 2, damage: '1d6', threatLow: 20, extraDice: [{ key: 'sneak', count: 3, sides: 6 }] }, faces(1));
   expect(r.extras).toEqual([]);
+});
+
+test('weapon energy dice add to the hit, a burst only to a critical', () => {
+  /* Flaming burst at ×3: d20 20, damage 4, confirm 15, two more crit rolls
+     (4, 4), then the 1d6 fire (2) and the 2d10 burst (5, 6). */
+  const r = rollAttack({
+    bonus: 0, damage: '1d8', threatLow: 20, multiplier: 3,
+    extraDice: [
+      { key: 'f', when: 'hit', count: 1, sides: 6 },
+      { key: 'b', when: 'crit', perMultiplier: 1, sides: 10 },
+    ],
+  }, faces(20, 4, 15, 4, 4, 2, 5, 6));
+  expect(r.extras.map((x) => [x.key, x.count, x.total])).toEqual([['f', 1, 2], ['b', 2, 11]]);
+});
+
+test('a burst rolls nothing without a threat, and a flat extra needs no die', () => {
+  const r = rollAttack({
+    bonus: 0, damage: '1d3', threatLow: 20,
+    extraDice: [{ key: 'b', when: 'crit', perMultiplier: 1, sides: 10 }, { key: 't', when: 'hit', flat: 1 }],
+  }, faces(10, 2));
+  expect(r.extras.map((x) => [x.key, x.total])).toEqual([['t', 1]]);
+});
+
+test('a smite bonus joins the damage and is multiplied on a critical', () => {
+  const r = rollAttack({ bonus: 0, damage: '1d8+2', damageBonus: 5, threatLow: 20, multiplier: 2 }, faces(20, 3, 12, 3));
+  expect(r.damage.total).toBe(10);
+  expect(r.critical.total).toBe(20);
 });

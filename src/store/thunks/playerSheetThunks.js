@@ -468,6 +468,8 @@ export const onPlayerRest = () => (dispatch, getState) => {
        toggle nobody switched off. Ended quietly — the fatigue that follows a
        rage is for the encounter, which the night is long past. */
     player.setRaging(false);
+    // A smite declared and never swung does not keep overnight either.
+    player.setSmiteReady(false);
     // A night's natural healing: 1 HP per character level, never past the
     // maximum (combat.md). healAsIfRested floors damage at 0, which is the
     // same cap expressed the other way round.
@@ -490,6 +492,17 @@ export const onUseClassFeature = (key, delta = 1) => (dispatch, getState) => {
   const player = getState().playerSheet?.player;
   if (!player) return;
   player.useClassFeature(key, delta);
+  /* Spending a smite declares it: the next attack rolled carries it. Giving
+     the use back takes the declaration with it. */
+  if (key === 'smiteEvil') player.setSmiteReady(delta > 0);
+  persistPlayer(dispatch, getState, player);
+};
+
+/** The attack that carried a declared smite has been rolled: it is spent. */
+export const onSpendSmite = () => (dispatch, getState) => {
+  const player = getState().playerSheet?.player;
+  if (!player || !player.smiteReady) return;
+  player.setSmiteReady(false);
   persistPlayer(dispatch, getState, player);
 };
 
@@ -498,6 +511,7 @@ export const onResetClassFeature = (key) => (dispatch, getState) => {
   const player = getState().playerSheet?.player;
   if (!player) return;
   player.setClassFeatureUses(key, 0);
+  if (key === 'smiteEvil') player.setSmiteReady(false);
   persistPlayer(dispatch, getState, player);
 };
 

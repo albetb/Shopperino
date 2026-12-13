@@ -63,9 +63,10 @@ function rollDamageOnce(dmg, die) {
  * @param {number|null} attack.threatLow lowest natural roll that threatens
  *   (20 for most weapons); null for a weapon that cannot crit
  * @param {number} [attack.multiplier=2]
- * @param {Array<{key: string, count: number, sides: number}>} [attack.extraDice]
- *   damage that rides on a hit but is never multiplied — sneak attack. Rolled
- *   whenever damage is, skipped on a natural 1.
+ * @param {number} [attack.damageBonus] added to the damage string's bonus
+ * @param {Array<object>} [attack.extraDice] damage that rides on a hit and is
+ *   never multiplied — see `rollExtra`. Rolled whenever damage is, skipped on
+ *   a natural 1; a 'crit' entry only on a threat.
  * @param {function(number): number} [die] a die roller, for tests
  * @returns {{
  *   d20: number, total: number, natural20: boolean, natural1: boolean,
@@ -88,7 +89,10 @@ export function rollAttack(attack, die = rollDie) {
 
   const low = attack?.threatLow;
   const threat = low != null && d20 >= Number(low);
-  const dmg = parseDamage(attack?.damage) ?? { count: 0, sides: 0, bonus: 0 };
+  const parsed = parseDamage(attack?.damage) ?? { count: 0, sides: 0, bonus: 0 };
+  /* A bonus the row's damage string does not hold yet — a declared smite. It
+     is a bonus, not a die, so a critical multiplies it like the rest. */
+  const dmg = { ...parsed, bonus: parsed.bonus + (Number(attack?.damageBonus) || 0) };
   const damage = rollDamageOnce(dmg, die);
 
   let confirm = null;
@@ -103,14 +107,44 @@ export function rollAttack(attack, die = rollDie) {
     critical = { multiplier, parts, total: parts.reduce((sum, p) => sum + p.total, 0) };
   }
 
-  /* Precision dice are added once, critical or not (combat.md "Multiplying
-     damage": sneak attack is never multiplied). */
+  /* Extra dice are added once, critical or not (combat.md "Multiplying
+     damage": energy dice and sneak attack are never multiplied). A burst
+     weapon's are the exception — they exist only on a critical. */
+  const multiplier = critical?.multiplier ?? 2;
   const extras = (Array.isArray(attack?.extraDice) ? attack.extraDice : [])
-    .filter((x) => Number(x?.count) > 0 && Number(x?.sides) > 0)
-    .map((x) => {
-      const rolls = Array.from({ length: Number(x.count) }, () => die(Number(x.sides)));
-      return { key: x.key, count: Number(x.count), sides: Number(x.sides), rolls, total: rolls.reduce((a, b) => a + b, 0) };
-    });
+    .filter((x) => x && (x.when !== 'crit' || threat))
+    .map((x) => rollExtra(x, die, multiplier))
+    .filter(Boolean);
 
   return { d20, total, natural20, natural1, threat, confirm, damage, critical, extras };
+}
+
+/**
+ * Roll one extra-damage entry: `{ key, when, count, sides, flat?,
+ * perMultiplier? }` → the entry with `rolls`, `count` as rolled and `total`.
+ *
+ * - `when`: 'hit' adds to the damage, 'crit' only to a critical, and
+ *   'conditional' is shown apart (sneak attack, holy) — the default.
+ * - `perMultiplier`: dice for each step past ×1 (a burst weapon's 1d10 at ×2,
+ *   2d10 at ×3).
+ * - `flat`: a fixed amount with no dice (the torch's 1 fire).
+ *
+ * @returns {object|null} null for an entry with nothing to roll
+ */
+export function rollExtra(extra, die = rollDie, multiplier = 2) {
+  const sides = Number(extra?.sides) || 0;
+  const count = extra?.perMultiplier
+    ? Number(extra.perMultiplier) * Math.max(1, multiplier - 1)
+    : Number(extra?.count) || 0;
+  const flat = Number(extra?.flat) || 0;
+  if ((count <= 0 || sides <= 0) && !flat) return null;
+  const rolls = count > 0 && sides > 0 ? Array.from({ length: count }, () => die(sides)) : [];
+  return {
+    ...extra,
+    when: extra.when || 'conditional',
+    count,
+    sides,
+    rolls,
+    total: rolls.reduce((a, b) => a + b, 0) + flat,
+  };
 }

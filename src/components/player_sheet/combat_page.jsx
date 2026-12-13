@@ -18,6 +18,7 @@ import {
   onSetCharacterPortrait,
   onClearCharacterPortrait,
   onPlayerRest,
+  onSpendSmite,
 } from '../../store/thunks/playerSheetThunks';
 import PortraitEditorSheet from './PortraitEditorSheet';
 import ConditionsSection from './conditions_section';
@@ -320,11 +321,9 @@ export default function CombatPage() {
   // so the punch line joins the weapon list rather than replacing it. The
   // model owns the "does this whole set qualify" question.
   const unarmedAvailable = player.canUseUnarmedStrike?.() ?? false;
-  /* Anyone with a hand free can punch, whatever their class — a fighter
-     holding one sword has a real attack the sheet used to hide. A monk whose
-     whole set qualifies for the flurry keeps the line even with both hands
-     full, since an unarmed strike is what the flurry is for. */
-  const showsPunch = (player.hasFreeHand?.() ?? equippedWeapons.length === 0) || unarmedAvailable;
+  /* The model decides: a monk keeps the punch, anyone else only sees it with
+     no melee weapon in hand. */
+  const showsPunch = player.offersPunch?.() ?? equippedWeapons.length === 0;
   const flurryUnarmed = flurry.extraAttacks > 0 && unarmedAvailable;
 
   const speedInfo = player.getArmorSpeedInfo?.();
@@ -457,6 +456,26 @@ export default function CombatPage() {
       ? tx('Sneak attack only if the target is denied its Dexterity bonus or you are flanking it, and within {0}.', u.distance(sneakAttackRange))
       : t('Sneak attack only if the target is denied its Dexterity bonus or you are flanking it.'),
   } : {});
+  /* A declared smite evil rides on the next attack rolled, whichever it is:
+     every die button wears the accent until then. */
+  const smiteReady = player.isSmiteReady?.() ?? false;
+  const dieButtonClass = smiteReady ? 'attack-roll-button is-smite-ready' : 'attack-roll-button';
+  const withSmite = (attack) => {
+    if (!smiteReady) return attack;
+    const smite = {
+      attack: player.getSmiteEvilAttackBonus?.() ?? 0,
+      damage: player.getSmiteEvilDamageBonus?.() ?? 0,
+    };
+    return { ...attack, bonus: attack.bonus + smite.attack, damageBonus: smite.damage, smite };
+  };
+  /** Open the roller on one attack, with its weapon's extra dice and, for a
+      rogue, sneak attack. A pending smite is put on it and spent. */
+  const rollAttackRow = (attack, { isRanged = false, itemData = null } = {}) => {
+    const sneak = sneakFor(isRanged);
+    const extraDice = [...(itemData ? (player.getWeaponExtraDamage?.(itemData) ?? []) : []), ...(sneak.extraDice ?? [])];
+    setRolledAttack(withSmite({ ...attack, extraDice, extraNote: sneak.extraNote }));
+    if (smiteReady) dispatch(onSpendSmite());
+  };
   const damageReductions = player.getDamageReductions?.() ?? [];
   /* The monk's Diamond Soul. Spell resistance is a defense, so it sits with
      damage reduction beside the hit points both protect — the paladin's mount
@@ -827,10 +846,10 @@ export default function CombatPage() {
                       icon="casino"
                       ghost
                       size="sm"
-                      className="attack-roll-button"
+                      className={dieButtonClass}
                       aria-label={tx('Roll {0}', attackName(line.name))}
                       title={tx('Roll {0}', attackName(line.name))}
-                      onClick={() => setRolledAttack({ name: attackName(line.name), bonus: line.bonus ?? 0, damage: line.damage || '', threatLow: 20, multiplier: 2 })}
+                      onClick={() => rollAttackRow({ name: attackName(line.name), bonus: line.bonus ?? 0, damage: line.damage || '', threatLow: 20, multiplier: 2 })}
                     />
                   </span>
                 </div>
@@ -933,10 +952,10 @@ export default function CombatPage() {
                       icon="casino"
                       ghost
                       size="sm"
-                      className="attack-roll-button"
+                      className={dieButtonClass}
                       aria-label={tx('Roll {0}', w.displayName)}
                       title={tx('Roll {0}', w.displayName)}
-                      onClick={() => setRolledAttack({ name: w.displayName, bonus: ab, damage: dmg, threatLow: crit?.low ?? null, multiplier: crit?.multiplier ?? 2, ...sneakFor(getWeaponType(w.weaponItem).isRanged) })}
+                      onClick={() => rollAttackRow({ name: w.displayName, bonus: ab, damage: dmg, threatLow: crit?.low ?? null, multiplier: crit?.multiplier ?? 2 }, { isRanged: getWeaponType(w.weaponItem).isRanged, itemData: w.itemData })}
                     />
                     </span>
                   </div>
@@ -979,10 +998,10 @@ export default function CombatPage() {
                       icon="casino"
                       ghost
                       size="sm"
-                      className="attack-roll-button"
+                      className={dieButtonClass}
                       aria-label={tx('Roll {0}', t('Punch'))}
                       title={tx('Roll {0}', t('Punch'))}
-                      onClick={() => setRolledAttack({ name: t('Punch'), bonus: punchAttack, damage: punchDamage, threatLow: punchCrit.low ?? 20, multiplier: punchCrit.multiplier ?? 2, ...sneakFor(false) })}
+                      onClick={() => rollAttackRow({ name: t('Punch'), bonus: punchAttack, damage: punchDamage, threatLow: punchCrit.low ?? 20, multiplier: punchCrit.multiplier ?? 2 })}
                     />
                 </span>
               </div>
@@ -1038,24 +1057,30 @@ export default function CombatPage() {
                     icon="casino"
                     ghost
                     size="sm"
-                    className="attack-roll-button"
+                    className={dieButtonClass}
                     aria-label={tx('Roll {0}', t('Two-weapon attack'))}
                     title={tx('Roll {0}', t('Two-weapon attack'))}
                     onClick={() => {
                       const mainName = displayItemName(twoWeapon.main.name, twoWeapon.main);
                       const offName = displayItemName(twoWeapon.offHand.name, twoWeapon.offHand);
                       const several = twoWeapon.offHand.attacks.length > 1;
+                      /* Sneak attack once for the round, at the bottom:
+                         the player adds it to whichever hit it rides on. A
+                         smite is one attack — the first. */
+                      const sneak = sneakFor(false);
                       setRolledAttack({
                         name: t('Two-weapon attack'),
+                        roundExtra: sneak.extraDice ?? [],
+                        roundExtraNote: sneak.extraNote,
                         sequence: [
-                          {
+                          withSmite({
                             label: mainName,
                             bonus: twoWeapon.main.attack,
                             damage: twoWeapon.main.damage,
                             threatLow: twoWeapon.main.critical?.low ?? null,
                             multiplier: twoWeapon.main.critical?.multiplier ?? 2,
-                            ...sneakFor(false),
-                          },
+                            extraDice: player.getWeaponExtraDamage?.(twoWeapon.main) ?? [],
+                          }),
                           ...twoWeapon.offHand.attacks.map((bonus, i) => ({
                             label: several
                               ? tx('{0} (off hand, attack {1})', offName, i + 1)
@@ -1064,10 +1089,11 @@ export default function CombatPage() {
                             damage: twoWeapon.offHand.damage,
                             threatLow: twoWeapon.offHand.critical?.low ?? null,
                             multiplier: twoWeapon.offHand.critical?.multiplier ?? 2,
-                            ...sneakFor(false),
+                            extraDice: player.getWeaponExtraDamage?.(twoWeapon.offHand) ?? [],
                           })),
                         ],
                       });
+                      if (smiteReady) dispatch(onSpendSmite());
                     }}
                   />
                   <InfoPopover label={t('Two-weapon attack')}>

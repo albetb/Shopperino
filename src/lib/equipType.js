@@ -33,6 +33,9 @@ export function getEquipType(item) {
   if (ARMOR_TYPES.has(ItemType)) return 'armor';
   if (SHIELD_TYPES.has(ItemType)) return 'one-hand';
   if (HELD_TYPES.has(ItemType)) return 'held';
+  /* An ordinary item that items.json gives weapon stats — the torch, an
+     improvised one-handed weapon — goes in a hand like any weapon. */
+  if (ItemType === 'Good' && getItemByRef(Link)?.raw?.['Dmg (M)']) return 'one-hand';
   if (WEAPON_TYPES.has(ItemType)) {
     const ref = getItemByRef(Link);
     const subtype = ref?.raw?.Subtype || '';

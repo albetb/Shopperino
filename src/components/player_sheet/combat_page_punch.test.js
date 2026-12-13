@@ -49,12 +49,20 @@ describe('when the punch is offered', () => {
     expect(punchLine()).toBeInTheDocument();
   });
 
-  test('with one hand holding a sword and the other free', () => {
+  test('not with a melee weapon in hand, even with the other hand free', () => {
+    /* Nobody with a sword punches instead: the line was clutter. */
     const p = character();
     p.equipItem('rh1', { link: 'items/Weapon/longsword', name: 'Longsword' });
     expect(p.hasFreeHand()).toBe(true);
     renderCombat(p);
-    expect(punchLine()).toBeInTheDocument();
+    expect(punchLine()).toBe(null);
+  });
+
+  test('but a monk keeps it beside a weapon', () => {
+    const p = character();
+    p.setClass('Monk');
+    p.equipItem('rh1', { link: 'items/Weapon/longsword', name: 'Longsword' });
+    expect(p.offersPunch()).toBe(true);
   });
 
   test('not with a two-handed weapon, which uses both', () => {

@@ -11,6 +11,8 @@ npm test         # Run tests (Jest / React Testing Library)
 npm test -- --testPathPattern=MyComponent  # Run a single test file
 ```
 
+**Don't run the whole test suite after every change.** It takes several minutes. Run only the test files that cover what you touched (`npx react-scripts test --watchAll=false <pattern>`), and the full suite only when the user asks for it or before a change is declared finished.
+
 ## Project Context
 
 This is a personal tool used by the developer and their friends. There is no backend — everything runs entirely on the frontend. No server, no accounts, no network requests for user data.

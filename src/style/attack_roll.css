@@ -187,3 +187,22 @@
   border-top: 0.0625rem dashed var(--border-soft);
   font-weight: 600;
 }
+
+/* A declared smite evil: every die button wears the accent until the next
+   attack spends it, and that attack says what it carried. */
+.attack-roll-button.is-smite-ready {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.attack-roll-banner.is-smite {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+/* Dice that depend on the target (holy, bane, sneak attack) read as "maybe". */
+.attack-roll-line.is-conditional .attack-roll-value {
+  color: var(--ink-muted);
+}
+.attack-roll-round .attack-roll-line.is-conditional .attack-roll-value {
+  color: var(--accent);
+}
