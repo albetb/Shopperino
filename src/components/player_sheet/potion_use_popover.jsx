@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { t, tx, tName } from '../../lib/i18n';
+import { potionName, potionDescription } from '../../lib/i18n/potionText';
 import BottomSheet from '../common/BottomSheet';
 import Button from '../common/Button';
 import Icon from '../common/Icon';
@@ -114,9 +115,9 @@ export default function PotionUsePopover({ potion, targets = [], damagedAbilitie
     : targets;
 
   return (
-    <BottomSheet open onClose={onClose} title={potion.name} eyebrow={needsTarget ? t('Oil') : t('Potion')}>
+    <BottomSheet open onClose={onClose} title={potionName(potion)} eyebrow={needsTarget ? t('Oil') : t('Potion')}>
       <div className="potion-use">
-        <p className="potion-use-desc">{potion.description}</p>
+        <p className="potion-use-desc">{potionDescription(potion)}</p>
 
         {potion.casterLevel > 0 && (
           <div className="potion-use-meta">

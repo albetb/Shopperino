@@ -48,7 +48,7 @@ import Stepper from '../common/Stepper';
 import EmptyState from '../common/EmptyState';
 import Icon from '../common/Icon';
 import { useUnits } from 'components/hooks/useUnits';
-import { t, tx } from '../../lib/i18n';
+import { t, tx, tName } from '../../lib/i18n';
 import { attackName } from '../../lib/i18n/creatureText';
 
 function formatBaseAttackBonus(bab) {
@@ -511,7 +511,7 @@ export default function CombatPage() {
               : <Icon name="badge" />}
           </button>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-            <Filigree>{tx('{0} · level {1}', characterClass || t('No class'), characterLevel)}</Filigree>
+            <Filigree>{tx('{0} · level {1}', characterClass ? tName('classes', characterClass) : t('No class'), characterLevel)}</Filigree>
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0 }}>
               <div className="sh-display" style={{ fontSize: 'var(--font-size-2xl)' }}>{characterName || t('Unnamed')}</div>
             </div>

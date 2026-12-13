@@ -208,3 +208,23 @@ describe('searching for a scroll', () => {
     expect(document.querySelectorAll('.suggestion-item--more')).toHaveLength(0);
   });
 });
+
+describe('the type of an item picked from the list', () => {
+  /* A potion re-typed as a wondrous item stopped being a potion everywhere
+     that asks -- it never reached the potions card. */
+  test('is the item’s own and cannot be changed, until the name is', () => {
+    const added = renderForm();
+    pick('Potion of Cure light wounds');
+    const type = screen.getByRole('combobox');
+    expect(type).toHaveValue('Potion');
+    expect(type).toBeDisabled();
+
+    fireEvent.change(screen.getByPlaceholderText('Item name'), { target: { value: 'Mystery brew' } });
+    expect(type).toBeEnabled();
+
+    typeFully('Potion of Cure light wounds');
+    expect(type).toHaveValue('Potion');
+    fireEvent.click(screen.getByRole('button', { name: /add_shopping_cart Add/ }));
+    expect(added[0]).toMatchObject({ type: 'Potion' });
+  });
+});

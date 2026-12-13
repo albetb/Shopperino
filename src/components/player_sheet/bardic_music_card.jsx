@@ -4,6 +4,7 @@ import { t, tx, tName } from '../../lib/i18n';
 import TrackerCard from './tracker_card';
 import SpellLink from '../common/spell_link';
 import { getFeatureSpell } from '../../lib/player/featureSpells';
+import { spellName } from '../../lib/i18n/spellText';
 import Pill from '../common/Pill';
 import Icon from '../common/Icon';
 import IconButton from '../common/IconButton';
@@ -79,7 +80,7 @@ export default function BardicMusicCard() {
                 <span className="bardic-performance-tags">
                   {spell && (
                     <Pill tone="ghost" icon="auto_stories">
-                      <SpellLink link={spell.link}>{spell.name}</SpellLink>
+                      <SpellLink link={spell.link}>{spellName(spell.name)}</SpellLink>
                     </Pill>
                   )}
                   {isInspireCourage && <Pill tone="accent">+{inspireCourage}</Pill>}

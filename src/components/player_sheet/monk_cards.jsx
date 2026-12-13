@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { t, tx } from '../../lib/i18n';
+import { featName } from '../../lib/i18n/creatureText';
 import TrackerCard from './tracker_card';
 import TrackerRow from './tracker_row';
 import Card from '../common/Card';
@@ -93,21 +94,21 @@ export function MonkBonusFeatsCard() {
                       name sits on has to be decided by its container. */}
                   <span className="monk-bonus-side monk-bonus-side--left">
                     <SpellLink link={`feats#${slug(options[0])}`}>
-                      <span className={featNameClass(chosen, options[0])}>{options[0]}</span>
+                      <span className={featNameClass(chosen, options[0])}>{featName(options[0])}</span>
                     </SpellLink>
                   </span>
                   <TriSwitch
                     value={chosen}
                     leftValue={options[0]}
                     rightValue={options[1]}
-                    leftLabel={tx('Take {0} at level {1}', options[0], level)}
-                    rightLabel={tx('Take {0} at level {1}', options[1], level)}
+                    leftLabel={tx('Take {0} at level {1}', featName(options[0]), level)}
+                    rightLabel={tx('Take {0} at level {1}', featName(options[1]), level)}
                     centerLabel={tx('Take neither at level {0}', level)}
                     onChange={(next) => dispatch(onSetMonkBonusFeat(level, next))}
                   />
                   <span className="monk-bonus-side">
                     <SpellLink link={`feats#${slug(options[1])}`}>
-                      <span className={featNameClass(chosen, options[1])}>{options[1]}</span>
+                      <span className={featNameClass(chosen, options[1])}>{featName(options[1])}</span>
                     </SpellLink>
                   </span>
                 </div>

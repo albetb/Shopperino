@@ -312,3 +312,14 @@ describe('the equipment card keeps its own rows', () => {
     expect(within(card).getByText('Potion of Fly')).toBeInTheDocument();
   });
 });
+
+describe('in Italian', () => {
+  afterEach(() => require('../../lib/i18n').setLanguage('en'));
+
+  test('the potion row reads its name and its spell in the reading language', () => {
+    require('../../lib/i18n').setLanguage('it');
+    renderWith(<PotionsCard />, carrying(pc(), 'Potion of Cure light wounds', 'cure-light-wounds'));
+    expect(screen.queryByText('Potion of Cure light wounds')).toBe(null);
+    expect(screen.getByText(/^Pozione di/)).toBeInTheDocument();
+  });
+});

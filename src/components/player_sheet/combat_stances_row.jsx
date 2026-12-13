@@ -28,12 +28,11 @@ function StanceRow({ name, value, max, overCap, onChange, summary, children }) {
   return (
     <div className="combat-stance-row">
       <span className="combat-stance-label">
-        <span className="sh-display">{name}</span>
+        <span className="sh-display combat-stance-name">{name}</span>
         <InfoPopover label={name}>{children}</InfoPopover>
       </span>
 
       <span className="combat-stance-controls">
-        {summary}
         <IconButton
           icon="remove"
           ghost
@@ -58,6 +57,10 @@ function StanceRow({ name, value, max, overCap, onChange, summary, children }) {
           onClick={() => onChange(value + 1)}
         />
       </span>
+
+      {/* Under the row, not beside the stepper: a pill there pushed the
+          stepper onto a line of its own on a phone. */}
+      {summary && <div className="combat-stance-summary">{summary}</div>}
 
       {overCap && (
         <div className="sh-warn-strip combat-stance-over">

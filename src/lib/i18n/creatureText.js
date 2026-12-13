@@ -1,4 +1,4 @@
-import { t, tName, hasName, getLanguage } from './index';
+import { t, tName, hasName, getLanguage, knownNames } from './index';
 
 /**
  * A creature stat block, in the reading language.
@@ -276,11 +276,27 @@ export function featName(en) {
   /* The whole string first: three feats carry a parenthetical in their own
      name -- Armor proficiency (light), (medium) and (heavy) -- and splitting
      those would ask the pack for a feat called "Armor proficiency". */
-  const whole = tName('feats', text);
+  const whole = featByName(text);
   if (whole !== text) return whole;
   const paren = FEAT_PAREN.exec(text);
   if (!paren) return text;
-  return `${tName('feats', paren[1])} (${featChoice(paren[2])})`;
+  return `${featByName(paren[1])} (${featChoice(paren[2])})`;
+}
+
+/* classes.json writes "Stunning Fist" where feats.json writes "Stunning
+   fist", and the pack was keyed from both. Same feat: try the exact key, then
+   any key that differs only in case. Only a translation counts as a hit. */
+let featsByFold = null;
+function featByName(en) {
+  const exact = tName('feats', en);
+  if (exact !== en) return exact;
+  if (!featsByFold) {
+    featsByFold = new Map(knownNames('feats').map((k) => [k.toLowerCase(), k]));
+  }
+  const key = featsByFold.get(en.toLowerCase());
+  if (!key) return en;
+  const named = tName('feats', key);
+  return named !== key ? named : en;
 }
 
 /** "Huge Aberration (Aquatic)" — a size, a type and its subtypes. */

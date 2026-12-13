@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { t, tx, tName } from '../../lib/i18n';
 import resolveLabel from '../../lib/i18n/resolveLabel';
+import { potionName, potionDescription } from '../../lib/i18n/potionText';
+import { itemName } from '../../lib/item/displayItemName';
 import { useSelector } from 'react-redux';
 import Card from '../common/Card';
 import Pill from '../common/Pill';
@@ -64,15 +66,15 @@ export default function PotionsCard() {
                   size="sm"
                   icon={potion.kind === 'oil' ? 'colors' : 'local_bar'}
                   onClick={() => setUsing(potion)}
-                  aria-label={tx('Use {0}', potion.name)}
+                  aria-label={tx('Use {0}', potionName(potion))}
                 >
                   {t('Use')}
                 </Button>
                 <span className="potion-row-name">
                   <SpellLink link={`items/Potion/${potion.link}`}>
-                    <span className="sh-display">{potion.name}</span>
+                    <span className="sh-display">{potionName(potion)}</span>
                   </SpellLink>
-                  <span className="sh-faint potion-row-desc">{potion.description}</span>
+                  <span className="sh-faint potion-row-desc">{potionDescription(potion)}</span>
                 </span>
                 <Pill tone={potion.number > 1 ? 'accent' : 'ghost'}>{potion.number}</Pill>
               </div>
@@ -122,16 +124,16 @@ export function ActiveEffectPills({ onRemove }) {
               {/* The name opens the spell that is running. "What does haste
                   actually do again" is the question a pill provokes, and the
                   answer was two taps away on the potions card below. */}
-              <SpellLink link={effect.infoRef}>{effect.label}</SpellLink>
+              <SpellLink link={effect.infoRef}>{resolveLabel(effect.label)}</SpellLink>
               {/* An applied oil names what it is on, so two oils on two
                   different weapons stay distinguishable. */}
-              {effect.target && <span className="potion-effect-target"> · {effect.targetName || effect.target}</span>}
+              {effect.target && <span className="potion-effect-target"> · {effect.targetName ? itemName(effect.targetName) : effect.target}</span>}
             </span>
             <button
               type="button"
               className="cond-pill-x"
               onClick={() => onRemove(effect.index)}
-              aria-label={tx('End {0}', effect.label)}
+              aria-label={tx('End {0}', resolveLabel(effect.label))}
             >
               <Icon name="close" size={12} />
             </button>

@@ -217,4 +217,11 @@ describe('the names that were still English', () => {
     expect(featName('Flyby Attack')).toBe('Attacco in Volo');
     expect(featName('Wingover')).toBe('Virare');
   });
+
+  test("a feat spelled with the class table's capitals still finds its name", () => {
+    setLanguage('it');
+    expect(featName('Stunning Fist')).toBe(featName('Stunning fist'));
+    expect(featName('Stunning Fist')).not.toBe('Stunning Fist');
+    expect(featName('Deflect Arrows')).not.toBe('Deflect Arrows');
+  });
 });

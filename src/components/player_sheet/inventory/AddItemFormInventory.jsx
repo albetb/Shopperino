@@ -120,7 +120,11 @@ export default function AddItemFormInventory({ open, onAddItem, items, onClose }
       || translateItemName(String(s.Name)).toLowerCase() === typed);
     if (!exact) return;
     const resolved = itemRefLink(exact) || exact.Link || '';
-    if (resolved && resolved !== link) setLink(resolved);
+    if (resolved && resolved !== link) {
+      setLink(resolved);
+      // Typed out in full, it is the same item as picked: it takes its type.
+      if (exact.ItemType) setItemType(exact.ItemType);
+    }
   }, [itemName, suggestions, link]);
 
   const handleAddItemClick = () => {
@@ -220,7 +224,9 @@ export default function AddItemFormInventory({ open, onAddItem, items, onClose }
               type="text"
               placeholder={t('Item name')}
               value={itemName}
-              onChange={(e) => setItemName(e.target.value)}
+              /* A new name is a new item: whatever was picked from the list
+                 no longer applies, and the type is the player's again. */
+              onChange={(e) => { setItemName(e.target.value); setLink(''); }}
               onFocus={() => setIsFocused(true)}
               onBlur={handleNameBlur}
               className="sh-input"
@@ -253,26 +259,68 @@ export default function AddItemFormInventory({ open, onAddItem, items, onClose }
             )}
           </div>
         </label>
-        <label className="sh-field">
-          <span className="sh-label">
-            {t('Type')}
-            {magicLabel && (
-              <span className="sh-magic-type-badge" title={t('Item carries an enhancement bonus or effects')}>
-                {tName('itemTypes', magicLabel)}
-              </span>
-            )}
-          </span>
-          <select
-            value={itemType}
-            onChange={(e) => setItemType(e.target.value)}
-            className="sh-select"
-            aria-label={magicLabel ? tx('Type: {0}', tName('itemTypes', displayType)) : t('Type')}
-          >
-            {itemTypes.map((type, index) => (
-              <option key={index} value={type}>{tName('itemTypes', type)}</option>
-            ))}
-          </select>
-        </label>
+        {/* Type and quantity share a line: neither needs the full width, and
+            the sheet is short on a phone. The type gives way, with an
+            ellipsis; the stepper keeps its size. */}
+        <div className="add-item-type-qty">
+          <label className="sh-field add-item-type">
+            <span className="sh-label">
+              {t('Type')}
+              {magicLabel && (
+                <span className="sh-magic-type-badge" title={t('Item carries an enhancement bonus or effects')}>
+                  {tName('itemTypes', magicLabel)}
+                </span>
+              )}
+            </span>
+            <select
+              value={itemType}
+              onChange={(e) => setItemType(e.target.value)}
+              /* An item picked from the list exists with a type of its own -- a
+                 potion re-typed as a wondrous item stops being a potion everywhere
+                 that asks. Change the name to make it something else. */
+              disabled={!!link}
+              className="sh-select add-item-type-select"
+              aria-label={magicLabel ? tx('Type: {0}', tName('itemTypes', displayType)) : t('Type')}
+            >
+              {itemTypes.map((type, index) => (
+                <option key={index} value={type}>{tName('itemTypes', type)}</option>
+              ))}
+            </select>
+          </label>
+          <div className="sh-field add-item-qty">
+            <span className="sh-label">{t('Quantity')}</span>
+            <div className="sh-qty-stepper">
+              <button
+                type="button"
+                className="sh-qty-btn"
+                onClick={stepQty(-1)}
+                aria-label={t('Decrease quantity')}
+                disabled={(typeof number === 'number' ? number : parseInt(number, 10) || 0) <= 0}
+              >
+                <span className="material-symbols-outlined">remove</span>
+              </button>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={MAX_NUMBER}
+                value={number}
+                onChange={handleQtyChange}
+                onBlur={handleNumberBlur}
+                className="sh-input sh-qty-input"
+              />
+              <button
+                type="button"
+                className="sh-qty-btn"
+                onClick={stepQty(1)}
+                aria-label={t('Increase quantity')}
+                disabled={(typeof number === 'number' ? number : parseInt(number, 10) || 0) >= MAX_NUMBER}
+              >
+                <span className="material-symbols-outlined">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
         {choiceKind === 'energy' && (
           <div className="sh-field">
             <span className="sh-label">{t('Energy type')}</span>
@@ -302,39 +350,6 @@ export default function AddItemFormInventory({ open, onAddItem, items, onClose }
             />
           </div>
         )}
-        <div className="sh-field">
-          <span className="sh-label">{t('Quantity')}</span>
-          <div className="sh-qty-stepper">
-            <button
-              type="button"
-              className="sh-qty-btn"
-              onClick={stepQty(-1)}
-              aria-label={t('Decrease quantity')}
-              disabled={(typeof number === 'number' ? number : parseInt(number, 10) || 0) <= 0}
-            >
-              <span className="material-symbols-outlined">remove</span>
-            </button>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={MAX_NUMBER}
-              value={number}
-              onChange={handleQtyChange}
-              onBlur={handleNumberBlur}
-              className="sh-input sh-qty-input"
-            />
-            <button
-              type="button"
-              className="sh-qty-btn"
-              onClick={stepQty(1)}
-              aria-label={t('Increase quantity')}
-              disabled={(typeof number === 'number' ? number : parseInt(number, 10) || 0) >= MAX_NUMBER}
-            >
-              <span className="material-symbols-outlined">add</span>
-            </button>
-          </div>
-        </div>
         <div className="sh-row-h" style={{ gap: 'var(--space-2)', justifyContent: 'flex-end' }}>
           <Button variant="ghost" onClick={onClose}>{t('Cancel')}</Button>
           <Button

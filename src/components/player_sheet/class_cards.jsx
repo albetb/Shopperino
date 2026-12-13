@@ -4,6 +4,7 @@ import { t, tName } from '../../lib/i18n';
 import { loadFile, isMobile } from '../../lib/utils';
 import SpellLink from '../common/spell_link';
 import { getFeatureSpell } from '../../lib/player/featureSpells';
+import { spellName } from '../../lib/i18n/spellText';
 import { getClassData } from '../../lib/player';
 import { onSetCharacterClass } from '../../store/thunks/playerSheetThunks';
 import { setIsPlayerSheetSidebarCollapsed } from '../../store/slices/playerSheetSlice';
@@ -194,7 +195,7 @@ export function ClassFeaturePills({ features, longFeatures, level }) {
                   <span className="class-feature-pill-spell">
                     {t('Casts')}{' '}
                     <SpellLink link={getFeatureSpell(feature.name).link}>
-                      {getFeatureSpell(feature.name).name}
+                      {spellName(getFeatureSpell(feature.name).name)}
                     </SpellLink>
                   </span>
                 )}

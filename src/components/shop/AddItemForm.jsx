@@ -171,30 +171,36 @@ export default function AddItemForm({ open, onAddItem, items, onClose }) {
             )}
           </div>
         </label>
-        <label className="sh-field">
-          <span className="sh-label">{t('Type')}</span>
-          <select
-            value={itemType}
-            onChange={(e) => setItemType(e.target.value)}
-            className="sh-select"
-          >
-            {itemTypes.map((type, index) => (
-              <option key={index} value={type}>{tName('itemTypes', type)}</option>
-            ))}
-          </select>
-        </label>
-        <label className="sh-field">
-          <span className="sh-label">{t('Quantity')}</span>
-          <input
-            type="number"
-            min={0}
-            max={MAX_NUMBER}
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
-            onBlur={handleNumberBlur}
-            className="sh-input"
-          />
-        </label>
+        {/* Type and quantity share a line; the type gives way, with an
+            ellipsis. Picked from the list, an item keeps its own type --
+            change the name to make it something else. */}
+        <div className="add-item-type-qty">
+          <label className="sh-field add-item-type">
+            <span className="sh-label">{t('Type')}</span>
+            <select
+              value={itemType}
+              onChange={(e) => setItemType(e.target.value)}
+              disabled={!!link}
+              className="sh-select add-item-type-select"
+            >
+              {itemTypes.map((type, index) => (
+                <option key={index} value={type}>{tName('itemTypes', type)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="sh-field add-item-qty">
+            <span className="sh-label">{t('Quantity')}</span>
+            <input
+              type="number"
+              min={0}
+              max={MAX_NUMBER}
+              value={number}
+              onChange={(e) => setNumber(e.target.value)}
+              onBlur={handleNumberBlur}
+              className="sh-input add-item-qty-input"
+            />
+          </label>
+        </div>
         <label className="sh-field">
           <span className="sh-label">{t('Cost (gp)')}</span>
           <input

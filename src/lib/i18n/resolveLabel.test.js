@@ -17,3 +17,11 @@ test('English reads exactly as the model wrote it', () => {
   expect(resolveLabel('Cure light wounds')).toBe('Cure light wounds');
   expect(resolveLabel('Ioun stone (orange)')).toBe('Ioun stone (orange)');
 });
+
+test('a spell named in sentence case still finds its translation', () => {
+  const { spellName } = require('./spellText');
+  setLanguage('it');
+  expect(spellName('Detect evil')).not.toBe('Detect evil');
+  setLanguage('en');
+  expect(spellName('Detect evil')).toBe('Detect evil');
+});

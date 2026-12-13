@@ -1,4 +1,4 @@
-import { tName } from './index';
+import { tName, knownNames } from './index';
 
 /**
  * A spell's stat line, in the reading language.
@@ -28,12 +28,27 @@ const HAS_APOSTROPHE = /['’]/;
 export function spellName(en) {
   const text = String(en ?? '');
   const hit = tName('spells', text);
-  if (hit !== text || !HAS_APOSTROPHE.test(text)) return hit;
-  const swapped = text.replace(APOSTROPHES,
-    (ch) => (ch === "'" ? '’' : "'"));
-  const second = tName('spells', swapped);
-  return second === swapped ? text : second;
+  if (hit !== text) return hit;
+  if (HAS_APOSTROPHE.test(text)) {
+    const swapped = text.replace(APOSTROPHES,
+      (ch) => (ch === "'" ? '’' : "'"));
+    const second = tName('spells', swapped);
+    if (second !== swapped) return second;
+  }
+  /* The class tables and the potion list write a spell in sentence case --
+     "Detect evil", "Suggestion, mass" -- where spells.json capitalises every
+     word. Same spell; only a translation counts as a hit. */
+  if (!spellsByFold) {
+    spellsByFold = new Map(knownNames('spells').map((name) => [foldSpell(name), name]));
+  }
+  const key = spellsByFold.get(foldSpell(text));
+  if (!key) return text;
+  const named = tName('spells', key);
+  return named !== key ? named : text;
 }
+
+const foldSpell = (s) => s.toLowerCase().replace(/’/g, "'");
+let spellsByFold = null;
 
 /* "Sor/Wiz 3, Brd 2" — a list of the classes that get the spell and at what
    level. The abbreviations differ between the two manuals (*Mag/Str* for

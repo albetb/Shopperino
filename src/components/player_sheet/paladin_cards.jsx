@@ -8,6 +8,7 @@ import IconButton from '../common/IconButton';
 import InfoPopover from '../common/InfoPopover';
 import SpellLink from '../common/spell_link';
 import { getFeatureSpell } from '../../lib/player/featureSpells';
+import { spellName } from '../../lib/i18n/spellText';
 import {
   onUseClassFeature,
   onResetClassFeature,
@@ -72,7 +73,7 @@ export function SmiteEvilCard() {
            the same shape the granted-feat rows use. */
         <div className="tracker-card-row sh-spread paladin-detect-evil">
           <SpellLink link={detectEvil.link}>
-            <Pill tone="accent" icon="visibility">{detectEvil.name}</Pill>
+            <Pill tone="accent" icon="visibility">{spellName(detectEvil.name)}</Pill>
           </SpellLink>
           <span className="sh-faint">{t('at will')}</span>
         </div>
@@ -148,7 +149,7 @@ export function RemoveDiseaseCard() {
             {tx(
               'Casts the spell {0}, at a caster level equal to your paladin level.',
               <SpellLink link={getFeatureSpell('remove disease').link}>
-                {getFeatureSpell('remove disease').name}
+                {spellName(getFeatureSpell('remove disease').name)}
               </SpellLink>,
             )}
           </p>

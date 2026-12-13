@@ -23,12 +23,30 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  /* The name gives way to the stepper, never the other way round: the two
+     stay on one line however narrow the card. */
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.combat-stance-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .combat-stance-controls {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  flex: none;
+}
+
+.combat-stance-summary {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
 /* The declared number, between its two buttons. Wide enough that stepping from
