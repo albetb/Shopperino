@@ -256,7 +256,12 @@ export default function SkillsPage() {
         <IconButton
           ghost size="sm"
           icon={isEditing ? 'check' : 'edit'}
-          onClick={() => setIsEditing(v => !v)}
+          onClick={() => {
+            /* The filter belongs to editing: its toggle is only on screen
+               there, so left on it would hide skills with nothing to say why. */
+            if (isEditing) setClassOnly(false);
+            setIsEditing(v => !v);
+          }}
           aria-label={isEditing ? t('Done editing') : t('Edit skills')}
           title={isEditing ? t('Done') : t('Edit ranks & bonuses')}
         />
