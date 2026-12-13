@@ -13,6 +13,7 @@ import Stepper from '../common/Stepper';
 import IconButton from '../common/IconButton';
 import EmptyState from '../common/EmptyState';
 import Icon from '../common/Icon';
+import SkillRollSheet from './SkillRollSheet';
 import '../../style/skills.css';
 import { t, tx, tName } from '../../lib/i18n';
 
@@ -33,6 +34,7 @@ export default function SkillsPage() {
   const dispatch = useDispatch();
   const player = useSelector(state => state.playerSheet.player);
   const [isEditing, setIsEditing] = useState(false);
+  const [rolledSkill, setRolledSkill] = useState(null);
   const [sortBy, setSortBy] = useState(null);
   const [sortDesc, setSortDesc] = useState(false);
   const [classOnly, setClassOnly] = useState(false);
@@ -218,19 +220,26 @@ export default function SkillsPage() {
           </SpellLink>
           {meta}
         </div>
-        <span
+        <button
+          type="button"
+          onClick={() => setRolledSkill({
+            name: skillLabel(skill.Name),
+            bonus: total,
+            untrained: !!skill.TrainedOnly && ranks === 0,
+          })}
+          aria-label={tx('Roll {0}', skillLabel(skill.Name))}
           className={[
-            'sh-skill-total sh-mono sh-num',
+            'sh-skill-total sh-skill-total--roll sh-mono sh-num',
             isOverLimit ? 'sh-warn-text' : '',
             condDelta ? 'sh-skill-total--cond' : '',
             condDelta > 0 ? 'sh-skill-total--up' : '',
             condDelta < 0 ? 'sh-skill-total--down' : '',
           ].filter(Boolean).join(' ')}
-          title={condDelta ? tx('Temporary effects: {0}', `${condDelta > 0 ? '+' : ''}${condDelta}`) : undefined}
+          title={condDelta ? tx('Temporary effects: {0}', `${condDelta > 0 ? '+' : ''}${condDelta}`) : tx('Roll {0}', skillLabel(skill.Name))}
         >
           {total >= 0 ? `+${total}` : total}
           {condDelta ? <span className="sh-skill-cond-note">{condDelta > 0 ? '+' : ''}{condDelta}</span> : null}
-        </span>
+        </button>
       </div>
     );
   };
@@ -381,6 +390,7 @@ export default function SkillsPage() {
           })()}
         </div>
       </Card>
+      <SkillRollSheet check={rolledSkill} onClose={() => setRolledSkill(null)} />
     </div>
   );
 }

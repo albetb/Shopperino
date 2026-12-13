@@ -1445,5 +1445,8 @@
   "+10 competence bonus on Move Silently checks for 1 hour.": "+10 di bonus di competenza alle prove di Muoversi Silenziosamente per 1 ora.",
   "+10 competence bonus on Swim checks for 1 hour.": "+10 di bonus di competenza alle prove di Nuotare per 1 ora.",
   "+10 competence bonus on Search checks for 1 hour.": "+10 di bonus di competenza alle prove di Cercare per 1 ora.",
-  "+20 competence bonus on Escape Artist checks for 8 hours.": "+20 di bonus di competenza alle prove di Artista della Fuga per 8 ore."
+  "+20 competence bonus on Escape Artist checks for 8 hours.": "+20 di bonus di competenza alle prove di Artista della Fuga per 8 ore.",
+  "Skill check": "Prova di abilità",
+  "Result": "Risultato",
+  "{0} is trained only: without ranks it cannot be attempted.": "{0} si usa solo con addestramento: senza gradi non si può tentare."
 }

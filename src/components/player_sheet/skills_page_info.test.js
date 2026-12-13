@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import { configureStore } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 import Player from '../../lib/player';
@@ -199,5 +199,31 @@ describe('a class feature that only qualifies a skill', () => {
     p.class = 'Fighter';
     renderWith(<SkillsPage />, p);
     expect(infoButton('Disable device')).toBe(null);
+  });
+});
+
+describe('rolling a skill from the list', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  test("the total opens the check sheet and rolls a d20 plus the skill's total", () => {
+    jest.useFakeTimers();
+    jest.spyOn(Math, 'random').mockReturnValue(0.5); // every d20 lands on 11
+    const player = elfRogue();
+    const total = player.getSkillTotal('Listen');
+    renderWith(<SkillsPage />, player);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll Listen' }));
+    act(() => { jest.advanceTimersByTime(1000); });
+    expect(screen.getByText('Skill check')).toBeInTheDocument();
+    expect(screen.getByText(String(11 + total))).toBeInTheDocument();
+    expect(screen.queryByText(/trained only/i)).toBe(null);
+  });
+
+  test('a trained-only skill with no ranks still rolls, with a note', () => {
+    renderWith(<SkillsPage />, elfRogue());
+    fireEvent.click(screen.getByRole('button', { name: 'Roll Tumble' }));
+    expect(screen.getByText(/Tumble is trained only/)).toBeInTheDocument();
   });
 });

@@ -71,6 +71,17 @@ export function rollDie(sides) {
 }
 
 /**
+ * A d20 check: the die plus a bonus. A skill check has no automatic success
+ * or failure, so a natural 20 or 1 is only reported, never acted on.
+ * @returns {{d20: number, bonus: number, total: number}}
+ */
+export function rollCheck(bonus) {
+  const b = Math.round(Number(bonus) || 0);
+  const d20 = rollDie(20);
+  return { d20, bonus: b, total: d20 + b };
+}
+
+/**
  * Roll `count` dice of `sides`.
  * @returns {{sides: number, rolls: number[], total: number}}
  */
