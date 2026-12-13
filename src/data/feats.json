@@ -8,11 +8,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#jump\">Jump</a> checks and <a href=\"skills#tumble\">Tumble</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Jump checks and Tumble checks.",
-      "suggestedClass": [
-        "Monk",
-        "Rogue",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -23,10 +19,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#balance\">Balance</a> checks and <a href=\"skills#escape-artist\">Escape artist</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Balance checks and Escape artist checks.",
-      "suggestedClass": [
-        "Monk",
-        "Rogue"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -37,11 +30,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#listen\">Listen</a> checks and <a href=\"skills#spot\">Spot</a> checks.</p>\n<p><b>Special:</b> The master of a familiar gains the benefit of the Alertness feat whenever the familiar is within arm’s reach.</p>",
       "shortDescription": "You get a +2 bonus on all Listen checks and Spot checks.",
-      "suggestedClass": [
-        "Ranger",
-        "Rogue",
-        "Druid"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -53,10 +42,7 @@
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#handle-animal\">Handle animal</a> checks and <a href=\"skills#ride\">Ride</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Handle animal checks and Ride checks.",
       "suggestedClass": [
-        "Ranger",
-        "Paladin",
-        "Druid",
-        "Barbarian"
+        "Paladin"
       ],
       "fighterBonus": false
     },
@@ -79,11 +65,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> When you wear a type of armor with which you are proficient, the armor check penalty for that armor applies only to <a href=\"skills#balance\">Balance</a>, <a href=\"skills#climb\">Climb</a>, <a href=\"skills#escape-artist\">Escape artist</a>, <a href=\"skills#hide\">Hide</a>, <a href=\"skills#jump\">Jump</a>, <a href=\"skills#move-silently\">Move silently</a>, Pick Pocket, and <a href=\"skills#tumble\">Tumble</a> checks.</p>\n<p><b>Normal:</b> A character who is wearing armor with which she is not proficient applies its armor check penalty to attack rolls and to all skill checks that involve moving, including <a href=\"skills#ride\">Ride</a>.</p>\n<p><b>Special:</b> All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat. They need not select it.</p>",
       "shortDescription": "Wear light armor without attack penalty; armor check applies only to certain skills.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Monk"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -119,7 +101,8 @@
       "suggestedClass": [
         "Wizard",
         "Sorcerer",
-        "Druid"
+        "Druid",
+        "Cleric"
       ],
       "fighterBonus": false
     },
@@ -131,7 +114,9 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> In melee, every time you miss because of concealment, you can reroll your miss chance percentile roll one time to see if you actually hit.</p>\n<p>An invisible attacker gets no advantages related to hitting you in melee. That is, you don’t lose your Dexterity bonus to Armor Class, and the attacker doesn’t get the usual +2 bonus for being invisible. The invisible attacker’s bonuses do still apply for ranged attacks, however.</p>\n<p>You take only half the usual penalty to speed for being unable to see. Darkness and poor visibility in general reduces your speed to three-quarters normal, instead of one-half.</p>\n<p><b>Normal:</b> Regular attack roll modifiers for invisible attackers trying to hit you apply, and you lose your Dexterity bonus to AC. The speed reduction for darkness and poor visibility also applies.</p>\n<p><b>Special:</b> The Blind-Fight feat is of no use against a character who is the subject of a blink spell.</p>",
       "shortDescription": "Reroll concealment miss once per attack; invisible melee attackers get no bonus against you.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Fighter"
+      ],
       "fighterBonus": true
     },
     {
@@ -144,10 +129,7 @@
       "shortDescription": "You can create a potion of any 3rd-level or lower spell that you know and that targets one or more creatures.",
       "suggestedClass": [
         "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Druid"
       ],
       "fighterBonus": false
     },
@@ -193,7 +175,8 @@
       "shortDescription": "Trade melee attack penalty for Dodge bonus to AC (up to –5 attack, +5 AC).",
       "suggestedClass": [
         "Fighter",
-        "Rogue"
+        "Rogue",
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -208,7 +191,9 @@
       "suggestedClass": [
         "Fighter",
         "Monk",
-        "Rogue"
+        "Rogue",
+        "Barbarian",
+        "Ranger"
       ],
       "fighterBonus": true
     },
@@ -221,11 +206,7 @@
       "Description": "<p><b>Benefit:</b> You can create any magic weapon, armor, or shield whose prerequisites you meet. Enhancing a weapon, suit of armor, or shield takes one day for each 1,000 gp in the price of its magical features. To enhance a weapon, suit of armor, or shield, you must spend 1/25 of its features’ total price in XP and use up raw materials costing one-half of this total price.</p>\n<p>The weapon, armor, or shield to be enhanced must be a masterwork item that you provide. Its cost is not included in the above cost.</p>\n<p>You can also mend a broken magic weapon, suit of armor, or shield if it is one that you could make. Doing so costs half the XP, half the raw materials, and half the time it would take to <a href=\"skills#craft\">Craft</a> that item in the first place.</p>",
       "shortDescription": "You can create any magic weapon, armor, or shield whose prerequisites you meet.",
       "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Cleric"
       ],
       "fighterBonus": false
     },
@@ -237,13 +218,7 @@
       "Prerequisites": "Caster level 9th.",
       "Description": "<p><b>Benefit:</b> You can create any rod whose prerequisites you meet. <a href=\"skills#craft\">Craft</a>ing a rod takes one day for each 1,000 gp in its base price. To <a href=\"skills#craft\">Craft</a> a rod, you must spend 1/25 of its base price in XP and use up raw materials costing one-half of its base price.</p>\n<p>Some rods incur extra costs in material components or XP, as noted in their descriptions. These costs are in addition to those derived from the rod’s base price.</p>",
       "shortDescription": "You can create any rod whose prerequisites you meet.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -254,13 +229,7 @@
       "Prerequisites": "Caster level 12th.",
       "Description": "<p><b>Benefit:</b> You can create any staff whose prerequisites you meet. <a href=\"skills#craft\">Craft</a>ing a staff takes one day for each 1,000 gp in its base price. To <a href=\"skills#craft\">Craft</a> a staff, you must spend 1/25 of its base price in XP and use up raw materials costing one-half of its base price. A newly created staff has 50 charges.</p>\n<p>Some staffs incur extra costs in material components or XP, as noted in their descriptions. These costs are in addition to those derived from the staff ’s base price.</p>",
       "shortDescription": "You can create any staff whose prerequisites you meet.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -317,8 +286,7 @@
       "Description": "<p><b>Benefit:</b> You must have at least one hand free (holding nothing) to use this feat. Once per round when you would normally be hit with a ranged weapon, you may deflect it so that you take no damage from it. You must be aware of the attack and not flatfooted. Attempting to deflect a ranged weapon doesn’t count as an action. Unusually massive ranged weapons and ranged attacks generated by spell effects can’t be deflected.</p>\n<p><b>Special:</b>A monk may select Deflect Arrows as a bonus feat at 2nd level, even if she does not meet the prerequisites.</p>",
       "shortDescription": "Deflect one ranged attack per round (no damage) when you have a hand free.",
       "suggestedClass": [
-        "Monk",
-        "Fighter"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -330,10 +298,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#sleight-of-hand\">Sleight of hand</a> checks and <a href=\"skills#use-rope\">Use rope</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Sleight of hand checks and Use rope checks.",
-      "suggestedClass": [
-        "Rogue",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -345,10 +310,7 @@
       "Description": "<p><b>Benefit:</b> When reduced to between –1 and –9 hit points, you automatically become stable. You don’t have to roll d% to see if you lose 1 hit point each round.</p>\n<p>When reduced to negative hit points, you may choose to act as if you were disabled, rather than dying. You must make this decision as soon as you are reduced to negative hit points (even if it isn’t your turn). If you do not choose to act as if you were disabled, you immediately fall unconscious.</p>\n<p>When using this feat, you can take either a single move or standard action each turn, but not both, and you cannot take a full round action. You can take a move action without further injuring yourself, but if you perform any standard action (or any other action deemed as strenuous, including some free actions, such as casting a quickened spell) you take 1 point of damage after completing the act. If you reach –10 hit points, you immediately die.</p>\n<p><b>Normal:</b> A character without this feat who is reduced to between –1 and –9 hit points is unconscious and dying.</p>",
       "shortDescription": "Automatically stable when dying; you can choose to stay conscious and act when disabled.",
       "suggestedClass": [
-        "Fighter",
-        "Barbarian",
-        "Paladin",
-        "Ranger"
+        "Barbarian"
       ],
       "fighterBonus": false
     },
@@ -372,10 +334,10 @@
       "Description": "<p><b>Benefit:</b> During your action, you designate an opponent and receive a +1 dodge bonus to Armor Class against attacks from that opponent. You can select a new opponent on any action.</p>\n<p>A condition that makes you lose your Dexterity bonus to Armor Class (if any) also makes you lose dodge bonuses. Also, dodge bonuses stack with each other, unlike most other types of bonuses.</p>\n",
       "shortDescription": "+1 dodge bonus to AC against one designated opponent.",
       "suggestedClass": [
-        "Fighter",
         "Monk",
         "Rogue",
-        "Ranger"
+        "Ranger",
+        "Bard"
       ],
       "fighterBonus": true
     },
@@ -391,8 +353,7 @@
         "Wizard",
         "Sorcerer",
         "Cleric",
-        "Druid",
-        "Bard"
+        "Druid"
       ],
       "fighterBonus": false,
       "spellSlotMalus": 2
@@ -416,12 +377,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You can alter a spell with a range of close, medium, or long to increase its range by 100%. An enlarged spell with a range of close now has a range of 50 ft. + 5 ft./level, while medium-range spells have a range of 200 ft. + 20 ft./level and long-range spells have a range of 800 ft. + 80 ft./level. An enlarged spell uses up a spell slot one level higher than the spell’s actual level.</p>\n<p>Spells whose ranges are not defined by distance, as well as spells whose ranges are not close, medium, or long, do not have increased ranges.</p>",
       "shortDescription": "(+1Sp) You can alter a spell with a range of close, medium, or long to increase its range by 100%.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false,
       "spellSlotMalus": 1
     },
@@ -434,7 +390,6 @@
       "Description": "<p><b>Benefit:</b> You can cast any spell that has a material component costing 1 gp or less without needing that component. (The casting of the spell still provokes attacks of opportunity as normal.) If the spell requires a material component that costs more than 1 gp, you must have the material component at hand to cast the spell, just as normal.</p>",
       "shortDescription": "You can cast any spell that has a material component costing 1 gp or less without needing that component.",
       "suggestedClass": [
-        "Wizard",
         "Sorcerer"
       ],
       "fighterBonus": false
@@ -450,8 +405,7 @@
       "suggestedClass": [
         "Fighter",
         "Barbarian",
-        "Paladin",
-        "Ranger"
+        "Paladin"
       ],
       "fighterBonus": true
     },
@@ -496,9 +450,7 @@
       "Description": "<p><b>Benefit:</b> When you use a projectile weapon, such as a bow, its range increment increases by one-half (multiply by 1-1/2). When you use a thrown weapon, its range increment is doubled.</p>\n",
       "shortDescription": "When you use a projectile weapon, such as a bow, its range increment increases by one-half (multiply by 1-1/2).",
       "suggestedClass": [
-        "Ranger",
-        "Fighter",
-        "Rogue"
+        "Ranger"
       ],
       "fighterBonus": true
     },
@@ -510,13 +462,7 @@
       "Prerequisites": "Caster level 12th.",
       "Description": "<p><b>Benefit:</b> You can create any ring whose prerequisites you meet. <a href=\"skills#craft\">Craft</a>ing a ring takes one day for each 1,000 gp in its base price. To <a href=\"skills#craft\">Craft</a> a ring, you must spend 1/25 of its base price in XP and use up raw materials costing one-half of its base price.</p>\n<p>You can also mend a broken ring if it is one that you could make. Doing so costs half the XP, half the raw materials, and half the time it would take to forge that ring in the first place.</p>\n<p>Some magic rings incur extra costs in material components or XP, as noted in their descriptions. You must pay such a cost to forge such a ring or to mend a broken one.</p>",
       "shortDescription": "You can create any ring whose prerequisites you meet.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -529,8 +475,7 @@
       "shortDescription": "Extra melee attack each time you drop a foe; no limit per round.",
       "suggestedClass": [
         "Fighter",
-        "Barbarian",
-        "Paladin"
+        "Barbarian"
       ],
       "fighterBonus": true
     },
@@ -542,13 +487,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all Fortitude saving throws.</p>",
       "shortDescription": "You get a +2 bonus on all Fortitude saving throws.",
-      "suggestedClass": [
-        "Fighter",
-        "Barbarian",
-        "Paladin",
-        "Cleric",
-        "Monk"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -561,10 +500,7 @@
       "shortDescription": "Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select.",
       "suggestedClass": [
         "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Sorcerer"
       ],
       "fighterBonus": false
     },
@@ -578,10 +514,7 @@
       "shortDescription": "You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature’s spell resistance.",
       "suggestedClass": [
         "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Sorcerer"
       ],
       "fighterBonus": false
     },
@@ -593,10 +526,7 @@
       "Prerequisites": "Dex 19, <a href=\"feats#improved-two-weapon-fighting\">Improved two-weapon fighting</a>, <a href=\"feats#two-weapon-fighting\">Two-weapon fighting</a>, base attack bonus +11.",
       "Description": "<p><b>Benefit:</b> You get a third attack with your off-hand weapon, albeit at a –10 penalty.</p>\n\n<p>An 11th-level ranger who has chosen the two-weapon combat style is treated as having Greater <a href=\"feats#two-weapon-fighting\">Two-weapon fighting</a>, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "You get a third attack with your off-hand weapon, albeit at a –10 penalty.",
-      "suggestedClass": [
-        "Ranger",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -634,11 +564,7 @@
       "Description": "<p><b>Benefit:</b> A heightened spell has a higher spell level than normal (up to a maximum of 9th level). Unlike other metamagic feats, Heighten Spell actually increases the effective level of the spell that it modifies. All effects dependent on spell level (such as saving throw DCs and ability to penetrate a lesser globe of invulnerability) are calculated according to the heightened level. The heightened spell is as difficult to prepare and cast as a spell of its effective level.</p>",
       "shortDescription": "(+0Sp) A heightened spell has a higher spell level than normal (up to a maximum of 9th level).",
       "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Sorcerer"
       ],
       "fighterBonus": false,
       "spellSlotMalus": 0
@@ -652,7 +578,6 @@
       "Description": "<p><b>Benefit:</b> When you perform a bull rush you do not provoke an attack of opportunity from the defender. You also gain a +4 bonus on the opposed Strength check you make to push back the defender.</p>\n",
       "shortDescription": "Bull rush without provoking; +4 on the opposed Strength check.",
       "suggestedClass": [
-        "Fighter",
         "Barbarian",
         "Paladin"
       ],
@@ -666,13 +591,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> When counterspelling, you may use a spell of the same school that is one or more spell levels higher than the target spell.</p>\n<p><b>Normal:</b> Without this feat, you may counter a spell only with the same spell or with a spell specifically designated as countering the target spell.</p>",
       "shortDescription": "Counterspell using a same-school spell of higher level.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -686,9 +605,7 @@
       "suggestedClass": [
         "Fighter",
         "Barbarian",
-        "Paladin",
-        "Ranger",
-        "Rogue"
+        "Ranger"
       ],
       "fighterBonus": true
     },
@@ -701,9 +618,7 @@
       "Description": "<p><b>Benefit:</b> You do not provoke an attack of opportunity when you attempt to disarm an opponent, nor does the opponent have a chance to disarm you. You also gain a +4 bonus on the opposed attack roll you make to disarm your opponent.</p>\n<p><b>Normal:</b> See the normal disarm rules.</p>\n\n<p>A monk may select Improved Disarm as a bonus feat at 6th level, even if she does not meet the prerequisites.</p>",
       "shortDescription": "Disarm without provoking; +4 on the disarm attempt.",
       "suggestedClass": [
-        "Fighter",
-        "Monk",
-        "Rogue"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -716,9 +631,7 @@
       "Description": "<p><b>Benefit:</b> You can make a <a href=\"skills#bluff\">Bluff</a> check to feint in combat as a move action.</p>\n<p><b>Normal:</b> Feinting in combat is a standard action.</p>",
       "shortDescription": "You can make a Bluff check to feint in combat as a move action.",
       "suggestedClass": [
-        "Rogue",
-        "Fighter",
-        "Bard"
+        "Rogue"
       ],
       "fighterBonus": true
     },
@@ -731,9 +644,7 @@
       "Description": "<p><b>Benefit:</b> You do not provoke an attack of opportunity when you make a touch attack to start a grapple. You also gain a +4 bonus on all grapple checks, regardless of whether you started the grapple.</p>\n<p><b>Normal:</b> Without this feat, you provoke an attack of opportunity when you make a touch attack to start a grapple.</p>\n\n<p>A monk may select Improved Grapple as a bonus feat at 1st level, even if she does not meet the prerequisites.</p>",
       "shortDescription": "You do not provoke an attack of opportunity when you make a touch attack to start a grapple.",
       "suggestedClass": [
-        "Monk",
-        "Fighter",
-        "Rogue"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -749,7 +660,14 @@
         "Fighter",
         "Rogue",
         "Monk",
-        "Ranger"
+        "Ranger",
+        "Barbarian",
+        "Bard",
+        "Cleric",
+        "Druid",
+        "Paladin",
+        "Sorcerer",
+        "Wizard"
       ],
       "fighterBonus": true
     },
@@ -762,9 +680,7 @@
       "Description": "<p><b>Benefit:</b> When you attempt to over<a href=\"feats#run\">Run</a> an opponent, the target may not choose to avoid you. You also gain a +4 bonus on your Strength check to knock down your opponent.</p>\n<p><b>Normal:</b> Without this feat, the target of an over<a href=\"feats#run\">Run</a> can choose to avoid you or to block you.</p>\n",
       "shortDescription": "Overrun target cannot avoid you; +4 to knock your opponent down.",
       "suggestedClass": [
-        "Fighter",
-        "Barbarian",
-        "Paladin"
+        "Barbarian"
       ],
       "fighterBonus": true
     },
@@ -776,10 +692,7 @@
       "Prerequisites": "Dex 19, <a href=\"feats#point-blank-shot\">Point blank shot</a>, <a href=\"feats#precise-shot\">Precise shot</a>, base attack bonus +11.",
       "Description": "<p><b>Benefit:</b> Your ranged attacks ignore the AC bonus granted to targets by anything less than total cover, and the miss chance granted to targets by anything less than total concealment. Total cover and total concealment provide their normal benefits against your ranged attacks.</p>\n<p>In addition, when you shoot or throw ranged weapons at a grappling opponent, you automatically strike at the opponent you have chosen.</p>\n<p><b>Normal:</b> See the normal rules on the effects of cover and concealment. Without this feat, a character who shoots or throws a ranged weapon at a target involved in a grapple must roll randomly to see which grappling combatant the attack strikes.</p>\n\n<p>An 11th-level ranger who has chosen the archery combat style is treated as having Improved <a href=\"feats#precise-shot\">Precise shot</a>, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "Ranged attacks ignore cover and concealment (except total).",
-      "suggestedClass": [
-        "Ranger",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -790,11 +703,7 @@
       "Prerequisites": "<a href=\"feats#shield-proficiency\">Shield proficiency</a>.",
       "Description": "<p><b>Benefit:</b> When you perform a shield bash, you may still apply the shield’s shield bonus to your AC.</p>\n<p><b>Normal:</b> Without this feat, a character who performs a shield bash loses the shield’s shield bonus to AC until his or her next turn.</p>\n",
       "shortDescription": "When you perform a shield bash, you may still apply the shield’s shield bonus to your AC.",
-      "suggestedClass": [
-        "Fighter",
-        "Paladin",
-        "Cleric"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -806,9 +715,7 @@
       "Description": "<p><b>Benefit:</b> When you strike at an object held or carried by an opponent (such as a weapon or shield), you do not provoke an attack of opportunity (see Sunder, page 158).</p>\n<p>You also gain a +4 bonus on any attack roll made to attack an object held or carried by another character.</p>\n<p><b>Normal:</b> Without this feat, you provoke an attack of opportunity when you strike at an object held or carried by another character.</p>\n<p><b>Special:</b>  (see page 38).</p>",
       "shortDescription": "Sunder a held object without provoking; +4 to hit the object.",
       "suggestedClass": [
-        "Fighter",
-        "Barbarian",
-        "Paladin"
+        "Barbarian"
       ],
       "fighterBonus": true
     },
@@ -822,8 +729,7 @@
       "shortDescription": "No attack of opportunity when you trip an opponent while unarmed; +4 on the opposed check, and a free melee attack if the target falls.",
       "suggestedClass": [
         "Fighter",
-        "Monk",
-        "Rogue"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -836,8 +742,7 @@
       "Description": "<p><b>Benefit:</b> You turn or rebuke creatures as if you were one level higher than you are in the class that grants you the ability.</p>",
       "shortDescription": "You turn or rebuke creatures as if you were one level higher than you are in the class that grants you the ability.",
       "suggestedClass": [
-        "Cleric",
-        "Paladin"
+        "Cleric"
       ],
       "fighterBonus": false
     },
@@ -850,8 +755,6 @@
       "Description": "<p><b>Benefit:</b> In addition to the standard single extra attack you get with an off-hand weapon, you get a second attack with it, albeit at a –5 penalty.</p>\n<p><b>Normal:</b> Without this feat, you can only get a single extra attack with an off-hand weapon.</p>\n\n<p>A 6th-level ranger who has chosen the two-weapon combat style is treated as having Improved <a href=\"feats#two-weapon-fighting\">Two-weapon fighting</a>, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "Second off-hand attack each round at –5 penalty.",
       "suggestedClass": [
-        "Ranger",
-        "Fighter",
         "Rogue"
       ],
       "fighterBonus": true
@@ -864,10 +767,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You are considered to be armed even when unarmed —that is, you do not provoke attacks of opportunity from armed opponents when you attack them while unarmed. However, you still get an attack of opportunity against any opponent who makes an unarmed attack on you.</p>\n<p>In addition, your unarmed strikes can deal lethal or nonlethal damage, at your option.</p>\n<p><b>Normal:</b> Without this feat, you are considered unarmed when attacking with an unarmed strike, and you can deal only nonlethal damage with such an attack.</p>\n<p><b>Special:</b> A monk automatically gains Improved Unarmed Strike as a bonus feat at 1st level. She need not select it.</p>",
       "shortDescription": "Unarmed counts as armed; deal lethal or nonlethal damage at will.",
-      "suggestedClass": [
-        "Monk",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -889,7 +789,11 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all Will saving throws.</p>",
       "shortDescription": "You get a +2 bonus on all Will saving throws.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Barbarian",
+        "Fighter",
+        "Paladin"
+      ],
       "fighterBonus": false
     },
     {
@@ -933,10 +837,7 @@
       "Prerequisites": "Dex 17, <a href=\"feats#point-blank-shot\">Point blank shot</a>, <a href=\"feats#rapid-shot\">Rapid shot</a>, base attack bonus +6",
       "Description": "<p><b>Benefit:</b> As a standard action, you may fire two arrows at a single opponent within 30 feet. Both arrows use the same attack roll (with a –4 penalty) to determine success and deal damage normally (but see Special).</p>\n<p>For every five points of base attack bonus you have above +6, you may add one additional arrow to this attack, to a maximum of four arrows at a base attack bonus of +16. However, each arrow after the second adds a cumulative –2 penalty on the attack roll (for a total penalty of –6 for three arrows and –8 for four).</p>\n<p>Damage reduction and other resistances apply separately against each arrow fired.</p>\n<p><b>Special:</b> Regardless of the number of arrows you fire, you apply precision-based damage only once. If you score a critical hit, only the first arrow fired deals critical damage; all others deal regular damage.</p>\n\n<p>A 6th-level ranger who has chosen the archery combat style is treated as having Manyshot even if he does not have the prerequisites for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "As a standard action, you may fire two arrows at a single opponent within 30 feet.",
-      "suggestedClass": [
-        "Ranger",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -947,14 +848,7 @@
       "Prerequisites": "",
       "Description": "<p>Choose a type of martial weapon. You understand how to use that type of martial weapon in combat.</p>\n<p><b>Benefit:</b> You make attack rolls with the selected weapon normally.</p>\n<p><b>Normal:</b> When using a weapon with which you are not proficient, you take a –4 penalty on attack rolls.</p>\n<p><b>Special:</b> Barbarians, fighters, paladins, and rangers are proficient with all martial weapons. They need not select this feat.</p>\n<p>You can gain Martial Weapon Proficiency multiple times. Each time you take the feat, it applies to a new type of weapon.</p>\n<p>A cleric who chooses the War domain automatically gains the Martial Weapon Proficiency feat related to his deity’s favored weapon as a bonus feat, if the weapon is a martial one. He need not select it.</p>",
       "shortDescription": "Use one martial weapon without the –4 non-proficiency penalty.",
-      "suggestedClass": [
-        "Cleric",
-        "Wizard",
-        "Sorcerer",
-        "Rogue",
-        "Monk",
-        "Druid"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -966,11 +860,7 @@
       "Description": "<p><b>Benefit:</b> All variable, numeric effects of a spell modified by this feat are maximized. Saving throws and opposed rolls are not affected, nor are spells without random variables. A maximized spell uses up a spell slot three levels higher than the spell’s actual level.</p>\n<p>An empowered, maximized spell gains the separate benefits of each feat: the maximum result plus one-half the normally rolled result.</p>",
       "shortDescription": "(+3Sp) All variable, numeric effects of a spell modified by this feat are maximized.",
       "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
+        "Wizard"
       ],
       "fighterBonus": false,
       "spellSlotMalus": 3
@@ -984,7 +874,6 @@
       "Description": "<p><b>Benefit:</b> You get a +4 Dodge bonus to Armor Class against attacks of opportunity caused when you move out of or within a threatened area. A condition that makes you lose your Dexterity bonus to Armor Class (if any) also makes you lose Dodge bonuses.</p>\n<p>Dodge bonuses stack with each other, unlike most types of bonuses.</p>\n",
       "shortDescription": "+4 dodge AC against attacks of opportunity from moving.",
       "suggestedClass": [
-        "Fighter",
         "Monk",
         "Rogue",
         "Ranger"
@@ -1010,7 +899,10 @@
       "Prerequisites": "<a href=\"skills#ride\">Ride</a> 1 rank.",
       "Description": "<p><b>Benefit:</b> Once per round when your mount is hit in combat, you may attempt a <a href=\"skills#ride\">Ride</a> check (as a reaction) to negate the hit. The hit is negated if your <a href=\"skills#ride\">Ride</a> check result is greater than the opponent’s attack roll. (Essentially, the <a href=\"skills#ride\">Ride</a> check result becomes the mount’s Armor Class if it’s higher than the mount’s regular AC.)</p>\n",
       "shortDescription": "Once per round when your mount is hit in combat, you may attempt a Ride check (as a reaction) to negate the hit.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Fighter",
+        "Paladin"
+      ],
       "fighterBonus": true
     },
     {
@@ -1034,7 +926,9 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#diplomacy\">Diplomacy</a> checks and <a href=\"skills#sense-motive\">Sense motive</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Diplomacy checks and Sense motive checks.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Bard"
+      ],
       "fighterBonus": false
     },
     {
@@ -1056,7 +950,9 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You get a +2 bonus on all <a href=\"skills#bluff\">Bluff</a> checks and <a href=\"skills#intimidate\">Intimidate</a> checks.</p>",
       "shortDescription": "You get a +2 bonus on all Bluff checks and Intimidate checks.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Bard"
+      ],
       "fighterBonus": false
     },
     {
@@ -1070,7 +966,8 @@
       "suggestedClass": [
         "Ranger",
         "Fighter",
-        "Rogue"
+        "Rogue",
+        "Bard"
       ],
       "fighterBonus": true
     },
@@ -1086,7 +983,10 @@
         "Fighter",
         "Barbarian",
         "Paladin",
-        "Ranger"
+        "Ranger",
+        "Cleric",
+        "Druid",
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -1115,8 +1015,6 @@
       "Description": "<p><b>Benefit:</b> You can draw a weapon as a free action instead of as a move action. You can draw a hidden weapon (see the <a href=\"skills#sleight-of-hand\">Sleight of hand</a> skill) as a move action.</p>\n<p>A character who has selected this feat may throw weapons at his full normal rate of attacks (much like a character with a bow).</p>\n<p><b>Normal:</b> Without this feat, you may draw a weapon as a move action, or (if your base attack bonus is +1 or higher) as a free action as part of movement. Without this feat, you can draw a hidden weapon as a standard action.</p>\n",
       "shortDescription": "You can draw a weapon as a free action instead of as a move action.",
       "suggestedClass": [
-        "Fighter",
-        "Rogue",
         "Ranger"
       ],
       "fighterBonus": true
@@ -1131,10 +1029,8 @@
       "shortDescription": "(+4Sp) Casting a quickened spell is a free action.",
       "suggestedClass": [
         "Wizard",
-        "Sorcerer",
         "Cleric",
-        "Druid",
-        "Bard"
+        "Druid"
       ],
       "fighterBonus": false,
       "spellSlotMalus": 4
@@ -1147,11 +1043,7 @@
       "Prerequisites": "Weapon Proficiency (crossbow type chosen).",
       "Description": "<p>Choose a type of crossbow (hand, light, or heavy).</p>\n<p><b>Benefit:</b> The time required for you to reload your chosen type of crossbow is reduced to a free action (for a hand or light crossbow) or a move action (for a heavy crossbow). Reloading a crossbow still provokes an attack of opportunity.</p>\n<p>If you have selected this feat for hand crossbow or light crossbow, you may fire that weapon as many times in a full attack action as you could attack if you were using a bow.</p>\n<p><b>Normal:</b> A character without this feat needs a move action to reload a hand or light crossbow, or a full-round action to reload a heavy crossbow.</p>\n<p><b>Special:</b> You can gain Rapid Reload multiple times. Each time you take the feat, it applies to a new type of crossbow.</p>",
       "shortDescription": "Reload crossbow as a free action (hand/light) or move action (heavy).",
-      "suggestedClass": [
-        "Fighter",
-        "Rogue",
-        "Wizard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -1163,7 +1055,6 @@
       "Description": "<p><b>Benefit:</b> You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round (the extra one and the normal ones) takes a –2 penalty. You must use the full attack action to use this feat.</p>\n\n<p>A 2nd-level ranger who has chosen the archery combat style is treated as having Rapid Shot, even if he does not have the prerequisites for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "You can get one extra attack per round with a ranged weapon.",
       "suggestedClass": [
-        "Ranger",
         "Fighter",
         "Rogue"
       ],
@@ -1177,7 +1068,9 @@
       "Prerequisites": "<a href=\"skills#ride\">Ride</a> 1 rank, <a href=\"feats#mounted-combat\">Mounted combat</a>.",
       "Description": "<p><b>Benefit:</b> When you are mounted and use the charge action, you may move and attack as if with a standard charge and then move again (continuing the straight line of the charge). Your total movement for the round can’t exceed double your mounted speed. You and your mount do not provoke an attack of opportunity from the opponent that you attack.</p>\n",
       "shortDescription": "Move before and after a mounted charge without provoking from the target.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Paladin"
+      ],
       "fighterBonus": true
     },
     {
@@ -1200,7 +1093,6 @@
       "Description": "<p><b>Benefit:</b> You can create a scroll of any spell that you know. Scribing a scroll takes one day for each 1,000 gp in its base price. The base price of a scroll is its spell level x its caster level x 25 gp. To scribe a scroll, you must spend 1/25 of this base price in XP and use up raw materials costing one-half of this base price.</p>\n<p>Any scroll that stores a spell with a costly material component or an XP cost also carries a commensurate cost. In addition to the costs derived from the base price, you must expend the material component or pay the XP when scribing the scroll.</p>",
       "shortDescription": "You can create a scroll of any spell that you know.",
       "suggestedClass": [
-        "Wizard",
         "Sorcerer",
         "Cleric",
         "Druid",
@@ -1227,12 +1119,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You can use a shield and take only the standard penalties.</p>\n<p><b>Normal:</b> When you are using a shield with which you are not proficient, you take the shield’s armor check penalty on attack rolls and on all skill checks that involve moving, including <a href=\"skills#ride\">Ride</a> checks.</p>\n<p><b>Special:</b> Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat. They need not select it.</p>",
       "shortDescription": "You can use a shield and take only the standard penalties.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Monk",
-        "Rogue"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -1244,9 +1131,7 @@
       "Description": "<p><b>Benefit:</b> When using the attack action with a ranged weapon, you can move both before and after the attack, provided that your total distance moved is not greater than your speed.</p>\n",
       "shortDescription": "Move before and after a ranged attack in the same round.",
       "suggestedClass": [
-        "Ranger",
-        "Fighter",
-        "Rogue"
+        "Ranger"
       ],
       "fighterBonus": true
     },
@@ -1258,12 +1143,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> A silent spell can be cast with no verbal components. Spells without verbal components are not affected. A silent spell uses up a spell slot one level higher than the spell’s actual level.</p>\n<p><b>Special:</b> Bard spells cannot be enhanced by this metamagic feat.</p>",
       "shortDescription": "(+1Sp) A silent spell can be cast with no verbal components.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Rogue",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false,
       "spellSlotMalus": 1
     },
@@ -1275,12 +1155,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You make attack rolls with simple weapons normally.</p>\n<p><b>Normal:</b> When using a weapon with which you are not proficient, you take a –4 penalty on attack rolls.</p>\n<p><b>Special:</b> All characters except for druids, monks, rogues, and wizards are automatically proficient with all simple weapons. They need not select this feat.</p>",
       "shortDescription": "You make attack rolls with simple weapons normally.",
-      "suggestedClass": [
-        "Druid",
-        "Monk",
-        "Rogue",
-        "Wizard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -1291,7 +1166,10 @@
       "Prerequisites": "",
       "Description": "<p>Choose a skill.</p>\n<p><b>Benefit:</b> You get a +3 bonus on all checks involving that skill.</p>\n<p><b>Special:</b> You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new skill.</p>",
       "shortDescription": "You get a +3 bonus on all checks involving that skill.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Bard",
+        "Rogue"
+      ],
       "fighterBonus": false
     },
     {
@@ -1302,10 +1180,7 @@
       "Prerequisites": "Dex 15, <a href=\"feats#deflect-arrows\">Deflect arrows</a>, <a href=\"feats#improved-unarmed-strike\">Improved unarmed strike</a>.",
       "Description": "<p><b>Benefit:</b> When using the <a href=\"feats#deflect-arrows\">Deflect arrows</a> feat you may catch the weapon instead of just deflecting it. Thrown weapons can immediately be thrown back at the original attacker (even though it isn’t your turn) or kept for later use.</p>\n<p>You must have at least one hand free (holding nothing) to use this feat.</p>\n",
       "shortDescription": "When using the Deflect arrows feat you may catch the weapon instead of just deflecting it.",
-      "suggestedClass": [
-        "Monk",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -1350,8 +1225,7 @@
         "Wizard",
         "Sorcerer",
         "Cleric",
-        "Druid",
-        "Bard"
+        "Druid"
       ],
       "fighterBonus": false
     },
@@ -1363,7 +1237,9 @@
       "Prerequisites": "<a href=\"skills#ride\">Ride</a> 1 rank, <a href=\"feats#mounted-combat\">Mounted combat</a>, <a href=\"feats#ride-by-attack\">Ride-by attack</a>.",
       "Description": "<p><b>Benefit:</b> When mounted and using the charge action, you deal double damage with a melee weapon (or triple damage with a lance).</p>\n",
       "shortDescription": "When mounted and using the charge action, you deal double damage with a melee weapon (or triple damage with a lance).",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Paladin"
+      ],
       "fighterBonus": true
     },
     {
@@ -1375,10 +1251,8 @@
       "Description": "<p><b>Benefit:</b> When using the attack action with a melee weapon, you can move both before and after the attack, provided that your total distance moved is not greater than your speed. Moving in this way does not provoke an attack of opportunity from the defender you attack, though it might provoke attacks of opportunity from other creatures, if appropriate. You can’t use this feat if you are wearing heavy armor.</p>\n<p>You must move at least 5 feet both before and after you make your attack in order to utilize the benefits of Spring Attack.</p>\n",
       "shortDescription": "Move before and after a melee attack without provoking from the defender.",
       "suggestedClass": [
-        "Fighter",
         "Monk",
-        "Rogue",
-        "Ranger"
+        "Rogue"
       ],
       "fighterBonus": true
     },
@@ -1392,8 +1266,7 @@
       "shortDescription": "You get a +2 bonus on all Hide checks and Move silently checks.",
       "suggestedClass": [
         "Rogue",
-        "Ranger",
-        "Bard"
+        "Ranger"
       ],
       "fighterBonus": false
     },
@@ -1405,13 +1278,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> A stilled spell can be cast with no somatic components.</p>\n<p>Spells without somatic components are not affected. A stilled spell uses up a spell slot one level higher than the spell’s actual level.</p>",
       "shortDescription": "(+1Sp) A stilled spell can be cast with no somatic components.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false,
       "spellSlotMalus": 1
     },
@@ -1423,10 +1290,7 @@
       "Prerequisites": "Dex 13, Wis 13, <a href=\"feats#improved-unarmed-strike\">Improved unarmed strike</a>, base attack bonus +8.",
       "Description": "<p><b>Benefit:</b> You must declare that you are using this feat before you make your attack roll (thus, a failed attack roll ruins the attempt). Stunning Fist forces a foe damaged by your unarmed attack to make a Fortitude saving throw (DC 10 + 1/2 your character level + your Wis modifier), in addition to dealing damage normally. A defender who fails this saving throw is stunned for 1 round (until just before your next action). A stunned character can’t act, loses any Dexterity bonus to AC, and takes a –2 penalty to AC. You may attempt a stunning attack once per day for every four levels you have attained (but see Special), and no more than once per round. Constructs, oozes, plants, undead, incorporeal creatures, and creatures immune to critical hits cannot be stunned.</p>\n<p><b>Special:</b> A monk may select Stunning Fist as a bonus feat at 1st level, even if she does not meet the prerequisites. A monk who selects this feat may attempt a stunning attack a number of times per day equal to her monk level, plus one more time per day for every four levels she has in classes other than monk.</p>",
       "shortDescription": "Unarmed strike can force a Fort save to avoid being stunned for 1 round.",
-      "suggestedClass": [
-        "Monk",
-        "Fighter"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -1448,11 +1312,7 @@
       "Prerequisites": "<a href=\"feats#shield-proficiency\">Shield proficiency</a>.",
       "Description": "<p><b>Benefit:</b> You can use a tower shield and suffer only the standard penalties.</p>\n<p><b>Normal:</b> A character who is using a shield with which he or she is not proficient takes the shield’s armor check penalty on attack rolls and on all skill checks that involve moving, including <a href=\"skills#ride\">Ride</a>.</p>\n<p><b>Special:</b> Fighters automatically have Tower <a href=\"feats#shield-proficiency\">Shield proficiency</a> as a bonus feat. They need not select it.</p>",
       "shortDescription": "You can use a tower shield and suffer only the standard penalties.",
-      "suggestedClass": [
-        "Fighter",
-        "Cleric",
-        "Paladin"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -1463,10 +1323,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> To find tracks or to follow them for 1 mile requires a successful <a href=\"skills#survival\">Survival</a> check. You must make another <a href=\"skills#survival\">Survival</a> check every time the tracks become difficult to follow.</p>\n<p>You move at half your normal speed (or at your normal speed with a –5 penalty on the check, or at up to twice your normal speed with a –20 penalty on the check). The DC depends on the surface and the prevailing conditions, as given on the table below:</p>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\"><tbody><tr><th>Surface</th><th>Survival DC</th><th>Surface</th><th>Survival DC</th><th></th></tr><tr><td>Very soft ground</td><td>5</td><td>Firm ground</td><td>15</td><td></td></tr><tr class=\"odd-row\"><td>Soft ground</td><td>10</td><td>Hard ground</td><td>20</td><td>Very Soft Ground: Any surface (fresh snow, thick dust, wet mud) that holds deep, clear impressions of footprints.</td></tr></tbody></table>\n<p>Soft Ground: Any surface soft enough to yield to pressure, but firmer than wet mud or fresh snow, in which a creature leaves frequent but shallow footprints.</p>\n<p>Firm Ground: Most normal outdoor surfaces (such as lawns, fields, woods, and the like) or exceptionally soft or dirty indoor surfaces (thick rugs and very dirty or dusty floors). The creature might leave some traces (broken branches or tufts of hair), but it leaves only occasional or partial footprints.</p>\n<p>Hard Ground: Any surface that doesn’t hold footprints at all, such as bare rock or an indoor floor. Most streambeds fall into this category, since any footprints left behind are obscured or washed away. The creature leaves only traces (scuff marks or displaced pebbles).</p>\n<p>Several modifiers may apply to the <a href=\"skills#survival\">Survival</a> check, as given on the table below.</p>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"0\"><tbody><tr><th>Condition</th><th>Survival DC Modifier</th><th></th><th></th><th></th></tr><tr><td>Every three creatures in the group being tracked</td><td>–1</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Size of creature or creatures being tracked:1</td><td></td><td></td><td></td><td></td></tr><tr><td>Fine</td><td>+8</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Diminutive</td><td>+4</td><td></td><td></td><td></td></tr><tr><td>Tiny</td><td>+2</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Small</td><td>+1</td><td></td><td></td><td></td></tr><tr><td>Medium</td><td>+0</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Large</td><td>-1</td><td></td><td></td><td></td></tr><tr><td>Huge</td><td>-2</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Gargantuan</td><td>-4</td><td></td><td></td><td></td></tr><tr><td>Colossal</td><td>-8</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Every 24 hours since the trail was made</td><td>+1</td><td></td><td></td><td></td></tr><tr><td>Every hour of rain since the trail was made</td><td>+1</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Fresh snow cover since the trail was made</td><td>+10</td><td></td><td></td><td></td></tr><tr><td>Poor visibility:2</td><td></td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Overcast or moonless night</td><td>+6</td><td></td><td></td><td></td></tr><tr><td>Moonlight</td><td>+3</td><td></td><td></td><td></td></tr><tr class=\"odd-row\"><td>Fog or precipitation</td><td>+3</td><td></td><td></td><td></td></tr><tr><td>Tracked party <a href=\"skills#hide\">Hide</a>s trail (and moves at half speed)</td><td>+5</td><td>1 For a group of mixed sizes, apply only the modifier for the largest size category.</td><td>2 Apply only the largest modifier from this category.</td><td>If you fail a <a href=\"skills#survival\">Survival</a> check, you can retry after 1 hour (outdoors) or 10 minutes (indoors) of <a href=\"skills#search\">Search</a>ing.</td></tr></tbody></table>\n<p><b>Normal:</b> Without this feat, you can use the <a href=\"skills#survival\">Survival</a> skill to find tracks, but you can follow them only if the DC for the task is 10 or lower. Alternatively, you can use the <a href=\"skills#search\">Search</a> skill to find a footprint or similar sign of a creature’s passage using the DCs given above, but you can’t use <a href=\"skills#search\">Search</a> to follow tracks, even if someone else has already found them.</p>\n<p><b>Special:</b> A ranger automatically has Track as a bonus feat. He need not select it.</p>\n<p>This feat does not allow you to find or follow the tracks made by a subject of a pass without trace spell.</p>",
       "shortDescription": "Find and follow tracks using Survival checks.",
-      "suggestedClass": [
-        "Ranger",
-        "Druid"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false
     },
     {
@@ -1477,7 +1334,9 @@
       "Prerequisites": "<a href=\"skills#ride\">Ride</a> 1 rank, <a href=\"feats#mounted-combat\">Mounted combat</a>.",
       "Description": "<p><b>Benefit:</b> When you attempt to over<a href=\"feats#run\">Run</a> an opponent while mounted, your target may not choose to avoid you. Your mount may make one hoof attack against any target you knock down, gaining the standard +4 bonus on attack rolls against prone targets.</p>\n",
       "shortDescription": "Mounted overrun; target cannot avoid; mount gets a hoof attack on prone target.",
-      "suggestedClass": [],
+      "suggestedClass": [
+        "Paladin"
+      ],
       "fighterBonus": true
     },
     {
@@ -1489,9 +1348,7 @@
       "Description": "<p><b>Benefit:</b> When wielding a double weapon or two weapons (not including natural weapons or unarmed strikes), you gain a +1 shield bonus to your AC.</p>\n<p>When you are fighting defensively or using the total defense action, this shield bonus increases to +2.</p>\n",
       "shortDescription": "+1 AC when wielding two weapons (or +2 when fighting defensively).",
       "suggestedClass": [
-        "Ranger",
-        "Fighter",
-        "Rogue"
+        "Ranger"
       ],
       "fighterBonus": true
     },
@@ -1504,7 +1361,6 @@
       "Description": "<p>You can fight with a weapon in each hand. You can make one extra attack each round with the second weapon.</p>\n<p><b>Benefit:</b> Your penalties on attack rolls for fighting with two weapons are reduced. The penalty for your primary hand lessens by 2 and the one for your off hand lessens by 6.</p>\n<p><b>Normal:</b> If you wield a second weapon in your off hand, you can get one extra attack per round with that weapon. When fighting in this way you suffer a –6 penalty with your regular attack or attacks with your primary hand and a –10 penalty to the attack with your off hand. If your off-hand weapon is light the penalties are reduced by 2 each. (An unarmed strike is always considered light.)</p>\n<p><b>Special:</b> A 2nd-level ranger who has chosen the two-weapon combat style is treated as having Two-Weapon Fighting, even if he does not have the prerequisite for it, but only when he is wearing light or no armor.</p>",
       "shortDescription": "Your penalties on attack rolls for fighting with two weapons are reduced.",
       "suggestedClass": [
-        "Ranger",
         "Fighter",
         "Rogue"
       ],
@@ -1521,8 +1377,7 @@
       "suggestedClass": [
         "Rogue",
         "Bard",
-        "Monk",
-        "Ranger"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -1539,8 +1394,7 @@
         "Paladin",
         "Ranger",
         "Barbarian",
-        "Monk",
-        "Rogue"
+        "Monk"
       ],
       "fighterBonus": true
     },
@@ -1565,11 +1419,7 @@
       "Prerequisites": "Dex 13, Int 13, <a href=\"feats#combat-expertise\">Combat expertise</a>, <a href=\"feats#dodge\">Dodge</a>, <a href=\"feats#mobility\">Mobility</a>, <a href=\"feats#spring-attack\">Spring attack</a>, base attack bonus +4.",
       "Description": "<p><b>Benefit:</b> When you use the full attack action, you can give up your regular attacks and instead make one melee attack at your full base attack bonus against each opponent within reach.</p>\n<p>When you use the Whirlwind Attack feat, you also forfeit any bonus or extra attacks granted by other feats, spells, or abilities.</p>\n",
       "shortDescription": "One melee attack against each opponent within reach (full attack).",
-      "suggestedClass": [
-        "Fighter",
-        "Barbarian",
-        "Monk"
-      ],
+      "suggestedClass": [],
       "fighterBonus": true
     },
     {
@@ -1580,13 +1430,7 @@
       "Prerequisites": "",
       "Description": "<p><b>Benefit:</b> You can alter a burst, emanation, line, or spread shaped spell to increase its area. Any numeric measurements of the spell’s area increase by 100%. A widened spell uses up a spell slot three levels higher than the spell’s actual level.</p>\n<p>Spells that do not have an area of one of these four sorts are not affected by this feat.</p>",
       "shortDescription": "(+3Sp) You can alter a burst, emanation, line, or spread shaped spell to increase its area.",
-      "suggestedClass": [
-        "Wizard",
-        "Sorcerer",
-        "Cleric",
-        "Druid",
-        "Bard"
-      ],
+      "suggestedClass": [],
       "fighterBonus": false,
       "spellSlotMalus": 3
     }
