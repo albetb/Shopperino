@@ -351,9 +351,11 @@ export function calculateWeaponAttackBonus(player, weaponData) {
     + (player.getSharedEffectBonus?.('attack') ?? 0)
     + (player.getWornBonus?.('attack') ?? 0);
   const oilBonus = player.getOilBonus?.(weaponData.slot, 'attack') ?? 0;
+  // A buckler on the arm that is helping wield a two-handed melee weapon.
+  const bucklerPenalty = player.getBucklerAttackPenalty?.(weaponData) ?? 0;
 
   return bab + abilityMod + weaponBonus + enhBonus + conditionMod + featBonus
-    + proficiencyPenalty + stancePenalty + potionBonus + oilBonus;
+    + proficiencyPenalty + stancePenalty + potionBonus + oilBonus + bucklerPenalty;
 }
 
 /**

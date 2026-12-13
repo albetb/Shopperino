@@ -8,6 +8,7 @@ import {
   onRemoveInventoryItem,
   onGiveInventoryItem,
   onEquipItem,
+  onEquipTwoHanded,
   onUnequipSlot,
 } from '../../store/thunks/playerSheetThunks';
 import { giftFromInventoryEntry } from '../../lib/share';
@@ -94,22 +95,18 @@ export default function InventoryPage() {
       ...(popupState.overrides ? { overrides: popupState.overrides } : {}),
     };
     if (slot.startsWith('set')) {
-      const setNum = slot === 'set1' ? '1' : '2';
-      dispatch(onEquipItem(`lh${setNum}`, { ...itemData, twoHanded: true }));
-      dispatch(onEquipItem(`rh${setNum}`, { ...itemData, twoHanded: true }));
+      // Both hands — unless a buckler is strapped on; the model decides.
+      dispatch(onEquipTwoHanded(slot === 'set1' ? 1 : 2, itemData));
     } else {
       dispatch(onEquipItem(slot, itemData));
     }
   };
 
+  /* A two-handed weapon lets go of both hands in the model, and a buckler
+     strapped beside it stays — so one dispatch, whichever slot was pressed. */
   const handleUnequipSlot = slot => {
-    if (slot.startsWith('set')) {
-      const setNum = slot === 'set1' ? '1' : '2';
-      dispatch(onUnequipSlot(`lh${setNum}`));
-      dispatch(onUnequipSlot(`rh${setNum}`));
-    } else {
-      dispatch(onUnequipSlot(slot));
-    }
+    if (slot.startsWith('set')) dispatch(onUnequipSlot(slot === 'set1' ? 'rh1' : 'rh2'));
+    else dispatch(onUnequipSlot(slot));
   };
 
   const handleRemoveItem = (itemName, itemType, number) => {

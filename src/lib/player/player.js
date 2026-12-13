@@ -294,6 +294,17 @@ function checkPenaltyOf(raw, entry) {
   return Math.max(0, base - (masterwork ? 1 : 0));
 }
 
+/**
+ * Whether an equipped hand entry is a buckler. A buckler is strapped to the
+ * forearm: the hand stays usable for a bow, a crossbow or the second grip on
+ * a two-handed weapon (its own description in items.json).
+ */
+function isBucklerEntry(entry) {
+  return typeof entry?.link === 'string'
+    && /\/(Shield|Specific Shield)\//.test(entry.link)
+    && /buckler/i.test(entry.link);
+}
+
 /* An item's magic as stored on either side — the bag row or a slot. */
 function writeMagic(target, { masterwork, bonus, effectIds }) {
   if (masterwork === true) target.masterwork = true;
@@ -4074,6 +4085,8 @@ class Player {
       const entry = this.equipment?.[slot];
       if (!entry?.link) continue;
       if (!/\/(Shield|Specific Shield)\//.test(entry.link)) continue;
+      // A buckler whose arm is gripping a two-handed melee weapon gives no AC.
+      if (isBucklerEntry(entry) && this.isBucklerArmInUse(slot.endsWith('2') ? 2 : 1)) continue;
       const override = entry.overrides?.['Armor/Shield Bonus'];
       let val;
       if (override !== undefined) {
@@ -5264,6 +5277,7 @@ class Player {
       ...this.getSharedEffectContributions('attack'),
       ...this.getWornContributions('attack'),
       ...this.getOilContributions(data.slot, 'attack'),
+      contribution('buckler', 'buckler on the weapon arm', this.getBucklerAttackPenalty(data)),
     ]);
   }
 
@@ -5452,6 +5466,12 @@ class Player {
     }
 
     // —— The caps and reductions that are real but sit outside the total ——
+    if (statKey === 'ac' && (this.isBucklerArmInUse(1) || this.isBucklerArmInUse(2))) {
+      out.push(situational(
+        'bucklerArm', 'buckler',
+        'Your buckler gives no AC while its arm helps wield a two-handed weapon'
+      ));
+    }
     if (statKey === 'ac' && this.getMaxDexBonus() < this.getDexMod()) {
       const fromLoad = this.getLoadMaxDexBonus() < this.getArmorMaxDexBonus();
       out.push(situational(
@@ -7155,15 +7175,79 @@ class Player {
     // keeps the 2H entry and the UI hides the newly-equipped item.
     const PAIR = { lh1: 'rh1', rh1: 'lh1', lh2: 'rh2', rh2: 'lh2' };
     const pair = PAIR[slot];
+    /* …except a buckler going onto the left arm: it is strapped there and
+       leaves the hand free, so the two-handed grip keeps the right-hand half
+       and the buckler takes the left (see equipTwoHanded). */
+    const strapped = isBucklerEntry(entry) && slot.startsWith('lh');
     if (pair && !entry.twoHanded && this.equipment?.[pair]?.twoHanded) {
-      delete this.equipment[pair];
+      if (strapped) {
+        if (this.equipment[slot]?.twoHanded) delete this.equipment[slot];
+      } else {
+        delete this.equipment[pair];
+      }
     }
     this.equipment[slot] = entry;
   }
 
+  /**
+   * Put a two-handed weapon (or a bow) in one hand set. It takes both hands —
+   * unless the left one wears a buckler, which stays strapped on: the weapon
+   * goes in the right hand alone, still marked two-handed.
+   *
+   * @param {1|2} set which hand set
+   */
+  equipTwoHanded(set, itemData) {
+    const n = set === 2 ? 2 : 1;
+    const entry = { ...itemData, twoHanded: true };
+    if (isBucklerEntry(this.equipment?.[`lh${n}`])) {
+      this.equipItem(`rh${n}`, entry);
+      return;
+    }
+    this.equipItem(`lh${n}`, entry);
+    this.equipItem(`rh${n}`, entry);
+  }
+
+  /**
+   * Empty one slot. A two-handed weapon is one item in two hands, so letting
+   * go of it empties both halves — it used to take two presses, one per hand.
+   * A buckler strapped beside it stays.
+   */
   unequipSlot(slot) {
     if (!slot || !this.equipment) return;
+    const entry = this.equipment[slot];
     delete this.equipment[slot];
+    const PAIR = { lh1: 'rh1', rh1: 'lh1', lh2: 'rh2', rh2: 'lh2' };
+    const pair = PAIR[slot];
+    const other = pair ? this.equipment[pair] : null;
+    if (entry?.twoHanded && other?.twoHanded && (other.link || '') === (entry.link || '')) {
+      delete this.equipment[pair];
+    }
+  }
+
+  /**
+   * Whether the buckler in this hand set is giving up its AC: the shield arm
+   * is helping wield a two-handed melee weapon. With a bow or a crossbow it
+   * keeps it ("You can use a bow or crossbow without penalty").
+   */
+  isBucklerArmInUse(set) {
+    const n = set === 2 ? 2 : 1;
+    if (!isBucklerEntry(this.equipment?.[`lh${n}`])) return false;
+    const weapon = this.getHandWeapon(`rh${n}`);
+    return !!weapon && weapon.isTwoHanded && getWeaponType(weapon.weaponItem).isMelee;
+  }
+
+  /**
+   * −1 to attack with a two-handed melee weapon while the shield arm wears a
+   * buckler; 0 otherwise. Matched to the set by the weapon's link.
+   */
+  getBucklerAttackPenalty(weaponData) {
+    const link = weaponData?.itemData?.link || weaponData?.link || '';
+    if (!link) return 0;
+    for (const n of [1, 2]) {
+      const rh = this.equipment?.[`rh${n}`];
+      if (rh?.link === link && this.isBucklerArmInUse(n)) return -1;
+    }
+    return 0;
   }
 
   /**

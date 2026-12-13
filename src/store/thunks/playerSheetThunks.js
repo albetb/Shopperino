@@ -1041,6 +1041,14 @@ export const onEquipItem = (slot, itemData) => (dispatch, getState) => {
   persistPlayer(dispatch, getState, player);
 };
 
+/** A two-handed weapon (or a bow) into hand set 1 or 2 — see Player.equipTwoHanded. */
+export const onEquipTwoHanded = (set, itemData) => (dispatch, getState) => {
+  const player = getState().playerSheet?.player;
+  if (!player) return;
+  player.equipTwoHanded(set, itemData);
+  persistPlayer(dispatch, getState, player);
+};
+
 export const onUnequipSlot = (slot) => (dispatch, getState) => {
   const player = getState().playerSheet?.player;
   if (!player) return;

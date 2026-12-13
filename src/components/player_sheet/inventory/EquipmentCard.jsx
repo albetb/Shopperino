@@ -32,6 +32,8 @@ function getEquipmentSlotsLayout(equipment) {
     // Show as set1 (filter_1) full-width, but read equipment from lh1 or rh1
     const dataSlot = lh1Entry?.twoHanded ? 'lh1' : 'rh1';
     layout.push({ slots: ['set1'], fullWidth: true, dataSlot: { set1: dataSlot } });
+    // A buckler strapped on beside the two-handed weapon keeps its own box.
+    if (lh1Entry && !lh1Entry.twoHanded) layout.push({ slots: ['lh1'], fullWidth: true });
   } else {
     // Show lh1 and rh1 side-by-side
     layout.push({ slots: ['lh1', 'rh1'] });
@@ -46,6 +48,7 @@ function getEquipmentSlotsLayout(equipment) {
     // Show as set2 (filter_2) full-width, but read equipment from lh2 or rh2
     const dataSlot = lh2Entry?.twoHanded ? 'lh2' : 'rh2';
     layout.push({ slots: ['set2'], fullWidth: true, dataSlot: { set2: dataSlot } });
+    if (lh2Entry && !lh2Entry.twoHanded) layout.push({ slots: ['lh2'], fullWidth: true });
   } else {
     // Show lh2 and rh2 side-by-side
     layout.push({ slots: ['lh2', 'rh2'] });
