@@ -86,7 +86,7 @@
   - Bonus damage from flaming/etc. enchantments (energy damage from weapon special abilities).
   - Other "extra damage dice" specifically marked as non-multiplied.
 - Threat range (e.g. 18–20, 19–20): natural roll within this range threatens a crit; the crit must still be **confirmed** by a second attack roll (see [combat.md](combat.md)).
-- A `×3` weapon multiplies base damage by 3; a `×4` by 4. Double weapons may have different multipliers per end.
+- A `×3` weapon rolls its damage (dice plus bonuses) three times and adds the rolls; a `×4` four times — see [combat.md](combat.md). Double weapons may have different multipliers per end.
 
 ### Damage types
 

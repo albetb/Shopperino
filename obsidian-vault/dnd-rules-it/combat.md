@@ -183,7 +183,8 @@ Taglie uguali si colpiscono normalmente a vicenda (i modificatori si annullano).
 - 20 naturale = **minaccia**. Effettuare un **tiro di conferma** con gli stessi modificatori; se colpirebbe anch'esso la CA, l'attacco è un critico e il danno è moltiplicato secondo l'arma (×2 predefinito).
 - Conferma fallita = colpo normale.
 - Alcune armi hanno un margine di minaccia esteso (es. 19–20, 18–20). Qualsiasi tiro nel margine di minaccia che colpisce è una minaccia; il 20 naturale è sempre una minaccia indipendentemente dalla CA.
-- Moltiplicatore aumentato dalle armi (es. ×3 sul martello da guerra): tirare i dadi danno quel numero di volte.
+- **Il danno del critico si ritira, non si moltiplica**: si tira il danno quel numero di volte (×2 = due volte, ×3 sul martello da guerra = tre volte), ogni volta con tutti i bonus abituali (Forza, potenziamento, …), e si sommano i risultati.
+- I dadi di danno extra oltre al danno normale dell'arma (attacco furtivo, *infuocata*, …) **non** si moltiplicano mai: si tirano una volta sola.
 - **Immunità ai critici**: non morti, costrutti, melme, vegetali, elementali e creature con fortificazione — nessun critico.
 - **Incantesimi e critici**: solo gli incantesimi che richiedono un tiro per colpire (a contatto a distanza come *raggio infuocato* o *freccia acida di Melf*; a contatto in mischia) possono infliggere critici. Gli incantesimi senza tiro per colpire (es. *palla di fuoco*) non possono.
 

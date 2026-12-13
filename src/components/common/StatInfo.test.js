@@ -147,13 +147,13 @@ describe('the box in Italian', () => {
     expect(screen.getByText('scudo')).toBeInTheDocument();
   });
 
-  test('translates a label the pack knows and leaves the rest English', () => {
+  test('translates a label from the UI pack, and an item row from the names pack', () => {
     setLanguage('it');
     render(<StatInfo label="AC" value={19} contributions={AC_ROWS} />);
     fireEvent.click(screen.getByRole('button', { name: tx('What makes up {0}', 'AC') }));
     expect(screen.getByText('Destrezza')).toBeInTheDocument();
-    /* Composed in the model out of an item's own name, so the pack has no
-       entry for it and the reader sees what src/data spells. */
-    expect(screen.getByText('Chain shirt')).toBeInTheDocument();
+    /* The armour row is labelled with the item's own name, which lives in the
+       names pack rather than the UI one. */
+    expect(screen.getByText('Giaco di maglia')).toBeInTheDocument();
   });
 });

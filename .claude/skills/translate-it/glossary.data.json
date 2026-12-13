@@ -6191,11 +6191,11 @@
     },
     {
       "en": "lesser restoration",
-      "it": "Ripristino minore",
+      "it": "Ristorare inferiore",
       "strict": false,
       "kind": "spell",
-      "note": "Spell name, items.json Staff/3.",
-      "source": "coined"
+      "note": "Spell name, items.json Staff/3. Manuale del Giocatore p.187 prints 'Ristorare inferiore'.",
+      "source": "manual"
     },
     {
       "en": "cure serious wounds",
@@ -8210,15 +8210,15 @@
     },
     {
       "en": "Restoration",
-      "it": "Ripristino",
-      "source": "coined",
-      "note": "Aligned with the existing coined term lesser restoration -> Ripristino minore (items.json Staff/3). Not confirmed in the Italian PHB -- searched pdftotext OCR for restaur/ripristino stems around p.280, found neither directly for this spell; flag for manual check."
+      "it": "Ristorare",
+      "source": "manual",
+      "note": "Manuale del Giocatore p.11 and p.188 print 'ristorare'."
     },
     {
       "en": "Greater Restoration",
-      "it": "Ripristino maggiore",
-      "source": "coined",
-      "note": "Aligned with the existing coined term lesser restoration -> Ripristino minore. Unverified, see Restoration."
+      "it": "Ristorare superiore",
+      "source": "manual",
+      "note": "Manuale del Giocatore p.188 prints 'Ristorare superiore'."
     },
     {
       "en": "Raise Dead",

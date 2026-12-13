@@ -36,7 +36,7 @@ A character's HP determines this state.
 ## Helplessness spectrum
 
 - **Helpless** — bound, paralyzed, sleeping, unconscious, etc. Dex effectively 0 (−5 to AC), opponents get +4 to attack with melee, can be subject of coup de grace.
-- **Coup de grace** (full-round action against helpless): automatic hit, automatic critical; victim takes max damage + critical multiplier, then must make Fortitude save DC `10 + damage dealt` or die outright.
+- **Coup de grace** (full-round action against helpless): automatic hit, automatic critical; critical damage is rolled normally (not maximized), then must make Fortitude save DC `10 + damage dealt` or die outright.
 - **Unconscious** — helpless, prone, no actions.
 - **Paralyzed** — Dex/Str effectively 0; helpless; cannot move or speak; mental actions only.
 - **Petrified** — turned to stone; helpless; if shattered, may die.
@@ -59,8 +59,8 @@ A character's HP determines this state.
 
 ## Fatigue
 
-- **Fatigued** — −2 Str/Dex; cannot run or charge. Becomes exhausted if fatigued again.
-- **Exhausted** — −6 Str/Dex; speed halved; cannot run or charge. Recovers to fatigued after 1 hour rest.
+- **Fatigued** — −2 Str/Dex; cannot run or charge. Becomes exhausted if fatigued again. No longer fatigued after 8 hours of complete rest.
+- **Exhausted** — −6 Str/Dex; speed halved; cannot run or charge. Becomes fatigued after 1 hour of complete rest (so a night's 8 hours still leaves the character fatigued).
 
 ## Sense / perception
 

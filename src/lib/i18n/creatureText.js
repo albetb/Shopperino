@@ -1,4 +1,4 @@
-import { t, tName } from './index';
+import { t, tName, hasName, getLanguage } from './index';
 
 /**
  * A creature stat block, in the reading language.
@@ -67,9 +67,14 @@ export function creatureName(en) {
   if (comma >= 0) {
     const base = text.slice(0, comma);
     const namedBase = tName('creatures', base);
-    // The base being unknown means there is nothing new to say about the name.
-    if (namedBase !== base) {
-      return `${namedBase}, ${creatureQualifier(text.slice(comma + 2))}`;
+    const qualifier = text.slice(comma + 2);
+    const namedQualifier = creatureQualifier(qualifier);
+    /* The base must be one the pack knows, or the name would come out half in
+       each language. Knowing it is not the same as it changing: an aasimar is
+       an aasimar in Italian too, and its "1st-Level Warrior" still moves. */
+    const known = namedBase !== base || hasName('creatures', base, getLanguage());
+    if (known && (namedBase !== base || namedQualifier !== qualifier)) {
+      return `${namedBase}, ${namedQualifier}`;
     }
   }
 
@@ -137,10 +142,49 @@ export function creatureTerm(en) {
     }
   }
 
+  /* The tail of a list the splitter cut on its commas: "immunity to acid,
+     cold, and fire 10" leaves "and fire 10" standing as its own pill. */
+  const and = /^and\s+(.+)$/i.exec(text.trim());
+  if (and) {
+    const one = and[1];
+    const rated = RATING.exec(one);
+    const head = rated ? one.slice(0, rated.index) : one;
+    let named = traitName(head);
+    if (named === head) named = tName('affinities', head);
+    return `${t('and')} ${named}${rated ? ` ${rated[1]}` : ''}`;
+  }
+
   const m = TRAIL.exec(text);
-  if (!m) return tName('creatureTraits', text);
-  const head = text.slice(0, m.index);
-  return `${tName('creatureTraits', head)} ${m[1]}`;
+  if (m) return `${traitName(text.slice(0, m.index))} ${m[1]}`;
+
+  /* A rating that is a roll or a save rather than a number: "breath weapon
+     10d10 (DC 24)", "frightful presence (DC 17)", "constrict 2d6+4 plus 2d6
+     acid". The head is the vocabulary; the dice stay; the DC and the rider
+     are words of their own. */
+  const rolled = ROLLED.exec(text);
+  if (rolled) {
+    const tail = rolled[2]
+      .replace(/\bDC\b/g, t('DC'))
+      .replace(/^(.*?)\s+plus\s+(.+)$/i, (_, dice, more) => `${dice} ${t('plus')} ${rider(more)}`);
+    return `${traitName(rolled[1])} ${tail}`;
+  }
+  return traitName(text);
+}
+
+/* A head and a rating that starts with a die count or a bracket. */
+const ROLLED = /^(.*?[A-Za-z.])\s+((?:\d+d\d+|\(DC\s).*)$/;
+
+/** A trait name, whichever case the stat block happened to write it in. */
+function traitName(en) {
+  const named = tName('creatureTraits', en);
+  if (named !== en) return matchCase(en, named);
+  const lower = en.charAt(0).toLowerCase() + en.slice(1);
+  const viaLower = tName('creatureTraits', lower);
+  if (viaLower !== lower) return matchCase(en, viaLower);
+  const upper = en.charAt(0).toUpperCase() + en.slice(1);
+  const viaUpper = tName('creatureTraits', upper);
+  if (viaUpper !== upper) return en[0] === upper[0] ? viaUpper : viaUpper.charAt(0).toLowerCase() + viaUpper.slice(1);
+  return en;
 }
 
 /**

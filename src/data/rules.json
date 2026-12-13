@@ -769,7 +769,7 @@
           "level": 2,
           "anchor": "critical-hits",
           "heading": "Critical hits",
-          "html": "<ul>\n<li>Natural 20 = <strong>threat</strong>. Roll a <strong>confirmation roll</strong> with the same modifiers; if it would also hit AC, the attack is a critical and damage is multiplied per the weapon (×2 default).</li>\n<li>Failed confirmation = normal hit.</li>\n<li>Some weapons have an expanded threat range (e.g. 19–20, 18–20). Any roll in the threat range that hits is a threat; nat 20 is always a threat regardless of AC.</li>\n<li>Increased multiplier from weapons (e.g. ×3 on warhammer): roll the damage dice that many times.</li>\n<li><strong>Crit immunity</strong>: undead, constructs, oozes, plants, elementals, and creatures with fortification — no crits.</li>\n<li><strong>Spells &amp; crits</strong>: only spells that require an attack roll (ranged touch like <em>scorching ray</em> or <em>Melf's acid arrow</em>; melee touch) can crit. Spells with no attack roll (e.g. <em>fireball</em>) cannot.</li>\n</ul>"
+          "html": "<ul>\n<li>Natural 20 = <strong>threat</strong>. Roll a <strong>confirmation roll</strong> with the same modifiers; if it would also hit AC, the attack is a critical and damage is multiplied per the weapon (×2 default).</li>\n<li>Failed confirmation = normal hit.</li>\n<li>Some weapons have an expanded threat range (e.g. 19–20, 18–20). Any roll in the threat range that hits is a threat; nat 20 is always a threat regardless of AC.</li>\n<li><strong>Critical damage is rolled, not multiplied</strong>: roll the damage that many times (×2 = twice, ×3 on a warhammer = three times), each time with all the usual bonuses (Strength, enhancement, …), and add the rolls together.</li>\n<li>Extra damage dice over and above the weapon's normal damage (sneak attack, <em>flaming</em>, …) are <strong>never</strong> multiplied — roll them once.</li>\n<li><strong>Crit immunity</strong>: undead, constructs, oozes, plants, elementals, and creatures with fortification — no crits.</li>\n<li><strong>Spells &amp; crits</strong>: only spells that require an attack roll (ranged touch like <em>scorching ray</em> or <em>Melf's acid arrow</em>; melee touch) can crit. Spells with no attack roll (e.g. <em>fireball</em>) cannot.</li>\n</ul>"
         },
         {
           "level": 2,
@@ -902,7 +902,7 @@
           "level": 2,
           "anchor": "helplessness-spectrum",
           "heading": "Helplessness spectrum",
-          "html": "<ul>\n<li><strong>Helpless</strong> — bound, paralyzed, sleeping, unconscious, etc. Dex effectively 0 (−5 to AC), opponents get +4 to attack with melee, can be subject of coup de grace.</li>\n<li><strong>Coup de grace</strong> (full-round action against helpless): automatic hit, automatic critical; victim takes max damage + critical multiplier, then must make Fortitude save DC <code>10 + damage dealt</code> or die outright.</li>\n<li><strong>Unconscious</strong> — helpless, prone, no actions.</li>\n<li><strong>Paralyzed</strong> — Dex/Str effectively 0; helpless; cannot move or speak; mental actions only.</li>\n<li><strong>Petrified</strong> — turned to stone; helpless; if shattered, may die.</li>\n</ul>"
+          "html": "<ul>\n<li><strong>Helpless</strong> — bound, paralyzed, sleeping, unconscious, etc. Dex effectively 0 (−5 to AC), opponents get +4 to attack with melee, can be subject of coup de grace.</li>\n<li><strong>Coup de grace</strong> (full-round action against helpless): automatic hit, automatic critical; critical damage is rolled normally (not maximized), then must make Fortitude save DC <code>10 + damage dealt</code> or die outright.</li>\n<li><strong>Unconscious</strong> — helpless, prone, no actions.</li>\n<li><strong>Paralyzed</strong> — Dex/Str effectively 0; helpless; cannot move or speak; mental actions only.</li>\n<li><strong>Petrified</strong> — turned to stone; helpless; if shattered, may die.</li>\n</ul>"
         },
         {
           "level": 2,
@@ -920,7 +920,7 @@
           "level": 2,
           "anchor": "fatigue",
           "heading": "Fatigue",
-          "html": "<ul>\n<li><strong>Fatigued</strong> — −2 Str/Dex; cannot run or charge. Becomes exhausted if fatigued again.</li>\n<li><strong>Exhausted</strong> — −6 Str/Dex; speed halved; cannot run or charge. Recovers to fatigued after 1 hour rest.</li>\n</ul>"
+          "html": "<ul>\n<li><strong>Fatigued</strong> — −2 Str/Dex; cannot run or charge. Becomes exhausted if fatigued again. No longer fatigued after 8 hours of complete rest.</li>\n<li><strong>Exhausted</strong> — −6 Str/Dex; speed halved; cannot run or charge. Becomes fatigued after 1 hour of complete rest (so a night's 8 hours still leaves the character fatigued).</li>\n</ul>"
         },
         {
           "level": 2,
@@ -1146,7 +1146,7 @@
           "level": 3,
           "anchor": "critical-hits",
           "heading": "Critical hits",
-          "html": "<ul>\n<li>Critical multiplier (<code>×2</code>, <code>×3</code>, <code>×4</code>) applies to <strong>rolled damage and ability-mod damage</strong>; it does <strong>not</strong> multiply:<ul>\n<li>Sneak attack dice.</li>\n<li>Bonus damage from flaming/etc. enchantments (energy damage from weapon special abilities).</li>\n<li>Other &quot;extra damage dice&quot; specifically marked as non-multiplied.</li>\n</ul>\n</li>\n<li>Threat range (e.g. 18–20, 19–20): natural roll within this range threatens a crit; the crit must still be <strong>confirmed</strong> by a second attack roll (see <a href=\"combat.md\">combat.md</a>).</li>\n<li>A <code>×3</code> weapon multiplies base damage by 3; a <code>×4</code> by 4. Double weapons may have different multipliers per end.</li>\n</ul>"
+          "html": "<ul>\n<li>Critical multiplier (<code>×2</code>, <code>×3</code>, <code>×4</code>) applies to <strong>rolled damage and ability-mod damage</strong>; it does <strong>not</strong> multiply:<ul>\n<li>Sneak attack dice.</li>\n<li>Bonus damage from flaming/etc. enchantments (energy damage from weapon special abilities).</li>\n<li>Other &quot;extra damage dice&quot; specifically marked as non-multiplied.</li>\n</ul>\n</li>\n<li>Threat range (e.g. 18–20, 19–20): natural roll within this range threatens a crit; the crit must still be <strong>confirmed</strong> by a second attack roll (see <a href=\"combat.md\">combat.md</a>).</li>\n<li>A <code>×3</code> weapon rolls its damage (dice plus bonuses) three times and adds the rolls; a <code>×4</code> four times — see <a href=\"combat.md\">combat.md</a>. Double weapons may have different multipliers per end.</li>\n</ul>"
         },
         {
           "level": 3,

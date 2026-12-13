@@ -197,3 +197,16 @@ test('rest ends a rage left running, without fatiguing anyone', () => {
   expect(p.isRaging()).toBe(false);
   expect(p.getConditions?.().some((c) => c.name === 'Fatigued') ?? false).toBe(false);
 });
+
+test('a night clears fatigue, and only eases exhaustion to fatigue', () => {
+  const tired = pc('Fighter', 3);
+  tired.addCondition({ name: 'Fatigued' });
+  storeWith(tired).dispatch(onPlayerRest());
+  expect(tired.hasCondition('Fatigued')).toBe(false);
+
+  const spent = pc('Fighter', 3);
+  spent.addCondition({ name: 'Exhausted' });
+  storeWith(spent).dispatch(onPlayerRest());
+  expect(spent.hasCondition('Exhausted')).toBe(false);
+  expect(spent.hasCondition('Fatigued')).toBe(true);
+});

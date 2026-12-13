@@ -183,7 +183,8 @@ Equal sizes hit each other normally (mods cancel).
 - Natural 20 = **threat**. Roll a **confirmation roll** with the same modifiers; if it would also hit AC, the attack is a critical and damage is multiplied per the weapon (×2 default).
 - Failed confirmation = normal hit.
 - Some weapons have an expanded threat range (e.g. 19–20, 18–20). Any roll in the threat range that hits is a threat; nat 20 is always a threat regardless of AC.
-- Increased multiplier from weapons (e.g. ×3 on warhammer): roll the damage dice that many times.
+- **Critical damage is rolled, not multiplied**: roll the damage that many times (×2 = twice, ×3 on a warhammer = three times), each time with all the usual bonuses (Strength, enhancement, …), and add the rolls together.
+- Extra damage dice over and above the weapon's normal damage (sneak attack, *flaming*, …) are **never** multiplied — roll them once.
 - **Crit immunity**: undead, constructs, oozes, plants, elementals, and creatures with fortification — no crits.
 - **Spells & crits**: only spells that require an attack roll (ranged touch like *scorching ray* or *Melf's acid arrow*; melee touch) can crit. Spells with no attack roll (e.g. *fireball*) cannot.
 

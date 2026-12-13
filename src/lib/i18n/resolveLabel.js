@@ -1,4 +1,5 @@
-import { t, tx, tName } from './index';
+import { t, tx, tName, knownNames } from './index';
+import { spellName } from './spellText';
 
 /**
  * A breakdown label, in the reading language.
@@ -28,7 +29,50 @@ function part(value) {
   if (value && typeof value === 'object' && typeof value.domain === 'string') {
     return tName(value.domain, value.en);
   }
-  return typeof value === 'string' ? t(value) : value;
+  if (typeof value !== 'string') return value;
+  const said = t(value);
+  return said !== value ? said : effectSourceName(value);
+}
+
+/* A worn item or a potion labels its own row with the name it goes by --
+   "Belt of giant Strength +4", "Cure light wounds" -- and that name is in the
+   names pack rather than the UI pack. A potion writes the spell in sentence
+   case where spells.json capitalises every word, so the spell is also matched
+   ignoring case and apostrophe style. */
+const fold = (s) => s.toLowerCase().replace(/[’]/g, "'");
+let spellsByFold = null;
+
+function effectSourceName(text) {
+  const item = tName('items', text);
+  if (item !== text) return item;
+  const spell = spellName(text);
+  if (spell !== text) return spell;
+  if (!spellsByFold) {
+    spellsByFold = new Map(knownNames('spells').map((en) => [fold(en), en]));
+  }
+  /* Only a translation counts: English answering with the catalogue's own
+     capitals would rewrite the label the model chose. */
+  const spellByKey = (key) => {
+    const named = key ? tName('spells', key) : key;
+    return named && named !== key ? named : null;
+  };
+  const folded = spellByKey(spellsByFold.get(fold(text)));
+  if (folded) return folded;
+  /* The label and the catalogue word the same name two ways: "Ioun stone
+     (orange)" is "Ioun stone, orange" in items.json, and "Greater magic fang"
+     is "Magic Fang, Greater" in spells.json. */
+  const paren = /^(.+?) \((.+)\)$/.exec(text);
+  if (paren) {
+    const listed = `${paren[1]}, ${paren[2]}`;
+    const hit = tName('items', listed);
+    if (hit !== listed) return hit;
+  }
+  const rank = /^(Greater|Lesser|Mass) (.+)$/.exec(text);
+  if (rank) {
+    const listed = spellByKey(spellsByFold.get(fold(`${rank[2]}, ${rank[1]}`)));
+    if (listed) return listed;
+  }
+  return text;
 }
 
 export default function resolveLabel(label) {

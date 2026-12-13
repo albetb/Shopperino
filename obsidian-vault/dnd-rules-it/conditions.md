@@ -36,7 +36,7 @@ Lo stato di un personaggio dipende dai suoi punti ferita.
 ## Spettro dell'indifesità
 
 - **Indifeso (helpless)** — legato, paralizzato, addormentato, privo di sensi, ecc. Destrezza effettivamente pari a 0 (−5 alla CA), gli avversari ottengono +4 al tiro per colpire in mischia, può essere bersaglio di un colpo di grazia.
-- **Colpo di grazia** (azione di round completo contro un bersaglio indifeso): colpisce automaticamente, critico automatico; la vittima subisce il danno massimo moltiplicato per il moltiplicatore del critico, poi deve superare un tiro salvezza su Tempra CD `10 + danno inflitto` o morire all'istante.
+- **Colpo di grazia** (azione di round completo contro un bersaglio indifeso): colpisce automaticamente, critico automatico; il danno del critico si tira normalmente (non è massimizzato), poi deve superare un tiro salvezza su Tempra CD `10 + danno inflitto` o morire all'istante.
 - **Privo di sensi (unconscious)** — indifeso, prono, nessuna azione.
 - **Paralizzato (paralyzed)** — Destrezza/Forza effettivamente pari a 0; indifeso; non può muoversi né parlare; solo azioni mentali.
 - **Pietrificato (petrified)** — trasformato in pietra; indifeso; se frantumato, può morire.
@@ -59,8 +59,8 @@ Lo stato di un personaggio dipende dai suoi punti ferita.
 
 ## Fatica
 
-- **Affaticato (fatigued)** — −2 Forza/Destrezza; non può correre né caricare. Diventa esausto se subisce nuovamente questa condizione.
-- **Esausto (exhausted)** — −6 Forza/Destrezza; velocità dimezzata; non può correre né caricare. Torna affaticato dopo 1 ora di riposo.
+- **Affaticato (fatigued)** — −2 Forza/Destrezza; non può correre né caricare. Diventa esausto se subisce nuovamente questa condizione. Non è più affaticato dopo 8 ore di riposo completo.
+- **Esausto (exhausted)** — −6 Forza/Destrezza; velocità dimezzata; non può correre né caricare. Torna affaticato dopo 1 ora di riposo completo (quindi dopo le 8 ore di una notte resta affaticato).
 
 ## Sensi / percezione
 

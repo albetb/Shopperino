@@ -41,7 +41,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Bard | **Bardo** | **STRICT** |  |
 | Cleric | **Chierico** | **STRICT** |  |
 | Druid | **Druido** | **STRICT** |  |
-| Fighter | **Guerriero** | **STRICT** |  |
+| Fighter | **Guerriero** | **STRICT** | Class name -- en_case restricts matching to the capitalized proper noun so it does not fire on the ordinary plural noun "fighters" (combatants), e.g. monsters.json Vrock ("vicious fighters"). |
 | Monk | **Monaco** | **STRICT** |  |
 | Paladin | **Paladino** | **STRICT** |  |
 | Ranger | **Ranger** | **STRICT** | Left as-is: the Italian manuals keep Ranger. |
@@ -59,7 +59,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Half-Elf | **Mezzelfo** | **STRICT** |  |
 | Half-Orc | **Mezzorco** | **STRICT** |  |
 | Halfling | **Halfling** | **STRICT** | Kept as-is, as the Italian manuals do. |
-| Human | **Umano** | **STRICT** |  |
+| Human | **Umano** | **STRICT** | en_case added so the race name (always capitalized when meant as the race) doesn't fire on the ordinary lowercase adjective 'human' (e.g. 'human hand'). |
 
 ## Schools of magic
 
@@ -80,7 +80,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | English | Italiano | | Note |
 |---|---|---|---|
 | Colossal | **Colossale** | **STRICT** |  |
-| Diminutive | **Minuto** | **STRICT** |  |
+| Diminutive | **Minuto** | **STRICT** | Added plural stem 'minuti' (creature-count lists, e.g. animals.json dire shark gullet table). |
 | Fine | **Piccolissimo** | soft | Soft: the English word is ordinary prose as often as it is the game term. |
 | Gargantuan | **Mastodontico** | **STRICT** |  |
 | Huge | **Enorme** | soft | Soft: the English word is ordinary prose as often as it is the game term. |
@@ -111,7 +111,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Benefit | **Beneficio** | **STRICT** | The bold header on every feat description. Always this word, so the 109 feats read alike. |
 | caster level | **livello dell'incantatore** | soft | Also the inverted prerequisite form the book uses: 'Caster level 5th.' is 'Incantatore di 5° livello.' |
 | Challenge Rating | **Grado di Sfida** | **STRICT** |  |
-| character | **personaggio** | **STRICT** | en_match narrowed by the data lane: some spells count text glyphs, not player characters ('no more than six characters', spells.json Arcane Mark #23). Excludes the common small-number-prefixed letter-count idiom; extend the exclusion list if another count word turns up. |
+| character | **personaggio** | **STRICT** | en_match narrowed by the data lane: some spells count text glyphs, not player characters ('no more than six characters', spells.json Arcane Mark #23), and Ghost Sound (#223) uses 'basic character' to mean a sound's basic nature. Front-loaded the exclusion lookbehinds (checking only the word immediately before 'character', not a trailing lookbehind re-scanning the whole matched phrase) after finding that style silently checks the wrong text window; this form was verified against both the count idiom and the new 'basic character' case. |
 | check | **prova** | soft | A skill or ability check. 'Jump checks' -> 'prove di Saltare'. Not 'armor check penalty', which is 'penalità di armatura'. |
 | class feature | **privilegio di classe** | soft |  |
 | concealment | **occultamento** | soft |  |
@@ -123,7 +123,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Difficulty Class | **Classe Difficoltà** | **STRICT** |  |
 | domain | **dominio** | soft |  |
 | Elemental Shape | **Forma Elementale** | **STRICT** | The elemental variant of the druid's Wild Shape (Complete Divine). |
-| familiar | **famiglio** | **STRICT** | A wizard's or sorcerer's familiar. Not the English adjective: 'dwarves are familiar with valuable items', or 'locate creature' (spells.json #307): 'this spell locates a known or familiar creature'. |
+| familiar | **famiglio** | **STRICT** | A wizard's or sorcerer's familiar. Not the English adjective: 'dwarves are familiar with valuable items', 'a place familiar to you' (spells.json Clairaudience/Clairvoyance #69), 'locate creature' (spells.json #307): 'this spell locates a known or familiar creature', a table-row label like 'Familiar (you know the subject well)' (spells.json #357, Nightmare), 'a creature with which you are familiar and send' (spells.json #457, Sending), 'not very familiar'/'Very familiar'/'familiar location' (spells.json #549, Teleport). |
 | feat | **talento** | **STRICT** |  |
 | Flurry of Blows | **Raffica di Colpi** | **STRICT** | The monk class feature. |
 | Hit Dice | **Dadi Vita** | **STRICT** |  |
@@ -186,20 +186,20 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | round | **round** | **STRICT** | Stays 'round' in Italian D&D. Never 'turno' — turn is a different thing. en_match excludes the shape adjective ('round as bullets'), a different word entirely. |
 | standard action | **azione standard** | **STRICT** |  |
 | swift action | **azione veloce** | **STRICT** |  |
-| turn | **turno** | soft | A combat turn. Not turning undead -- 'turn or rebuke creatures' is 'scacciare o intimorire le creature'. |
+| turn | **turno** | soft | A combat turn. Not turning undead -- 'turn or rebuke creatures' is 'scacciare o intimorire le creature'. Not 'turn back' -- spells.json #431 Repulsion: 'tries to turn back toward you'. |
 
 ## Combat
 
 | English | Italiano | | Note |
 |---|---|---|---|
 | charge | **carica** | soft |  |
-| flanking | **fiancheggiare** | **STRICT** | Confirmed: Manuale dei Mostri I p.12/30 use 'fiancheggiare'/'fiancheggiano' for this exact mechanic ("Può fiancheggiare", "non si possono fiancheggiare"). The passive/adjective form 'flanked' instead renders as 'attaccato ai fianchi' in the Manuale del Giocatore (Barbarian Improved Uncanny Dodge) — both are manual-attested, for different grammatical forms of the same rule. |
+| flanking | **fiancheggiare** | **STRICT** | Manuale del Giocatore prints BOTH, and the phrase more often than the verb: "attaccare ai fianchi" 8 times against "fiancheggiare" 2. Neither is a defect, so both are stems. |
 | grapple | **lotta** | **STRICT** |  |
 | melee | **mischia** | **STRICT** |  |
 | ranged | **a distanza** | **STRICT** |  |
-| reach | **portata** | soft | A weapon's or creature's reach. Not the English verb: 'if you reach -10 hit points'. |
+| reach | **portata** | soft | A weapon's or creature's reach. Not the English verb: 'if you reach -10 hit points', 'fall upward and reach the top of the area' (spells.json #439 Reverse Gravity). |
 | speed | **velocità** | soft |  |
-| square | **quadretto** | **STRICT** | The grid-distance unit. Not a square piece of material: 'a small square of silk' (spells.json #319, Magic Aura). |
+| square | **quadretto** | **STRICT** | The grid-distance unit. Not a square piece of material: 'a small square of silk' (spells.json #319, Magic Aura), 'a square of red cloth' (spells.json #533, Summon Swarm), 'a square chip of stone' (spells.json #454, Secure Shelter). Not a shape dimension either: '750 ft. square', '150-foot square' (spells.json #355, Move Earth), '20-ft.-square structure' (spells.json #454, Secure Shelter, hyphenated form), 'cylindrical or square wind walls' (spells.json #598, Wind Wall). |
 | touch attack | **attacco di contatto** | soft |  |
 
 ## Items
@@ -216,14 +216,14 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Arrow deflection | **deviazione delle frecce** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | axiomatic | **assiomatica** | **STRICT** | Magic weapon special ability (lawful-aligned). |
 | bane | **anatema** | **STRICT** | Magic weapon special ability (tables.json Magic Melee/Ranged Weapon). 'Un'arma anatema'. Official Italian D&D 3.5 term. Reuse verbatim when items.json reaches this property. en_match narrowed by the data lane: 'Bane' is also the name of a 2nd-level spell (spells.json #31) that refers to itself by name in its own English prose ('Bane fills your enemies...', 'Bane counters and dispels bless'), and is referenced back the same way from its counter-spell Bless (spells.json #41, 'Bless counters and dispels bane') — unrelated to the weapon property, and untranslatable here since Name is frozen and the spell has no separate Italian name on record yet. |
-| Bashing | **sfondamento** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
+| Bashing | **sfondamento** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. en_match excludes the generic gerund 'bashing foes/enemies' (astral deva combat text) so it only fires on the magic weapon/armor property. |
 | Blinding | **accecante** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | brilliant energy | **energia luminosa** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
 | Cold resistance | **resistenza al freddo** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Cold resistance, greater | **resistenza al freddo, superiore** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Cold resistance, improved | **resistenza al freddo, migliorata** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
-| dancing | **danzante** | **STRICT** | Magic weapon special ability. |
-| defending | **difensiva** | **STRICT** | Magic weapon special ability. 'Un'arma difensiva'. |
+| dancing | **danzante** | **STRICT** | Magic weapon special ability. en_match excludes the generic gerund "dancing wildly" (monsters.json Vrock, Dance of Ruin prose). Also excludes "dancing on" (monsters.json Dragon Turtle: "light dancing on open water"). |
+| defending | **difensiva** | **STRICT** | Magic weapon special ability. 'Un'arma difensiva'. en_match added: not the generic verb, e.g. 'defending themselves or their hive' (vermin.json). |
 | disruption | **distruzione** | **STRICT** | Magic weapon special ability, 'weapon of disruption' -> 'arma della distruzione'. The plain noun is ordinary English: 'the disruption of a spell' is 'l'interruzione di un incantesimo'. |
 | distance | **distanza** | **STRICT** | Magic ranged weapon special ability, 'weapon of distance' -> 'arma della distanza'. en_case scopes this to the capitalised game term; 'distance' as ordinary prose is common. |
 | Electricity resistance | **resistenza all'elettricità** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
@@ -239,13 +239,13 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Fortification, heavy | **fortificazione, pesante** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Fortification, light | **fortificazione, leggera** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Fortification, moderate | **fortificazione, moderata** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
-| frost | **gelida** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
+| frost | **gelida** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). en_match excludes 'Frost Giant', a creature name (Gigante del ghiaccio), not the weapon property. Also excludes the spell name "ray of frost" (monsters.json Drider spell list). Also excludes the frost worm creature name. |
 | ghost touch | **tocco fantasma** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
 | Glamered | **mascheramento** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | holy | **sacra** | **STRICT** | Magic weapon special ability (good-aligned). 'Holy' is common English prose too, but en_case scopes this to the capitalised game term. |
 | icy burst | **esplosione di ghiaccio** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
 | Invulnerability | **invulnerabilità** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
-| keen | **affilata** | **STRICT** | Magic weapon special ability. Not the adjective: 'an elf's senses are so keen', 'not as keen as those of an elf'. |
+| keen | **affilata** | **STRICT** | Magic weapon special ability. Not the adjective: 'an elf's senses are so keen', 'not as keen as those of an elf'. Also not the Keen Scent (Ex) creature ability (animals.json). |
 | ki focus | **focalizza ki** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
 | Martial Weapons | **Armi da Guerra** | **STRICT** | Confirmed: Manuale del Giocatore uses "Armi da Guerra" throughout (e.g. "Competenza nelle Armi da Guerra", Barbarian Weapon and Armor Proficiency entry). |
 | masterwork | **perfetto** | **STRICT** |  |
@@ -254,15 +254,15 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | potion | **pozione** | **STRICT** |  |
 | Reflecting | **riflettente** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Returning | **ritornante** | **STRICT** | Magic ranged weapon special ability. Official Italian D&D 3.5 term. en_case added by the data lane: ordinary spell prose uses the same English word as a lowercase verb ('never willingly returning to it', spells.json Antipathy #19) unrelated to the item property. |
-| ring | **anello** | **STRICT** |  |
-| rod | **verga** | **STRICT** |  |
+| ring | **anello** | **STRICT** | en_match excludes 'rings forth' / 'a tone rings' — the verb 'to ring' (a bell/tone sounding), a different word from the item noun. |
+| rod | **verga** | **STRICT** | en_match narrowed by the data lane: a mundane 'crystal rod' or 'glass rod' turns up as an ordinary material-component/focus item (e.g. spells.json Chain Lightning #59), unrelated to the Rod magic item type. |
 | scroll | **pergamena** | **STRICT** |  |
 | Seeking | **ricercante** | **STRICT** | Magic ranged weapon special ability. Official Italian D&D 3.5 term. en_case added by the data lane: ordinary spell prose uses the same English word as a lowercase verb/gerund ('a creature seeking atonement', spells.json Atonement #27) unrelated to the item property. |
 | Shadow | **ombra** | **STRICT** | Magic armor special ability. en_case scopes this to the capitalised game term; a creature of the same name exists (monsters.json, later phase) and will need its own disambiguation when that phase is reached. |
 | Shadow, greater | **ombra, superiore** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Shadow, improved | **ombra, migliorata** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | shield | **scudo** | **STRICT** |  |
-| shock | **folgorante** | **STRICT** | Magic weapon special ability (not the 'shocking burst' variant, which is its own term). |
+| shock | **folgorante** | **STRICT** | Magic weapon special ability (not the 'shocking burst' variant, which is its own term). en_match narrowed by the data lane: ordinary prose uses the noun for a tremor/impact ('The shock knocks creatures down', spells.json Earthquake #169), unrelated to the item property; excludes 'shock' preceded by an article, the pattern that phrase uses. Also excludes 'mental shock' (monsters.json Chaos Beast, Wisdom-drain prose), same ordinary-noun sense. |
 | shocking burst | **esplosione folgorante** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
 | Silent moves | **movimento silenzioso** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | Silent moves, greater | **movimento silenzioso, superiore** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
@@ -284,12 +284,12 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | thundering | **tonante** | **STRICT** | Magic weapon special ability. |
 | Undead controlling | **controllo dei morti** | **STRICT** | Magic armor/shield special ability (tables.json Magic Armor / Magic Shield). Official Italian D&D 3.5 term. |
 | unholy | **sacrilega** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
-| vicious | **immorale** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). Not the ordinary adjective: 'a vicious bite' (spells.json #314, Mage's Faithful Hound). |
+| vicious | **immorale** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). Not the ordinary adjective: 'a vicious bite' (spells.json #314, Mage's Faithful Hound). Also not 'vicious predators' (animals.json, whale entries). en_match now also skips one intervening adjective ('vicious little predators', monsters.json Choker). Also excludes an intervening adjective before fighters (monsters.json Vrock: vicious fighters). Broadened to allow multiple intervening adjectives (monsters.json Ettin: vicious and unpredictable hunters). |
 | vorpal | **vorpal** | **STRICT** | Magic weapon special ability. Kept as-is, as the Italian manuals do. |
 | wand | **bacchetta** | **STRICT** |  |
 | weapon | **arma** | **STRICT** |  |
 | Wild | **selvatico** | soft | Magic armor/shield special ability ('armatura selvatica' / 'scudo selvatico' — the stem covers both genders). Kept SOFT, not strict: 'Wild' is far too common an English word elsewhere (creature descriptions, flavor text) to enforce globally without constant false failures. |
-| wounding | **ferimento** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). |
+| wounding | **ferimento** | **STRICT** | Magic weapon special ability. Official Italian D&D 3.5 term (per the game manual). Not the ordinary gerund: 'slapping or wounding awakens an affected creature' (spells.json #482, Sleep). |
 
 ## Damage types
 
@@ -351,9 +351,42 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 |---|---|---|---|
 | Chaotic | **Caotico** | **STRICT** |  |
 | Evil | **Malvagio** | **STRICT** | The moral-axis alignment word. The domain and the paladin's detect evil are 'Male' in the book -- 'Individuazione del Male' -- and satisfy this term too. |
-| Good | **Buono** | **STRICT** | The moral-axis alignment word, not the general English adjective; en_case keeps it from firing on 'a good save'. The cleric domain of the same name is 'Bene' in names.json, and the paladin's aura of good is 'aura di Bene' -- both satisfy this term. |
+| Good | **Buono** | **STRICT** | The moral-axis alignment word, not the general English adjective; en_case keeps it from firing on 'a good save'. The cleric domain of the same name is 'Bene' in names.json, and the paladin's aura of good is 'aura di Bene' -- both satisfy this term. en_match excludes the spell name 'Good hope' (spells.json #233), capitalized at the start of its own self-referencing sentence, from the alignment word. |
 | Lawful | **Legale** | **STRICT** |  |
 | Neutral | **Neutrale** | **STRICT** | Either alignment axis. 'Neutral Good' -> 'Neutrale Buono'. |
+
+## class feature
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| bardic knowledge | **Conoscenze bardiche** | soft | Manuale del Giocatore: "Conoscenze bardiche: Un bardo raccoglie molte nozioni casuali". The singular appears nowhere. |
+
+## creature
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| barbed devil | **diavolo uncinato** | soft | Creature name, Manuale dei Mostri entry heading. |
+| bearded devil | **diavolo barbuto** | soft | Creature name, Manuale dei Mostri entry heading. |
+| blink dog | **cane intermittente** | soft | Creature name, Manuale dei Mostri entry heading. |
+| bone devil | **diavolo d'ossa** | soft | Creature name, Manuale dei Mostri entry heading. |
+| chain devil | **diavolo delle catene** | soft | Creature name, Manuale dei Mostri entry heading. |
+| ethereal filcher | **saccheggiatore etereo** | soft | Creature name, Manuale dei Mostri entry heading. |
+| ethereal marauder | **predatore etereo** | soft | Creature name, Manuale dei Mostri entry heading. |
+| frost worm | **verme del gelo** | soft | Creature name, Manuale dei Mostri entry heading. |
+| gibbering mouther | **fauci gorgoglianti** | soft | Creature name, Manuale dei Mostri entry heading. |
+| gray render | **squartatore grigio** | soft | Creature name, Manuale dei Mostri entry heading. |
+| horned devil | **diavolo cornuto** | soft | Creature name, Manuale dei Mostri entry heading. |
+| hound archon | **arconte segugio** | soft | Creature name, Manuale dei Mostri entry heading. |
+| ice devil | **diavolo del ghiaccio** | soft | Creature name, Manuale dei Mostri entry heading. |
+| lantern archon | **arconte lanterna** | soft | Creature name, Manuale dei Mostri entry heading. |
+| trumpet archon | **arconte tromba** | soft | Creature name, Manuale dei Mostri entry heading. |
+
+## creature type
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| plant creature | **creatura vegetale** | **STRICT** | The type, never 'creatura pianta'. Manuale dei Mostri ch.1. |
+| plant type | **tipo vegetale** | **STRICT** | As in 'it gains the plant type'. Manuale dei Mostri ch.1. |
 
 ## creature-type
 
@@ -367,11 +400,51 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Giant | **Gigante** | **STRICT** |  |
 | Humanoid | **Umanoide** | **STRICT** |  |
 | Magical Beast | **Bestia Magica** | **STRICT** |  |
-| Monstrous Humanoid | **Umanoide Mostruoso** | **STRICT** |  |
-| Ooze | **Melma** | **STRICT** |  |
+| Monstrous Humanoid | **Umanoide mostruoso** | **STRICT** |  |
+| Ooze | **Melma** | **STRICT** | en_match narrowed by the data lane: Helping Hand (spells.json #248) uses 'ooze through small cracks' as an ordinary verb, not the creature type. |
 | Outsider | **Esterno** | **STRICT** |  |
-| Plant | **Vegetale** | **STRICT** | Corrected from a coined 'Pianta' guess by the data lane translating spells.json (Animate Plants, #15) — read out of Manuale Dei Mostri I p.318 ("Tipo vegetale: Questo tipo comprende le creature vegetali") and Manuale del Giocatore p.284/p.205 ("acquisisce il tipo vegetale", "creature vegetali (come i treant)"). The spell itself is 'Animare vegetali' in the manual, not 'Animare piante'. |
+| Plant | **Vegetale** | soft | Two words. The creature *type* is Vegetale (Manuale dei Mostri, type list ch.1); an ordinary plant is una pianta, and most spells mean that. The English says which: see the 'plant creature' and 'plant type' terms, which are the part that can be checked. |
 | Vermin | **Parassita** | **STRICT** |  |
+
+## deity title
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| retribution | **castigo** | soft | Manuale del Giocatore: "St. Cuthbert, dio del castigo". Chastisement, not revenge (*vendetta*). |
+| slaughter | **massacro** | soft | Manuale del Giocatore: "Erythnul (dio del massacro)". Not *strage*, which the book never uses. |
+| woodlands | **terre boschive** | soft | Manuale del Giocatore: "Ehlonna, dea delle terre boschive". |
+
+## descriptor
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| mind-affecting | **che influenza la mente** | soft | Both forms are the book's: the verb agrees with its noun. "effetto che influenza la mente", "effetti che influenzano la mente". Grammar, not vocabulary. |
+
+## feat
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| Empower Spell | **Incantesimi Potenziati** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Enlarge Spell | **Incantesimi Ingranditi** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Extend Spell | **Incantesimi Estesi** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Maximize Spell | **Incantesimi Massimizzati** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Quicken Spell | **Incantesimi Rapidi** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Silent Spell | **Incantesimi Silenziosi** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Still Spell | **Incantesimi Immobili** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+| Widen Spell | **Incantesimi Ampliati** | soft | Manuale del Giocatore. The metamagic feat NAMES are plural and capitalised in the feat table; the singular lowercase form is the effect in prose, not the name. |
+
+## rules term
+
+| English | Italiano | | Note |
+|---|---|---|---|
+| ability check | **prova di caratteristica** | **STRICT** | Manuale del Giocatore p.319. Head inflects: prove. |
+| attack roll | **tiro per colpire** | **STRICT** | Manuale del Giocatore, throughout. Not "tiro di attacco". Both numbers are listed: the data writes the plural 153 times and a tail-chopped stem misses all of them. |
+| Blindsense | **Percezione cieca** | **STRICT** | Manuale dei Mostri. NOT "vista cieca", which is blindsight -- a different ability the book keeps separate. |
+| caster level check | **prova di livello dell'incantatore** | **STRICT** | Manuale del Giocatore. The head inflects: the data writes "prove" 6 times and a tail-chopped stem misses every one. |
+| forced march | **marcia forzata** | **STRICT** | Manuale del Giocatore. Head inflects: marce. |
+| Heighten Spell | **Incantesimi Intensificati** | **STRICT** | Manuale del Giocatore feat table, which names this whole family in the plural: Incantesimi Ampliati, Estesi, Immobili, Ingranditi, Intensificati, Massimizzati, Potenziati, Rapidi, Silenziosi. Not Incantesimi Estesi, which is Extend Spell. |
+| metamagic feat | **talento di metamagia** | **STRICT** | Manuale del Giocatore, "talenti di metamagia" 16 times. Head inflects. |
+| special attack | **attacco speciale** | **STRICT** | Manuale del Giocatore, Attacchi speciali. Head and adjective both inflect. |
 
 ## spell
 
@@ -389,18 +462,25 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | ethereal jaunt | **transizione eterea** | soft | Spell name, Manuale del Giocatore. |
 | gaseous form | **forma gassosa** | soft | Spell name, Manuale del Giocatore. |
 | ice storm | **tempesta di ghiaccio** | soft | Spell name, Manuale del Giocatore. |
+| legend lore | **Conoscenza delle leggende** | soft | Spell name, Manuale del Giocatore. |
 | lightning bolt | **fulmine** | soft | Spell name, Manuale del Giocatore. |
 | limited wish | **desiderio limitato** | soft | Spell name, Manuale del Giocatore. |
 | mage's sword | **spada di Mordenkainen** | soft | Spell name, Manuale del Giocatore; the DMG weapon entry prints "spada di Mordenkainen". |
+| meld into stone | **Fondersi nella pietra** | soft | Spell name, Manuale del Giocatore. |
 | miracle | **miracolo** | soft | Spell name, Manuale del Giocatore. |
 | order's wrath | **ira dell'ordine** | soft | Spell name, Manuale del Giocatore. |
+| remove blindness/deafness | **Rimuovi cecità/sordità** | soft | Spell name, Manuale del Giocatore. |
 | resist energy | **resistenza all'energia** | soft | Spell name, Manuale del Giocatore. |
 | searing light | **luce incandescente** | soft | Spell name, Manuale del Giocatore p.187 (cleric 3rd). |
 | spell turning | **riflettere incantesimo** | soft | Spell name, Manuale del Giocatore. |
+| stinking cloud | **Nube maleodorante** | soft | Spell name, Manuale del Giocatore. |
 | stoneskin | **pelle di pietra** | soft | Spell name, Manuale del Giocatore. |
-| summon monster | **evocare mostri** | soft | Spell name, Manuale del Giocatore. |
+| summon monster | **Evoca mostri** | soft | Spell name. Manuale del Giocatore ("Evoca mostri I : Richiama una creatura extraplanare..."), exact match -- corrects the earlier coined 'evocare mostri'. Roman numeral suffix (I-IX) attaches directly, e.g. 'Evoca mostri VII'. |
+| unhallow | **Profanare** | soft | Spell name, Manuale del Giocatore. |
 | unholy blight | **influenza sacrilega** | soft | Spell name, Manuale del Giocatore p.192 (Evil domain 4th). |
 | wish | **desiderio** | soft | Spell name, Manuale del Giocatore. |
+| wood shape | **Scolpire legno** | soft | Spell name, Manuale del Giocatore. |
+| word of recall | **Parola del ritiro** | soft | Spell name, Manuale del Giocatore. |
 
 ## ui
 
@@ -410,7 +490,7 @@ as it is a game term (*a large room*, *reach the door*, *he will fall*).
 | Master | **Master** | soft | Game-master role in the Master/Player mode toggle, kept as the Italian tabletop loanword (as in 'Manuale del Master'). Soft: 'Master' is reused elsewhere in the app for the unrelated sense of a familiar's owner ('Padrone'), disambiguated at the call site via the i18n context param. |
 | Player | **Giocatore** | soft | Player role in the Master/Player mode toggle. Soft: 'player' is also ordinary prose elsewhere. |
 | Player sheet | **Scheda del personaggio** | **STRICT** | App tab name: the D&D 3.5 character sheet. |
-| Spellbook | **Libro degli incantesimi** | **STRICT** | App tab name: the per-character spell tracker. |
+| Spellbook | **Libro degli incantesimi** | **STRICT** | App tab name: the per-character spell tracker. Scoped to ui: the ordinary English word 'spellbook' also appears in spells.json prose (e.g. Read Magic #416, 'Read scrolls and spellbooks'), which is not this UI label. |
 
 ## Adding a term
 

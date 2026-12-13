@@ -474,6 +474,8 @@ export const onPlayerRest = () => (dispatch, getState) => {
     // maximum (combat.md). healAsIfRested floors damage at 0, which is the
     // same cap expressed the other way round.
     player.healAsIfRested();
+    // Fatigue ends with the night; exhaustion only eases to fatigue.
+    player.recoverFatigueOnRest();
     // The same rule per creature, counted in Hit Dice rather than levels.
     [player.companion, player.specialMount, player.familiar]
       .forEach((creature) => creature?.healAsIfRested?.());

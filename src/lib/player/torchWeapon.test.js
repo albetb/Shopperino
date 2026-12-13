@@ -26,6 +26,23 @@ test('a torch goes in one hand and fights as an improvised weapon', () => {
   ]);
 });
 
+/* An everburning torch is the same torch with *continual flame* on it, and
+   that flame gives no heat: the same club in the hand, without the 1 fire. */
+test('an everburning torch fights like a torch, without the fire', () => {
+  expect(getEquipType({ ItemType: 'Good', Link: 'items/Good/everburning-torch' })).toBe('one-hand');
+  const p = new Player();
+  p.setRace('Human');
+  p.setClass('Fighter');
+  p.setLevel(1);
+  p.setAbilityBase('str', 14);
+  const entry = { name: 'Everburning torch', link: 'items/Good/everburning-torch' };
+  p.equipItem('rh1', entry);
+  const weapon = p.getHandWeapon('rh1');
+  expect(calculateWeaponDamage(p, weapon)).toBe('1d3+2');
+  expect(calculateWeaponAttackBonus(p, weapon)).toBe(1 + 2 - 4);
+  expect(p.getWeaponExtraDamage(entry)).toEqual([]);
+});
+
 test("a flaming weapon's 1d6 fire comes with it", () => {
   const p = new Player();
   const flaming = { name: 'Longsword', link: 'items/Weapon/longsword', effectIds: [] };

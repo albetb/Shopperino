@@ -86,7 +86,7 @@
   - Il danno bonus da incantamenti infuocati/ecc. (danno da energia dalle proprietà speciali dell'arma).
   - Altre "fonti di danno extra" specificamente segnate come non moltiplicate.
 - Margine di minaccia (es. 18–20, 19–20): un tiro naturale entro questo margine minaccia un critico; il critico deve comunque essere **confermato** con un secondo tiro per colpire (vedi [combat.md](combat.md)).
-- Un'arma `×3` moltiplica per 3 il danno base; una `×4` per 4. Le armi doppie possono avere moltiplicatori diversi per estremità.
+- Un'arma `×3` tira il suo danno (dadi più bonus) tre volte e somma i risultati; una `×4` quattro volte: vedi [combat.md](combat.md). Le armi doppie possono avere moltiplicatori diversi per estremità.
 
 ### Tipi di danno
 

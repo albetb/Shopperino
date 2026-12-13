@@ -197,3 +197,24 @@ describe('the two pills beside the attacks', () => {
       .toBe('15 ft./10 ft. (15 ft. con morso)');
   });
 });
+
+describe('the names that were still English', () => {
+  test('a rating that is a roll or a DC splits off like a number does', () => {
+    setLanguage('it');
+    expect(creatureTerm('Breath weapon 10d10 (DC 24)')).toBe('Arma del respiro 10d10 (CD 24)');
+    expect(creatureTerm('Frightful presence (DC 17)')).toBe('Presenza terrificante (CD 17)');
+    expect(creatureTerm('and fire 10')).toMatch(/^e .+ 10$/);
+  });
+
+  test('a known base keeps its qualifier even when the base reads the same', () => {
+    setLanguage('it');
+    expect(creatureName('Aasimar, 1st-Level Warrior')).toBe('Aasimar, guerriero di 1° livello');
+    expect(creatureName('Werewolf, Wolf Form')).toBe('Lupo mannaro, forma di lupo');
+  });
+
+  test('a monster feat is named from the Manuale dei Mostri', () => {
+    setLanguage('it');
+    expect(featName('Flyby Attack')).toBe('Attacco in Volo');
+    expect(featName('Wingover')).toBe('Virare');
+  });
+});

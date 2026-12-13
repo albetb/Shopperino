@@ -1672,6 +1672,20 @@ class Player {
     this.damage = Math.max(0, (Number(this.damage) || 0) - this.getRestHealAmount());
   }
 
+  /**
+   * A night's 8 hours against fatigue (conditions.md): fatigue ends after 8
+   * hours of complete rest; exhaustion only eases to fatigue after the first
+   * hour, and the 7 left are not enough to clear that too.
+   */
+  recoverFatigueOnRest() {
+    const wasExhausted = this.hasCondition('Exhausted');
+    this.removeCondition('Fatigued');
+    if (wasExhausted) {
+      this.removeCondition('Exhausted');
+      this.addCondition({ name: 'Fatigued' });
+    }
+  }
+
   /** Size modifier to AC and attack rolls for the current size. */
   getSizeAcModifier() {
     return SIZE_AC_MODIFIER[this.getSize()] ?? 0;
