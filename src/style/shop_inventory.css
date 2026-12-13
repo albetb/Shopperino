@@ -397,8 +397,10 @@ tr.add-item td.action-size .item-number-button {
 /* Add-item sheet: type and quantity on one line. */
 .add-item-type-qty {
   display: flex;
-  align-items: flex-end;
-  gap: var(--space-2);
+  /* Labels on one line, controls on the next: everything in the row is the
+     compact control height, so aligning the tops aligns both. */
+  align-items: flex-start;
+  gap: var(--space-3);
 }
 .add-item-type-qty .add-item-type {
   flex: 1 1 0;
@@ -432,6 +434,13 @@ tr.add-item td.action-size .item-number-button {
   width: 3rem;
   padding-left: 0;
   padding-right: 0;
+}
+/* The stepper's buttons are full tap height elsewhere; beside a select they
+   match it, so the row reads as one line of controls. */
+.add-item-qty .sh-qty-btn {
+  flex-basis: var(--tap-target-sm);
+  width: var(--tap-target-sm);
+  height: var(--tap-target-sm);
 }
 
 /* Quantity stepper: [ − ][ input ][ + ] sized so the input fills the
