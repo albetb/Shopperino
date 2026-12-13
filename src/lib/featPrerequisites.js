@@ -1,6 +1,24 @@
 /**
  * Prerequisite checking for feats. Display-only; not enforced.
+ *
+ * The rules are read from the English text, always. `loadFile('feats')` hands
+ * a component the feats in the reading language, and the Italian prerequisite
+ * line -- "bonus di attacco base +8", "For 13", a link reading "Attacco
+ * poderoso" -- matches none of the patterns below, so every requirement but
+ * the feat links silently passed and a 1st-level paladin was offered Improved
+ * critical with no warning. The feat's name is English in both languages, so
+ * it finds the English line.
  */
+import featsFile from '../data/feats.json';
+
+const ENGLISH_PREREQS = new Map(
+  (featsFile?.Feats ?? []).map((f) => [f.Name, f.Prerequisites]),
+);
+
+/** The prerequisite line as src/data spells it, whatever language `feat` is in. */
+function englishPrerequisites(feat) {
+  return ENGLISH_PREREQS.has(feat?.Name) ? ENGLISH_PREREQS.get(feat.Name) : feat?.Prerequisites;
+}
 
 const ABILITY_MAP = { Str: 'str', Dex: 'dex', Con: 'con', Int: 'int', Wis: 'wis', Cha: 'cha' };
 
@@ -94,7 +112,7 @@ function parsePrerequisites(prereqHtml) {
 }
 
 function checkFeatPrereqs(feat, player) {
-  const prereq = feat.Prerequisites;
+  const prereq = englishPrerequisites(feat);
   if (!prereq || typeof prereq !== 'string' || prereq.trim() === '') return true;
 
   const required = extractPrerequisiteFeatNames(prereq);
@@ -121,7 +139,7 @@ function checkFeatPrereqs(feat, player) {
  */
 export function meetsPrerequisites(feat, player) {
   if (!feat) return false;
-  const prereq = feat.Prerequisites;
+  const prereq = englishPrerequisites(feat);
   if (!prereq || typeof prereq !== 'string' || prereq.trim() === '') return true;
 
   if (!checkFeatPrereqs(feat, player)) return false;
@@ -161,7 +179,9 @@ export function meetsPrerequisites(feat, player) {
   }
 
   // Clerics turn/rebuke; Paladins gain turn undead at 4th level.
-  if (parsed.turnRebuke && !['Cleric', 'Paladin'].includes(cls)) return false;
+  if (parsed.turnRebuke) {
+    if (cls === 'Paladin' ? level < 4 : cls !== 'Cleric') return false;
+  }
 
   if (parsed.familiar && !['Wizard', 'Sorcerer'].includes(cls)) return false;
 
