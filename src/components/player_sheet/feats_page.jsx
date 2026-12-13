@@ -18,6 +18,7 @@ import {
   onRemoveFeatAt,
 } from '../../store/thunks/playerSheetThunks';
 import FeatChoicePopover from './FeatChoicePopover';
+import { isMobile } from '../../lib/utils';
 import { slug } from '../../lib/slugUtils';
 import SpellLink from '../common/spell_link';
 import Card from '../common/Card';
@@ -298,7 +299,9 @@ export default function FeatsPage() {
               placeholder={t('Search feats…')}
               value={query}
               onChange={e => setQuery(e.target.value)}
-              autoFocus
+              /* On a phone, focusing opens the keyboard over half the list
+                 before anyone has asked to type; there, a tap does it. */
+              autoFocus={!isMobile()}
             />
             <div className="sh-row-h" style={{ gap: 'var(--space-2)', flexWrap: 'wrap' }}>
               <button

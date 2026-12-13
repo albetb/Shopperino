@@ -9,7 +9,7 @@ import {
 } from '../../store/thunks/playerSheetThunks';
 import { ActiveEffectPills } from './potions_card';
 import ReceiveEffectSheet from './ReceiveEffectSheet';
-import { getAllConditions, conditionSlug } from '../../lib/utils';
+import { getAllConditions, conditionSlug, isMobile } from '../../lib/utils';
 import IconButton from '../common/IconButton';
 import BottomSheet from '../common/BottomSheet';
 import Button from '../common/Button';
@@ -289,7 +289,8 @@ export default function ConditionsSection() {
             placeholder={t('Search conditions…')}
             value={query}
             onChange={e => setQuery(e.target.value)}
-            autoFocus
+            /* Not on a phone: the keyboard would cover the list on opening. */
+            autoFocus={!isMobile()}
           />
         )}
       >
