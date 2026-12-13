@@ -60,18 +60,19 @@ describe('the list of races', () => {
 });
 
 describe('an opened card is the data file, not a copy of it', () => {
-  test("the elf's traits are races.json's summaries, as pills", () => {
+  test("the elf's traits are races.json's summaries, all on show as a list", () => {
     renderCards(make());
     openCard('Elf');
     const short = getRaceShortTraits('Elf');
     expect(short.length).toBeGreaterThan(3);
+    const list = document.querySelector('.race-trait-list');
+    expect(list.querySelectorAll('li')).toHaveLength(short.length);
     short.forEach((line) => {
       const name = line.slice(0, line.indexOf(':'));
-      expect(screen.getByRole('button', { name })).toHaveClass('class-feature-pill');
+      expect(within(list).getByText(name).tagName).toBe('STRONG');
     });
-    /* The summary opens on a click; the full prose is not on the picker. */
-    fireEvent.click(screen.getByRole('button', { name: 'Low-Light Vision' }));
-    expect(screen.getByText(/sees twice as far as a human/)).toHaveClass('class-feature-pill-body');
+    /* Nothing to click: the summary is already there; the full prose is not. */
+    expect(screen.getByText(/sees twice as far as a human/)).toBeInTheDocument();
     expect(screen.queryByText(/starlight, moonlight, torchlight/)).toBe(null);
   });
 
@@ -81,7 +82,7 @@ describe('an opened card is the data file, not a copy of it', () => {
     try {
       renderCards(make());
       fireEvent.click(screen.getByRole('heading', { name: 'Nano' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Scurovisione' }));
+      expect(screen.getByText('Scurovisione').tagName).toBe('STRONG');
       expect(screen.getByText(/vede nell'oscurità fino a 18 m/)).toBeInTheDocument();
     } finally {
       setLanguage('en');

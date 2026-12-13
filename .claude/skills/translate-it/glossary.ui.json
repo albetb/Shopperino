@@ -592,6 +592,206 @@
       "note": "The app's name. A proper noun, identical in every language; wrapped only so the gate can see it is deliberate.",
       "scope": "ui",
       "source": "coined"
+    },
+    {
+      "en": "Formian Worker",
+      "it": "Formian operaio",
+      "strict": false,
+      "kind": "monster",
+      "note": "The manual's index lists Formian capitano / sorvegliante / guerriero / regina; the worker's own entry was not found.",
+      "source": "coined"
+    },
+    {
+      "en": "Formian Myrmarch",
+      "it": "Formian capitano",
+      "strict": false,
+      "kind": "monster",
+      "note": "Mapping inferred: the MM prints 'Formian capitano', and the myrmarch is the only English rank left for it.",
+      "source": "coined"
+    },
+    {
+      "en": "Frost Giant Jarl",
+      "it": "Jarl dei giganti del gelo",
+      "strict": false,
+      "kind": "monster",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Hill Giant Dire Wereboar",
+      "it": "Cinghiale crudele mannaro gigante delle colline",
+      "strict": false,
+      "kind": "monster",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Eight-Headed Hydra",
+      "it": "Idra a otto teste",
+      "strict": false,
+      "kind": "monster",
+      "note": "Pattern from 'Idra a cinque/sei/sette teste' (MM, DMG p.81).",
+      "source": "coined"
+    },
+    {
+      "en": "Twelve-Headed Hydra",
+      "it": "Idra a dodici teste",
+      "strict": false,
+      "kind": "monster",
+      "note": "Pattern from 'Idra a cinque/sei/sette teste' (MM, DMG p.81).",
+      "source": "coined"
+    },
+    {
+      "en": "Bear Form",
+      "it": "forma di orso",
+      "strict": false,
+      "kind": "creature qualifier",
+      "note": "Pattern from the MM's 'forma di lupo', 'forma di cinghiale'.",
+      "source": "coined"
+    },
+    {
+      "en": "Tiger Form",
+      "it": "forma di tigre",
+      "strict": false,
+      "kind": "creature qualifier",
+      "note": "Pattern from the MM's 'forma di lupo', 'forma di cinghiale'.",
+      "source": "coined"
+    },
+    {
+      "en": "Dire Rat Form",
+      "it": "forma di topo crudele",
+      "strict": false,
+      "kind": "creature qualifier",
+      "note": "Pattern from the MM's 'forma di lupo crudele'.",
+      "source": "coined"
+    },
+    {
+      "en": "Giant Form",
+      "it": "forma di gigante",
+      "strict": false,
+      "kind": "creature qualifier",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Corrosive slime",
+      "it": "Melma corrosiva",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Protective slime",
+      "it": "Melma protettiva",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Enervation ray",
+      "it": "Raggio di snervamento",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Snervamento is the PHB's enervation spell; the ray as a monster ability was not found.",
+      "source": "coined"
+    },
+    {
+      "en": "Half damage from slashing and piercing",
+      "it": "Metà danni da armi taglienti e perforanti",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Aura of evil",
+      "it": "Aura di male",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Immune to weapon damage",
+      "it": "Immune ai danni delle armi",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Oversize weapon",
+      "it": "Arma sovradimensionata",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Rend armor",
+      "it": "Squarciare armatura",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Shadow shift",
+      "it": "Spostamento d'ombra",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Spell deflection",
+      "it": "Deflessione degli incantesimi",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Bestiary name (names.json). Not found in the Italian manuals; check against the Manuale dei Mostri.",
+      "source": "coined"
+    },
+    {
+      "en": "Summon demon",
+      "it": "Evocare demoni",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "MM prints 'Evocare (Mag)' for the generic ability; the plural object is ours.",
+      "source": "coined"
+    },
+    {
+      "en": "Summon devil",
+      "it": "Evocare diavoli",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "MM prints 'Evocare (Mag)' for the generic ability; the plural object is ours.",
+      "source": "coined"
+    },
+    {
+      "en": "Mimicry",
+      "it": "Mimetismo",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Shares its Italian with 'camouflage'; one of the two may have its own word in the MM.",
+      "source": "coined"
+    },
+    {
+      "en": "Svirfneblin traits",
+      "it": "Tratti degli svirfneblin",
+      "strict": false,
+      "kind": "monster trait",
+      "note": "Pattern from the MM's 'Tratti dei nani', 'Tratti degli gnomi'.",
+      "source": "coined"
+    },
+    {
+      "en": "Ability Focus (fists)",
+      "it": "Capacità Focalizzata (pugni)",
+      "strict": false,
+      "kind": "feat",
+      "note": "The feat name is the MM's (ch.6); the parenthetical is ours.",
+      "source": "coined"
     }
   ]
 }

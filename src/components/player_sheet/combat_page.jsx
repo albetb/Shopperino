@@ -722,8 +722,14 @@ export default function CombatPage() {
           cond={acDelta}
           sub={
             <>
-              <span style={{ display: 'block' }}>{tx('touch {0}', acTouch)}</span>
-              <span style={{ display: 'block' }}>{tx('flat {0}', acFlat)}</span>
+              <span className="sub-row">
+                <span className="sub-row-label">{t('touch')}</span>
+                <span className="sub-row-value">{acTouch}</span>
+              </span>
+              <span className="sub-row">
+                <span className="sub-row-label">{t('flat')}</span>
+                <span className="sub-row-value">{acFlat}</span>
+              </span>
               {acCondAffected && condNote(acDelta)}
             </>
           }

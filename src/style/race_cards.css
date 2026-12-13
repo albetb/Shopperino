@@ -29,6 +29,18 @@
   color: var(--ink-muted);
 }
 
+.race-trait-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.race-trait-list li + li {
+  margin-top: 0.3rem;
+}
+
 .race-card-note {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-xs);

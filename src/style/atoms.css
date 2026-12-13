@@ -490,6 +490,12 @@
   background: linear-gradient(180deg, var(--accent-soft), transparent 75%), var(--surface-1);
 }
 .sh-stat-pill .sub { font-size: var(--font-size-2xs); color: var(--ink-faint); font-family: var(--font-mono); }
+/* "touch 12" / "flat 14": a label that may be long in another language
+   (Italian "sprovvista") and a number that must stay on its line. The label
+   gives way, with an ellipsis; the number never does. */
+.sh-stat-pill .sub-row { display: flex; min-width: 0; gap: 0.25rem; }
+.sh-stat-pill .sub-row-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-stat-pill .sub-row-value { flex: none; }
 
 /* A value that is lower than it should be by something permanent — armor or a
    heavy load on the speed. Not the condition tint: that one glows the whole

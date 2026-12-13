@@ -14,7 +14,7 @@ import '../../style/menu_cards.css';
 import { t, tx, tName } from '../../lib/i18n';
 import '../../style/race_cards.css';
 import { useUnits } from '../hooks/useUnits';
-import { ClassFeaturePills } from './class_cards';
+import { parseClassFeature } from './class_cards';
 
 /**
  * The race picker, rendered from [races.json](../../data/races.json).
@@ -27,9 +27,10 @@ import { ClassFeaturePills } from './class_cards';
  *
  * The head carries the facts the sheet computes with — ability modifiers, size,
  * speed — so the card cannot disagree with the numbers on the sheet. Below
- * that, the traits in brief (`shortTraits`) as the same pills the class
- * picker uses — choosing a race is a comparison, and the full `traits` prose
- * stays on the privileges tab. The footer names which categories the sheet
+ * that, every trait in brief (`shortTraits`) as a list, all of it on show:
+ * a player wants to know everything their race does, which is not true of a
+ * class's twenty levels — those stay behind the class picker's pills. The full
+ * `traits` prose stays on the privileges tab. The footer names which categories the sheet
  * applies on its own, so nobody has to guess which lines are already in their
  * totals.
  */
@@ -91,8 +92,15 @@ function RaceCard({ name, isCurrent, onSelect }) {
             )}
           </div>
           {shortTraits.length > 0 ? (
-            /* The speed note is one of the pills when there are any. */
-            <ClassFeaturePills features={shortTraits} />
+            /* The speed note is one of the lines when there are any. */
+            <ul className="race-trait-list">
+              {shortTraits.map(parseClassFeature).filter(Boolean).map((trait) => (
+                <li key={trait.name}>
+                  <strong>{trait.name}</strong>
+                  {trait.description && <>: {u.text(trait.description)}</>}
+                </li>
+              ))}
+            </ul>
           ) : (
             <>
               {summary.speedNote && <p className="race-card-note">{u.text(summary.speedNote)}</p>}
